@@ -71,6 +71,10 @@
     padding: 1rem !important;
 }
 
+.employee-directory .employee-list-grid .card > .row.g-0 > .col-sm-12 {
+    width: 100%;
+}
+
 .employee-directory .employee-list-grid,
 .employee-directory .employee-show-profile {
     --gutter-x: 1.5rem;
