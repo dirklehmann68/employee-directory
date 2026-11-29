@@ -9,13 +9,15 @@ use DirkLehmann\EmployeeDirectory\Domain\Repository\DepartmentRepository;
 use DirkLehmann\EmployeeDirectory\Domain\Model\Employee;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
+use TYPO3\CMS\Core\Cache\CacheTag;
 
 class EmployeeController extends ActionController
 {
     public function __construct(
         private readonly EmployeeRepository $employeeRepository,
         private readonly JobFunctionRepository $jobFunctionRepository,
-        private readonly DepartmentRepository $departmentRepository
+        private readonly DepartmentRepository $departmentRepository,
+        private readonly \DirkLehmann\EmployeeDirectory\Service\EmployeeCacheLifetimeService $employeeCacheLifetimeService
     ) {
     }
 
@@ -26,6 +28,36 @@ class EmployeeController extends ActionController
         int $department = 0
     ): ResponseInterface
     {
+
+        $cacheCollector = $this->request->getAttribute('frontend.cache.collector');
+
+        if ($cacheCollector !== null) {
+            $cacheCollector->addCacheTags(
+                new CacheTag('tx_employeedirectory_domain_model_employee')
+            );
+
+            $scope = $this->employeeCacheLifetimeService->getStorageScope(
+                $this->employeeRepository
+            );
+
+            $storagePageIds = $this->employeeCacheLifetimeService->resolveStoragePageIds(
+                $scope['respectStoragePage'],
+                $scope['storagePageIds']
+            );
+
+            $currentTimestamp = (int)$GLOBALS['ACCESS_TIME'];
+            $nextTransition = $this->employeeCacheLifetimeService->findNextTransition(
+                $storagePageIds,
+                $currentTimestamp
+            );
+
+            if ($nextTransition !== null && $nextTransition > $currentTimestamp) {
+                $cacheCollector->restrictMaximumLifetime(
+                    $nextTransition - $currentTimestamp + 1
+                );
+            }
+        }
+
         if ($name !== '' || $jobFunction > 0 || $department > 0 || $initial !== '') {
             $employees = $this->employeeRepository->findFiltered(
                 $name,
