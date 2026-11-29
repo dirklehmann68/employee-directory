@@ -2,6 +2,11 @@
 <xliff version="1.2">
     <file source-language="en" target-language="de" datatype="plaintext" original="messages">
         <body>
+            <trans-unit id="tabs.detail">
+                <source>Detail view</source>
+                <target>Detailansicht</target>
+            </trans-unit>
+
             <trans-unit id="tabs.access">
                 <source>Access</source>
                 <target>Zugriff</target>
@@ -70,6 +75,16 @@
             <trans-unit id="employee.description">
                 <source>Description</source>
                 <target>Beschreibung</target>
+            </trans-unit>
+
+            <trans-unit id="employee.detail_page">
+                <source>Alternative detail page</source>
+                <target>Alternative Detailseite</target>
+            </trans-unit>
+
+            <trans-unit id="employee.detail_page.description">
+                <source>If you select a TYPO3 page, it replaces the standard employee detail view (SHOW). If no page is selected, SHOW will continue to be used.</source>
+                <target>Wenn Sie eine TYPO3-Seite auswählen, ersetzt diese die normale Mitarbeiter-Detailansicht (SHOW). Ohne Auswahl wird weiterhin SHOW verwendet.</target>
             </trans-unit>
 
             <trans-unit id="plugin.employee_list_only.title">

@@ -25,7 +25,9 @@ return [
             'showitem' => '
                 image, title, first_name, last_name, slug,
                 phone, email, room, location, office_hours,
-                description, department, job_function,
+                department, job_function,
+                --div--;LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:tabs.detail,
+                description, detail_page,
                 --div--;core.form.tabs:language,
                 sys_language_uid, l10n_parent,
                 --div--;LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:tabs.access,
@@ -196,6 +198,17 @@ return [
             'config' => [
                 'type' => 'text',
                 'enableRichtext' => true,
+            ],
+        ],
+        'detail_page' => [
+            'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.detail_page',
+            'description' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.detail_page.description',
+            'config' => [
+                'type' => 'link',
+                'allowedTypes' => ['page'],
+                'appearance' => [
+                    'enableBrowser' => true,
+                ],
             ],
         ],
         'department' => [

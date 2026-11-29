@@ -2,6 +2,10 @@
 <xliff version="1.2">
     <file source-language="en" datatype="plaintext" original="messages">
         <body>
+            <trans-unit id="tabs.detail">
+                <source>Detail view</source>
+            </trans-unit>
+
             <trans-unit id="tabs.access">
                 <source>Access</source>
             </trans-unit>
@@ -56,6 +60,14 @@
 
             <trans-unit id="employee.description">
                 <source>Description</source>
+            </trans-unit>
+
+            <trans-unit id="employee.detail_page">
+                <source>Alternative detail page</source>
+            </trans-unit>
+
+            <trans-unit id="employee.detail_page.description">
+                <source>If you select a TYPO3 page, it replaces the standard employee detail view (SHOW). If no page is selected, SHOW will continue to be used.</source>
             </trans-unit>
 
             <trans-unit id="employee.department">

@@ -37,6 +37,9 @@ class Employee extends AbstractEntity
     // Beschreibung des Mitarbeiters für die Detailansicht.
     protected string $description = '';
 
+    // Optionale TYPO3-Seite, die die normale SHOW-Ansicht ersetzt.
+    protected string $detailPage = '';
+
     // Abteilung, der der Mitarbeiter zugeordnet ist.
     protected ?Department $department = null;
 
@@ -154,6 +157,18 @@ class Employee extends AbstractEntity
     public function setDescription(string $description): void
     {
         $this->description = $description;
+    }
+
+    // Gibt die alternative Detailseite zurück.
+    public function getDetailPage(): string
+    {
+        return $this->detailPage;
+    }
+
+    // Setzt die alternative Detailseite.
+    public function setDetailPage(string $detailPage): void
+    {
+        $this->detailPage = $detailPage;
     }
 
     // Gibt die zugeordnete Abteilung zurück.

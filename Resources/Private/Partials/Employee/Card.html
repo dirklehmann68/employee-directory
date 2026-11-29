@@ -108,32 +108,49 @@
                         </span>
                     </div>
                 </f:if>
-                <f:if condition="{employee.description}">
-                    <div class="employee-card-actions mt-auto">
-                        <f:if condition="{isStandaloneList}">
-                            <f:then>
-                                <f:if condition="{settings.detailPageUid} > 0">
-                                    <f:link.action
-                                        action="show"
-                                        extensionName="EmployeeDirectory"
-                                        pluginName="EmployeeDetail"
-                                        pageUid="{settings.detailPageUid}"
-                                        arguments="{employee: employee}"
-                                        class="btn btn-secondary btn-sm">
-                                        {labelMore}
-                                    </f:link.action>
-                                </f:if>
-                            </f:then>
-                            <f:else>
-                                <f:link.action
-                                    action="show"
-                                    arguments="{employee: employee}"
+                <f:if condition="{employee.detailPage}">
+                    <f:then>
+                        <!-- Individuelle TYPO3-Seite ersetzt SHOW -->
+                        <f:if condition="{f:uri.typolink(parameter: employee.detailPage)}">
+                            <div class="employee-card-actions mt-auto">
+                                <f:link.typolink
+                                    parameter="{employee.detailPage}"
                                     class="btn btn-secondary btn-sm">
                                     {labelMore}
-                                </f:link.action>
-                            </f:else>
+                                </f:link.typolink>
+                            </div>
                         </f:if>
-                    </div>
+                    </f:then>
+                    <f:else>
+                        <!-- Bisherige SHOW-Verlinkung -->
+                        <f:if condition="{employee.description}">
+                            <div class="employee-card-actions mt-auto">
+                                <f:if condition="{isStandaloneList}">
+                                    <f:then>
+                                        <f:if condition="{settings.detailPageUid} > 0">
+                                            <f:link.action
+                                                action="show"
+                                                extensionName="EmployeeDirectory"
+                                                pluginName="EmployeeDetail"
+                                                pageUid="{settings.detailPageUid}"
+                                                arguments="{employee: employee}"
+                                                class="btn btn-secondary btn-sm">
+                                                {labelMore}
+                                            </f:link.action>
+                                        </f:if>
+                                    </f:then>
+                                    <f:else>
+                                        <f:link.action
+                                            action="show"
+                                            arguments="{employee: employee}"
+                                            class="btn btn-secondary btn-sm">
+                                            {labelMore}
+                                        </f:link.action>
+                                    </f:else>
+                                </f:if>
+                            </div>
+                        </f:if>
+                    </f:else>
                 </f:if>
             </div>
         </div>

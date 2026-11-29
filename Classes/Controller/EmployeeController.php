@@ -9,6 +9,7 @@ use DirkLehmann\EmployeeDirectory\Domain\Repository\DepartmentRepository;
 use DirkLehmann\EmployeeDirectory\Domain\Model\Employee;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
+use TYPO3\CMS\Frontend\Typolink\LinkFactory;
 use TYPO3\CMS\Core\Cache\CacheTag;
 
 class EmployeeController extends ActionController
@@ -205,6 +206,18 @@ class EmployeeController extends ActionController
                 $response,
                 1761292800
             );
+        }
+
+        if ($employee->getDetailPage() !== '') {
+            $linkFactory = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(
+                LinkFactory::class
+            );
+
+            $targetUrl = $linkFactory
+                ->createUri($employee->getDetailPage())
+                ->getUrl();
+
+            return $this->redirectToUri($targetUrl, 0, 301);
         }
 
         $this->view->assign('employee', $employee);
