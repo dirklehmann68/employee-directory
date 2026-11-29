@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="ru">
+        <body>
+            <trans-unit id="tabs.detail">
+                <source>Detail view</source>
+            <target>Подробное представление</target></trans-unit>
+
+            <trans-unit id="tabs.access">
+                <source>Access</source>
+            <target>Доступ</target></trans-unit>
+
+            <trans-unit id="employee.record">
+                <source>Employee</source>
+            <target>Сотрудник</target></trans-unit>
+
+            <trans-unit id="employee.hidden">
+                <source>Hide record</source>
+            <target>Скрыть запись</target></trans-unit>
+
+            <trans-unit id="employee.image">
+                <source>Image</source>
+            <target>Изображение</target></trans-unit>
+
+            <trans-unit id="employee.title">
+                <source>Title</source>
+            <target>Титул</target></trans-unit>
+
+            <trans-unit id="employee.first_name">
+                <source>First name</source>
+            <target>Имя</target></trans-unit>
+
+            <trans-unit id="employee.last_name">
+                <source>Last name</source>
+            <target>Фамилия</target></trans-unit>
+
+            <trans-unit id="employee.slug">
+                <source>URL segment</source>
+            <target>Сегмент URL</target></trans-unit>
+
+            <trans-unit id="employee.phone">
+                <source>Phone</source>
+            <target>Телефон</target></trans-unit>
+
+            <trans-unit id="employee.email">
+                <source>Email</source>
+            <target>Электронная почта</target></trans-unit>
+
+            <trans-unit id="employee.room">
+                <source>Room</source>
+            <target>Кабинет</target></trans-unit>
+
+            <trans-unit id="employee.location">
+                <source>Location</source>
+            <target>Местоположение</target></trans-unit>
+
+            <trans-unit id="employee.office_hours">
+                <source>Office hours</source>
+            <target>Часы приёма</target></trans-unit>
+
+            <trans-unit id="employee.description">
+                <source>Description</source>
+            <target>Описание</target></trans-unit>
+
+            <trans-unit id="employee.detail_page">
+                <source>Alternative detail page</source>
+            <target>Альтернативная страница профиля</target></trans-unit>
+
+            <trans-unit id="employee.detail_page.description">
+                <source>If you select a TYPO3 page, it replaces the standard employee detail view (SHOW). If no page is selected, SHOW will continue to be used.</source>
+            <target>Если выбрать страницу TYPO3, она заменит стандартное подробное представление сотрудника (SHOW). Если страница не выбрана, по-прежнему используется SHOW.</target></trans-unit>
+
+            <trans-unit id="employee.department">
+                <source>Department</source>
+            <target>Отдел</target></trans-unit>
+
+            <trans-unit id="employee.job_function">
+                <source>Job function</source>
+            <target>Должность</target></trans-unit>
+
+            <trans-unit id="common.copy">
+                <source> (Copy %s)</source>
+            <target> (Копия %s)</target></trans-unit>
+
+            <trans-unit id="department.record">
+                <source>Department</source>
+            <target>Отдел</target></trans-unit>
+
+            <trans-unit id="department.title">
+                <source>Department name</source>
+            <target>Название отдела</target></trans-unit>
+
+            <trans-unit id="department.description">
+                <source>Description</source>
+            <target>Описание</target></trans-unit>
+
+            <trans-unit id="department.description.help">
+                <source>Optional description of the department.</source>
+            <target>Необязательное описание отдела.</target></trans-unit>
+
+            <trans-unit id="department.description_display">
+                <source>Description display</source>
+            <target>Отображение описания</target></trans-unit>
+
+            <trans-unit id="department.description_display.subline">
+                <source>Subline</source>
+            <target>Подзаголовок</target></trans-unit>
+
+            <trans-unit id="department.description_display.text">
+                <source>Body text</source>
+            <target>Основной текст</target></trans-unit>
+
+            <trans-unit id="department.detail_link">
+                <source>Further information</source>
+            <target>Дополнительная информация</target></trans-unit>
+
+            <trans-unit id="department.detail_link.help">
+                <source>Optional page with further information about the department.</source>
+            <target>Необязательная страница с дополнительной информацией об отделе.</target></trans-unit>
+
+            <trans-unit id="job_function.record">
+                <source>Job function</source>
+            <target>Должность</target></trans-unit>
+
+            <trans-unit id="job_function.title">
+                <source>Job function name</source>
+            <target>Название должности</target></trans-unit>
+
+            <trans-unit id="plugin.employee_list.title">
+                <source>Employee directory</source>
+            <target>Справочник сотрудников</target></trans-unit>
+
+            <trans-unit id="plugin.employee_list.description">
+                <source>Displays an employee directory with filters for name, job function, department and initial.</source>
+            <target>Отображает справочник сотрудников с фильтрами по имени, должности, отделу и начальной букве.</target></trans-unit>
+
+            <trans-unit id="plugin.employee_list_only.title">
+                <source>Employee list</source>
+            <target>Список сотрудников</target></trans-unit>
+
+            <trans-unit id="plugin.employee_list_only.description">
+                <source>Displays a list of employees.</source>
+            <target>Отображает список сотрудников.</target></trans-unit>
+
+            <trans-unit id="plugin.employee_detail.title">
+                <source>Employee detail</source>
+            <target>Профиль сотрудника</target></trans-unit>
+
+            <trans-unit id="plugin.employee_detail.description">
+                <source>Displays the detailed profile of an employee.</source>
+            <target>Отображает подробный профиль сотрудника.</target></trans-unit>
+
+            <trans-unit id="plugin.record_storage">
+                <source>Record storage</source>
+            <target>Хранилище записей</target></trans-unit>
+
+            <trans-unit id="employee.department.none">
+                <source>— no department —</source>
+            <target>— без отдела —</target></trans-unit>
+
+            <trans-unit id="employee.job_function.none">
+                <source>— no function —</source>
+            <target>— без должности —</target></trans-unit>
+        </body>
+    </file>
+</xliff>

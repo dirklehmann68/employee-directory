@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="ru">
+        <body>
+            <!-- List view settings -->
+            <trans-unit id="flexform.department_order">
+                <source>Department order</source>
+            <target>Порядок отделов</target></trans-unit>
+
+            <trans-unit id="flexform.department_order.description">
+                <source>Selected departments appear first in the specified order. Departments not selected follow automatically in alphabetical order.</source>
+            <target>Выбранные отделы отображаются первыми в указанном порядке. Остальные отделы автоматически следуют за ними в алфавитном порядке.</target></trans-unit>
+
+            <trans-unit id="flexform.sheet.display.description">
+                <source>The following options affect only the employee list (LIST). The detail view (SHOW) remains unchanged.</source>
+            <target>Следующие параметры влияют только на список сотрудников (LIST). Подробное представление (SHOW) остаётся без изменений.</target></trans-unit>
+
+            <trans-unit id="flexform.sheet.card_content.description">
+                <source>Choose which information is displayed in the employee cards of the list view (LIST). The detail view (SHOW) remains unchanged.</source>
+            <target>Выберите сведения, которые будут отображаться в карточках сотрудников в списке (LIST). Подробное представление (SHOW) остаётся без изменений.</target></trans-unit>
+
+            <trans-unit id="flexform.sheet.images.description">
+                <source>Configure how employee images are displayed in the list view (LIST). The detail view (SHOW) remains unchanged.</source>
+            <target>Настройте отображение фотографий сотрудников в списке (LIST). Подробное представление (SHOW) остаётся без изменений.</target></trans-unit>
+            <!-- Filter -->
+            <trans-unit id="filter.name">
+                <source>Name</source>
+            <target>Фамилия</target></trans-unit>
+
+            <trans-unit id="filter.job_function">
+                <source>Job function</source>
+            <target>Должность</target></trans-unit>
+
+            <trans-unit id="filter.department">
+                <source>Department</source>
+            <target>Отдел</target></trans-unit>
+
+            <trans-unit id="filter.all_job_functions">
+                <source>All job functions</source>
+            <target>Все должности</target></trans-unit>
+
+            <trans-unit id="filter.all_departments">
+                <source>All departments</source>
+            <target>Все отделы</target></trans-unit>
+
+            <trans-unit id="filter.apply">
+                <source>Apply</source>
+            <target>Применить</target></trans-unit>
+
+            <trans-unit id="filter.reset">
+                <source>Reset</source>
+            <target>Сбросить</target></trans-unit>
+
+            <trans-unit id="filter.all">
+                <source>All</source>
+            <target>Все</target></trans-unit>
+
+            <trans-unit id="filter.no_results">
+                <source>No employees found.</source>
+            <target>Сотрудники не найдены.</target></trans-unit>
+
+            <!-- Accessibility -->
+            <trans-unit id="accessibility.alphabetical_filter">
+                <source>Filter employees alphabetically</source>
+            <target>Фильтровать сотрудников по алфавиту</target></trans-unit>
+
+            <trans-unit id="accessibility.call">
+                <source>Call:</source>
+            <target>Позвонить:</target></trans-unit>
+
+            <trans-unit id="accessibility.write_email">
+                <source>Write email:</source>
+            <target>Написать email:</target></trans-unit>
+
+            <trans-unit id="accessibility.department_details">
+                <source>More information about department %s</source>
+            <target>Подробнее об отделе %s</target></trans-unit>
+
+            <!-- Employee card -->
+            <trans-unit id="employee.phone">
+                <source>Phone:</source>
+            <target>Телефон:</target></trans-unit>
+
+            <trans-unit id="employee.email">
+                <source>Email:</source>
+            <target>Электронная почта:</target></trans-unit>
+
+            <trans-unit id="employee.location">
+                <source>Location:</source>
+            <target>Местоположение:</target></trans-unit>
+
+            <trans-unit id="employee.department">
+                <source>Department:</source>
+            <target>Отдел:</target></trans-unit>
+
+            <trans-unit id="employee.room">
+                <source>Room:</source>
+            <target>Кабинет:</target></trans-unit>
+
+            <trans-unit id="employee.office_hours">
+                <source>Office hours:</source>
+            <target>Часы приёма:</target></trans-unit>
+
+            <trans-unit id="employee.more">
+                <source>View profile</source>
+            <target>Посмотреть профиль</target></trans-unit>
+
+            <trans-unit id="employee.back">
+                <source>Overview</source>
+            <target>К списку</target></trans-unit>
+            <!-- FlexForm -->
+            <trans-unit id="flexform.sheet.display">
+                <source>Display</source>
+            <target>Отображение</target></trans-unit>
+
+            <trans-unit id="flexform.sheet.card_content">
+                <source>Card content</source>
+            <target>Содержимое карточек</target></trans-unit>
+
+            <trans-unit id="flexform.sheet.images">
+                <source>Images</source>
+            <target>Изображения</target></trans-unit>
+
+            <trans-unit id="flexform.show_image">
+                <source>Show employee photo</source>
+            <target>Показывать фотографию сотрудника</target></trans-unit>
+
+            <trans-unit id="flexform.show_image_placeholder">
+                <source>Show placeholder if no photo is available</source>
+            <target>Показывать аватар, если фотография отсутствует</target></trans-unit>
+
+            <trans-unit id="flexform.show_job_function">
+                <source>Show job function</source>
+            <target>Показывать должность</target></trans-unit>
+
+            <trans-unit id="flexform.show_department">
+                <source>Show department</source>
+            <target>Показывать отдел</target></trans-unit>
+
+            <trans-unit id="flexform.show_phone">
+                <source>Show phone number</source>
+            <target>Показывать номер телефона</target></trans-unit>
+
+            <trans-unit id="flexform.show_email">
+                <source>Show email address</source>
+            <target>Показывать адрес электронной почты</target></trans-unit>
+
+            <trans-unit id="flexform.show_location">
+                <source>Show location</source>
+            <target>Показывать местоположение</target></trans-unit>
+
+            <trans-unit id="flexform.show_room">
+                <source>Show room</source>
+            <target>Показывать кабинет</target></trans-unit>
+
+            <trans-unit id="flexform.show_office_hours">
+                <source>Show office hours</source>
+            <target>Показывать часы приёма</target></trans-unit>
+
+            <trans-unit id="list.withoutDepartment">
+                <source>Without department</source>
+            <target>Без отдела</target></trans-unit>
+
+            <trans-unit id="flexform.list_layout">
+                <source>List layout</source>
+            <target>Макет списка</target></trans-unit>
+
+            <trans-unit id="flexform.list_layout.default">
+                <source>Standard view</source>
+            <target>Стандартное представление</target></trans-unit>
+
+            <trans-unit id="flexform.list_layout.department">
+                <source>Grouped by department</source>
+            <target>Группировка по отделам</target></trans-unit>
+
+            <trans-unit id="flexform.hide_department_headings">
+                <source>Hide department headings</source>
+            <target>Скрыть заголовки отделов</target></trans-unit>
+
+            <trans-unit id="flexform.hide_department_headings.description">
+                <source>Display all employees in one continuous grid while preserving the configured department order.</source>
+            <target>Отображать всех сотрудников в единой сетке, сохраняя настроенный порядок отделов.</target></trans-unit>
+        </body>
+    </file>
+</xliff>
