@@ -2,6 +2,11 @@
 <xliff version="1.2">
     <file source-language="en" target-language="de" datatype="plaintext" original="messages">
         <body>
+            <trans-unit id="tabs.access">
+                <source>Access</source>
+                <target>Zugriff</target>
+            </trans-unit>
+
             <trans-unit id="employee.record">
                 <source>Employee</source>
                 <target>Mitarbeiter</target>

@@ -4,6 +4,10 @@ return [
     'ctrl' => [
         'title' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.record',
         'label' => 'last_name',
+        'languageField' => 'sys_language_uid',
+        'transOrigPointerField' => 'l10n_parent',
+        'translationSource' => 'l10n_source',
+        'transOrigDiffSourceField' => 'l10n_diffsource',
         'prependAtCopy' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:common.copy',
         'hideAtCopy' => true,
         'enablecolumns' => [
@@ -18,33 +22,57 @@ return [
     ],
     'types' => [
         '1' => [
-            'showitem' => 'hidden, image, title, first_name, last_name, slug, phone, email, room, location, office_hours, description, department, job_function, --div--;Zugriff, starttime, endtime, fe_group',
+            'showitem' => '
+                image, title, first_name, last_name, slug,
+                phone, email, room, location, office_hours,
+                description, department, job_function,
+                --div--;core.form.tabs:language,
+                sys_language_uid, l10n_parent,
+                --div--;LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:tabs.access,
+                hidden, --palette--;;access
+            ',
+        ],
+    ],
+    'palettes' => [
+        'access' => [
+            'label' => 'core.form.palettes:access',
+            'showitem' => '
+                starttime, endtime,
+                --linebreak--, fe_group
+            ',
         ],
     ],
     'columns' => [
         'hidden' => [
-            'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.hidden',
+            'label' => 'core.db.general:enabled',
             'config' => [
                 'type' => 'check',
                 'renderType' => 'checkboxToggle',
+                'items' => [
+                    [
+                        'label' => '',
+                        'value' => '',
+                        'invertStateDisplay' => true,
+                    ],
+                ],
             ],
         ],
         'starttime' => [
-            'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.starttime',
+            'label' => 'core.db.general:starttime',
             'config' => [
                 'type' => 'datetime',
                 'default' => 0,
             ],
         ],
         'endtime' => [
-            'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.endtime',
+            'label' => 'core.db.general:endtime',
             'config' => [
                 'type' => 'datetime',
                 'default' => 0,
             ],
         ],
         'fe_group' => [
-            'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.fe_group',
+            'label' => 'core.db.general:fe_group',
             'config' => [
                 'type' => 'select',
                 'renderType' => 'selectMultipleSideBySide',
@@ -55,12 +83,16 @@ return [
                 'maxitems' => 100,
                 'items' => [
                     [
-                        'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.hide_at_login',
+                        'label' => 'core.db.general:fe_group.hide_at_login',
                         'value' => -1,
                     ],
                     [
-                        'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.any_login',
+                        'label' => 'core.db.general:fe_group.any_login',
                         'value' => -2,
+                    ],
+                    [
+                        'label' => 'core.db.general:fe_group.usergroups',
+                        'value' => '--div--',
                     ],
                 ],
             ],
@@ -78,10 +110,14 @@ return [
             'config' => [
                 'type' => 'input',
                 'max' => 50,
+                'behaviour' => [
+                    'allowLanguageSynchronization' => true,
+                ],
             ],
         ],
         'first_name' => [
             'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.first_name',
+            'l10n_mode' => 'exclude',
             'config' => [
                 'type' => 'input',
                 'max' => 255,
@@ -89,6 +125,7 @@ return [
         ],
         'last_name' => [
             'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.last_name',
+            'l10n_mode' => 'exclude',
             'config' => [
                 'type' => 'input',
                 'max' => 255,
@@ -113,6 +150,7 @@ return [
         ],
         'phone' => [
             'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.phone',
+            'l10n_mode' => 'exclude',
             'config' => [
                 'type' => 'input',
                 'max' => 50,
@@ -120,12 +158,14 @@ return [
         ],
         'email' => [
             'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.email',
+            'l10n_mode' => 'exclude',
             'config' => [
                 'type' => 'email',
             ],
         ],
         'room' => [
             'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.room',
+            'l10n_mode' => 'exclude',
             'config' => [
                 'type' => 'input',
                 'max' => 50,
@@ -136,6 +176,9 @@ return [
             'config' => [
                 'type' => 'input',
                 'max' => 50,
+                'behaviour' => [
+                    'allowLanguageSynchronization' => true,
+                ],
             ],
         ],
         'office_hours' => [
@@ -143,6 +186,9 @@ return [
             'config' => [
                 'type' => 'text',
                 'rows' => 3,
+                'behaviour' => [
+                    'allowLanguageSynchronization' => true,
+                ],
             ],
         ],
         'description' => [
@@ -158,6 +204,7 @@ return [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
                 'foreign_table' => 'tx_employeedirectory_domain_model_department',
+                'foreign_table_where' => 'AND {#tx_employeedirectory_domain_model_department}.{#sys_language_uid} IN (0, -1)',
                 'items' => [
                     [
                         'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.department.none',
@@ -172,6 +219,7 @@ return [
                 'type' => 'select',
                 'renderType' => 'selectSingle',
                 'foreign_table' => 'tx_employeedirectory_domain_model_jobfunction',
+                'foreign_table_where' => 'AND {#tx_employeedirectory_domain_model_jobfunction}.{#sys_language_uid} IN (0, -1)',
                 'items' => [
                     [
                         'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.job_function.none',
