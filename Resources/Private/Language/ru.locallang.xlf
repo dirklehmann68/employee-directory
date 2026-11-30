@@ -87,7 +87,7 @@
 
             <trans-unit id="employee.location">
                 <source>Location:</source>
-            <target>Местоположение:</target></trans-unit>
+            <target>Город:</target></trans-unit>
 
             <trans-unit id="employee.department">
                 <source>Department:</source>
@@ -147,7 +147,7 @@
 
             <trans-unit id="flexform.show_location">
                 <source>Show location</source>
-            <target>Показывать местоположение</target></trans-unit>
+            <target>Показывать город</target></trans-unit>
 
             <trans-unit id="flexform.show_room">
                 <source>Show room</source>

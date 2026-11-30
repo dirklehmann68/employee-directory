@@ -108,7 +108,7 @@
 
             <trans-unit id="card.location">
                 <source>Location</source>
-            <target>Местоположение</target></trans-unit>
+            <target>Город</target></trans-unit>
 
             <trans-unit id="card.department">
                 <source>Department (employee card)</source>

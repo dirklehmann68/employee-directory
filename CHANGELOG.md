@@ -4,6 +4,25 @@ All notable changes to Employee Directory for TYPO3 are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.0] - Unreleased
+
+### Added
+
+- Added support for localized employee records.
+- Added an optional link to an individual TYPO3 page as an employee's detail page.
+- Added Russian translations.
+
+### Fixed
+
+- Fixed employee cards in standalone mode so that the content column uses the full card width when neither an employee image nor a placeholder image is displayed.
+- Improved cache invalidation when employee records change.
+- Improved cache handling for scheduled employee visibility.
+
+### Upgrade notes
+
+- Update the database schema using the TYPO3 maintenance tools.
+- Clear the TYPO3 caches after updating.
+
 ## [1.4.0] - 2026-11-21
 
 ### Added

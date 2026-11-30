@@ -52,7 +52,7 @@
 
             <trans-unit id="employee.location">
                 <source>Location</source>
-            <target>Местоположение</target></trans-unit>
+            <target>Город</target></trans-unit>
 
             <trans-unit id="employee.office_hours">
                 <source>Office hours</source>

@@ -4,7 +4,7 @@
 
 Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung eines durchsuchbaren und filterbaren Mitarbeiterverzeichnisses.
 
-> **Projektstand:** Version **1.4.0** ist auf [GitHub](https://github.com/dirklehmann68/employee-directory/releases/tag/v1.4.0) veröffentlicht. Neu ist die Möglichkeit, Abteilungsüberschriften in der gruppierten LIST-Ansicht auszublenden und alle Mitarbeiter in einem durchgehenden Kartenraster anzuzeigen. Die Veröffentlichung von 1.4.0 im [TYPO3 Extension Repository (TER)](https://extensions.typo3.org/extension/employee_directory) steht noch aus. Die Entwicklungsfassung wurde unter TYPO3 14.3.6 (Composer, Mittwald) geprüft. Die dokumentierten Einzeltests ersetzen keine vollständige Regression.
+> **Projektstand:** Version **1.5.0** wird vorbereitet und ist noch nicht veröffentlicht. Sie ergänzt die Unterstützung für übersetzte Mitarbeiterdatensätze, optionale Verknüpfungen zu individuellen TYPO3-Detailseiten und russische Übersetzungen. Die Release-Prüfung läuft; die abschließenden Testergebnisse und der Veröffentlichungsstand werden vor dem Release dokumentiert.
 
 ## Funktionen
 
@@ -17,9 +17,11 @@ Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung 
 * **Neu in Version 1.3.0:** Optionale Abteilungsbeschreibung als Unterzeile oder Absatz sowie ein optionaler weiterführender Link in der gruppierten LIST-Ansicht.
 * **Neu in Version 1.3.0:** Veröffentlichungsbeginn und -ende (`starttime`, `endtime`) sowie Zugriffsbeschränkung über TYPO3-Frontend-Benutzergruppen (`fe_group`) für Mitarbeiterdatensätze.
 * **Neu in Version 1.4.0:** In der nach Abteilungen gruppierten LIST-Ansicht lassen sich Abteilungsüberschriften, Beschreibungen und Links ausblenden. Alle Mitarbeiter erscheinen dann in einem durchgehenden Kartenraster, die konfigurierte Abteilungsreihenfolge bleibt erhalten.
+* **Neu in Version 1.5.0:** Unterstützung für übersetzte Mitarbeiterdatensätze in mehrsprachigen TYPO3-Installationen.
+* **Neu in Version 1.5.0:** Im Mitarbeiterdatensatz lässt sich optional eine individuelle TYPO3-Seite als Detailseite verknüpfen.
 * Suche nach Nachnamen, Filter nach Abteilung und Funktion sowie alphabetischer A–Z-Filter für Nachnamen.
 * In den Auswahllisten erscheinen nur Abteilungen und Funktionen, die Mitarbeiterdatensätzen zugeordnet sind.
-* Deutsche und englische Oberflächenbeschriftungen; zusätzlich ist eine plattdeutsche Übersetzung enthalten.
+* Deutsche, englische, plattdeutsche und russische Oberflächenübersetzungen.
 * Integration über ein TYPO3 Site Set mit wählbarem eigenständigem CSS oder Bootstrap-orientiertem CSS.
 * Konfigurierbare Filter, Karteninhalte, Bilder, Platzhalter und Frontend-Beschriftungen.
 
@@ -40,6 +42,18 @@ Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung 
 
 Der Composer-Paketname lautet `dirk-lehmann/employee-directory`, der TYPO3-Extension-Key `employee_directory`.
 
+Für eine reguläre Installation der neuesten kompatiblen stabilen Version im Hauptverzeichnis des TYPO3-Projekts ausführen:
+
+```bash
+composer require dirk-lehmann/employee-directory
+```
+
+Unter DDEV dem Befehl `ddev` voranstellen. Nach der Installation das TYPO3-Extension-/Datenbank-Setup durchführen, beispielsweise unter DDEV mit:
+
+```bash
+ddev exec vendor/bin/typo3 extension:setup
+```
+
 **Erfolgreich getestete Installation über GitHub-VCS (TYPO3 14.3.10, DDEV, 23.10.2026):** Im Hauptverzeichnis des TYPO3-Projekts das öffentliche Git-Repository registrieren und die Entwicklungsversion installieren:
 
 ```
@@ -47,11 +61,7 @@ composer config repositories.employee-directory vcs https://github.com/dirklehma
 composer require "dirk-lehmann/employee-directory:@dev"
 ```
 
-Unter DDEV beiden Befehlen `ddev` voranstellen. Nach der Installation das TYPO3-Extension-/Datenbank-Setup durchführen, beispielsweise:
-
-```
-ddev exec vendor/bin/typo3 extension:setup
-```
+Unter DDEV beiden Befehlen `ddev` voranstellen. Anschließend das oben beschriebene Extension-/Datenbank-Setup durchführen.
 
 Dieser Installationsweg über GitHub wurde in einem frischen Composer-Projekt überprüft. **Dies beschreibt den damals getesteten Entwicklungsweg; für veröffentlichte Versionen ist die reguläre Composer-Installation vorzuziehen.**
 
@@ -92,6 +102,10 @@ Nach der Installation den Datenbank-/Schema-Abgleich über `extension:setup` ode
 **Beobachtung in dieser Testumgebung:** Mit `automaticInstallation = 1` scheiterte der ZIP-Upload sowohl bei `employee_directory` als auch bei der offiziellen Extension `container` mit der Meldung `Extension … is not available`; anschließend war `typo3conf/ext/` wieder leer. Nach Deaktivierung der automatischen Installation wurden beide ZIP-Dateien erfolgreich hochgeladen und in der Extension-Liste angezeigt. Die manuell aktivierte `employee_directory` lieferte wieder zwei bestehende Mitarbeiter-Cards im Frontend.
 
 Auch die manuelle Installation per FTP wurde erfolgreich getestet. Der ZIP-Upload wurde ursprünglich mit Version 1.0.0 geprüft. **Neu:** Das Update einer bestehenden Classic-Mode-Installation von Version 1.0.1 auf **1.1.0 direkt über den TYPO3 Extension Manager / TER** verlief ohne Fehlermeldung. Vor dem Update wurden ein SQL-Export und eine lokale Sicherung des Webspaces erstellt. Dies belegt ein erfolgreiches Update, jedoch keine vollständige Neuinstallation der Version 1.1.0 aus dem TER.
+
+## Aktualisierung auf Version 1.5.0
+
+Vor der Aktualisierung Dateien und Datenbank sichern. Nach der Aktualisierung der Extension die erforderlichen Datenbankschemaänderungen mit den TYPO3-Wartungswerkzeugen prüfen und durchführen. Anschließend den TYPO3-Cache leeren. Wir empfehlen, die Aktualisierung vor dem produktiven Einsatz in einer Testumgebung zu prüfen.
 
 ## Aktualisierung auf Version 1.4.0
 
@@ -212,11 +226,11 @@ routeEnhancers:
 
 ## Bedienung
 
-Besucher können Mitarbeiter nach Nachnamen suchen sowie nach Funktion, Abteilung und Anfangsbuchstaben des Nachnamens filtern. Über eine Profilkarte gelangt man zur Detailansicht. Der aktuelle Link **„Zurück zur Übersicht“** führt zur ungefilterten Liste. Die Rückkehr unter Beibehaltung der Filter ist für eine spätere Version vorgesehen.
+Besucher können Mitarbeiter nach Nachnamen suchen sowie nach Funktion, Abteilung und Anfangsbuchstaben des Nachnamens filtern. Sofern verfügbar, führt der Button „Mehr erfahren“ zur Detailansicht oder zu einer individuell verknüpften TYPO3-Seite. In der regulären SHOW-Detailansicht führt der Button **„Übersicht“** zurück zur ungefilterten Mitarbeiterliste. Die Rückkehr unter Beibehaltung der Filter ist für eine spätere Version vorgesehen.
 
-Mit dem Schalter **„Datensatz verbergen“** lässt sich die Anzeige eines Mitarbeiters im Frontend unterbinden. Die getrennten LIST- und SHOW-Plugins wurden mit neu angelegten Datensätzen in der frischen TYPO3-14.3.10-Composer-Installation erfolgreich getestet. Noch offene Grenzfälle sind weiter unten aufgeführt.
+Mit dem Schalter **„Datensatz verbergen“** lässt sich die Anzeige eines Mitarbeiters im Frontend unterbinden. In einem früheren Test wurden die getrennten LIST- und SHOW-Plugins mit neu angelegten Datensätzen in einer frischen TYPO3-14.3.10-Composer-Installation erfolgreich geprüft. Dieser Test stellt keine erneute Abnahme der Version 1.5.0 dar. Noch offene Grenzfälle sind weiter unten aufgeführt.
 
-Der **„Mehr“**-Button erscheint in der Liste nur bei Mitarbeitern mit einer Beschreibung. Im eigenständigen Listen-Plugin führt er zur konfigurierten Detailseite; der **„Zurück zur Übersicht“**-Button der eigenständigen Detailansicht führt zur konfigurierten Listenseite.
+Der **„Mehr erfahren“**-Button führt vorrangig zur individuellen TYPO3-Detailseite, sofern im Mitarbeiterdatensatz eine solche Seite verknüpft ist. Dafür ist keine Beschreibung im Mitarbeiterdatensatz erforderlich. Ist die verknüpfte Seite ausgeblendet oder gelöscht, wird der Button nicht angezeigt; es erfolgt kein automatischer Rückfall auf die SHOW-Detailansicht. Ist keine individuelle Detailseite hinterlegt, erscheint der Button bei vorhandener Beschreibung und führt zur regulären SHOW-Detailansicht. Bei getrennten LIST-/SHOW-Plugins verwendet diese die konfigurierte Detailseite; über den Button **„Übersicht“** gelangt man zurück zur konfigurierten Listenseite.
 
 ### Sichtbarkeit und Zugriff auf Mitarbeiterdatensätze (ab Version 1.3.0)
 
@@ -226,7 +240,7 @@ Die Auswahl der Frontend-Benutzergruppen war in der Testinstallation erst sichtb
 
 ## Sprachen
 
-Die Oberflächenbeschriftungen liegen auf Deutsch und Englisch vor; zusätzlich gibt es eine plattdeutsche Frontend-Übersetzung. **Die Fachdatensätze selbst sind bislang nicht für den TYPO3-Übersetzungsworkflow eingerichtet.** Eine übersetzte Bedienoberfläche bedeutet also nicht automatisch übersetzte Mitarbeiter-, Abteilungs- oder Funktionsdatensätze.
+Oberflächenübersetzungen sind auf Deutsch, Englisch und Russisch verfügbar. Zusätzlich ist eine plattdeutsche Frontend-Übersetzung enthalten. Mitarbeiter-, Abteilungs- und Funktionsdatensätze unterstützen den TYPO3-Übersetzungsworkflow. Oberflächenübersetzungen und Übersetzungen dieser Datensätze werden getrennt gepflegt; eine übersetzte Oberfläche übersetzt die Datensatzinhalte nicht automatisch.
 
 ## Bekannte Einschränkungen
 
@@ -315,7 +329,7 @@ Die folgenden Punkte dokumentieren teils frühere Tests von 1.0.x und teils Prü
 
 ## Ausblick und Roadmap
 
-Die Employee Directory wird schrittweise weiterentwickelt. Im Mittelpunkt stehen eine einfache Bedienung, eine übersichtliche Konfiguration und ein bewusst begrenzter Funktionsumfang. **Die folgenden Punkte sind Ideen beziehungsweise Entwicklungsabsichten, keine zugesagten Funktionen oder Veröffentlichungstermine.** Sie sind **nicht Bestandteil der veröffentlichten Version 1.4.0**.
+Die Employee Directory wird schrittweise weiterentwickelt. Im Mittelpunkt stehen eine einfache Bedienung, eine übersichtliche Konfiguration und ein bewusst begrenzter Funktionsumfang. **Die folgenden Punkte sind Ideen beziehungsweise Entwicklungsabsichten, keine zugesagten Funktionen oder Veröffentlichungstermine.** Sie gehören **nicht zum aktuellen Funktionsumfang**.
 
 * **Facettierte Filterung:** Die verfügbaren Filteroptionen sollen sich an bereits gewählte Suchkriterien anpassen, ohne aktive Auswahlen unzugänglich zu machen.
 * **Alternative Card-Layouts:** Zusätzlich zur bisherigen Card-Darstellung ist ein kompakteres Layout mit reduzierten Profilinformationen denkbar.

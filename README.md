@@ -4,7 +4,7 @@
 
 A TYPO3 extension for managing employee profiles and displaying a searchable, filterable employee directory.
 
-> **Project status:** Version **1.4.0** is published on [GitHub](https://github.com/dirklehmann68/employee-directory/releases/tag/v1.4.0). The new option hides department headings in the department-grouped LIST view and displays employees in one continuous card grid. Publication of version 1.4.0 in the [TYPO3 Extension Repository (TER)](https://extensions.typo3.org/extension/employee_directory) is still pending. The development build was tested with TYPO3 14.3.6 (Composer, Mittwald). The documented checks do not constitute a full regression test.
+> **Project status:** Version **1.5.0** is in preparation and has not yet been released. It adds support for localized employee records, optional links to individual TYPO3 detail pages, and Russian translations. Release testing is in progress; final test results and publication status will be documented before release.
 
 ## Features
 
@@ -17,9 +17,11 @@ A TYPO3 extension for managing employee profiles and displaying a searchable, fi
 * **New in version 1.3.0:** Optional department description displayed as a subline or paragraph, and an optional department link in the grouped LIST view.
 * **New in version 1.3.0:** Employee publication start and end (`starttime`, `endtime`) and access restrictions using TYPO3 frontend user groups (`fe_group`).
 * **New in version 1.4.0:** Optionally hide department headings, descriptions, and links in the department-grouped LIST view. All employees appear in one continuous card grid while the configured department order is preserved.
+* **New in version 1.5.0:** Support for localized employee records in multilingual TYPO3 installations.
+* **New in version 1.5.0:** Optionally link an employee record to an individual TYPO3 page to use as the employee's detail page.
 * Search by last name, filter by department or job function, and an alphabetical A–Z filter for last names.
 * Filter dropdowns include only departments and job functions assigned to employee records.
-* German and English interface labels, plus an additional Low German translation.
+* German, English, Low German, and Russian interface translations.
 * Integration through a TYPO3 Site Set, with a choice of standalone CSS or Bootstrap-oriented CSS.
 * Configurable filters, card content, images, placeholders, and frontend labels.
 
@@ -40,6 +42,18 @@ A TYPO3 extension for managing employee profiles and displaying a searchable, fi
 
 The Composer package name is `dirk-lehmann/employee-directory`; the TYPO3 extension key is `employee_directory`.
 
+To install the latest compatible stable version, run the following command from the TYPO3 project root:
+
+```bash
+composer require dirk-lehmann/employee-directory
+```
+
+When using DDEV, prefix the command with `ddev`. After installation, run the TYPO3 extension/database setup, for example with DDEV:
+
+```bash
+ddev exec vendor/bin/typo3 extension:setup
+```
+
 **Successfully tested installation via GitHub VCS (TYPO3 14.3.10, DDEV, 23 October 2026):** Register the public Git repository and install the development version from the TYPO3 project root:
 
 ```bash
@@ -47,11 +61,7 @@ composer config repositories.employee-directory vcs https://github.com/dirklehma
 composer require "dirk-lehmann/employee-directory:@dev"
 ```
 
-When using DDEV, prefix both commands with `ddev`. After installation, run the TYPO3 extension/database setup, for example:
-
-```bash
-ddev exec vendor/bin/typo3 extension:setup
-```
+When using DDEV, prefix both commands with `ddev`. Then run the extension/database setup described above.
 
 This GitHub installation method was verified in a fresh Composer project. **It describes the development workflow tested at that time; regular Composer installation is preferable for published versions.**
 
@@ -92,6 +102,10 @@ After installation, synchronize the database schema using `extension:setup` or t
 **Observation in this test environment:** With `automaticInstallation = 1`, ZIP uploads of both `employee_directory` and the official `container` extension failed with `Extension … is not available`; afterward, `typo3conf/ext/` was empty again. After automatic installation was disabled, both ZIP files uploaded successfully and appeared in the extension list. The manually activated `employee_directory` again displayed two existing employee cards in the frontend.
 
 Manual installation via FTP was also tested successfully. The original ZIP upload test used version 1.0.0. **New:** Updating an existing Classic Mode installation from 1.0.1 to **1.1.0 directly through the TYPO3 Extension Manager / TER** succeeded without errors. A SQL export and a local webspace backup were created before updating. This confirms a successful update, not a complete fresh installation of version 1.1.0 from TER.
+
+## Updating to version 1.5.0
+
+Back up files and the database before updating. After updating the extension, review and apply the required database schema changes using the TYPO3 maintenance tools, then flush the TYPO3 caches. We recommend testing the update in a staging environment before deploying it to production.
 
 ## Updating to version 1.4.0
 
@@ -212,11 +226,11 @@ routeEnhancers:
 
 ## Usage
 
-Visitors can search by employee last name and filter by job function, department, or the first letter of the last name. Profile cards link to detail views. The current **Back to overview** link returns to the unfiltered list. Preserving filters when navigating back is planned for a future version.
+Visitors can search for employees by last name and filter by job function, department, or the first letter of the last name. When available, the **View profile** button opens the detail view or an individually linked TYPO3 page. In the regular SHOW detail view, the **Overview** button returns to the unfiltered employee list. Preserving search and filter selections when returning to the list is planned for a future version.
 
-The **Hide record** toggle prevents an employee from appearing in the frontend. Separate LIST and SHOW plugins were successfully tested with newly created records in a fresh TYPO3 14.3.10 Composer installation. Outstanding edge cases are listed below.
+The **Hide record** toggle prevents an employee from appearing in the frontend. In an earlier test, the separate LIST and SHOW plugins were successfully checked with newly created records in a fresh TYPO3 14.3.10 Composer installation. This earlier test does not constitute acceptance testing of version 1.5.0. Outstanding edge cases are listed below.
 
-The **More** button appears in the list only for employees with a description. In the standalone list plugin, it opens the configured detail page; the **Back to overview** button in the standalone detail view leads to the configured list page.
+The **View profile** button links to the individual TYPO3 detail page if one is linked in the employee record. No employee description is required in this case. If the linked page is hidden or deleted, the button is not displayed; there is no automatic fallback to the SHOW detail view. If no individual detail page is configured, the button appears when an employee description is present and opens the regular SHOW detail view. With separate LIST/SHOW plugins, this view uses the configured detail page; the **Overview** button returns to the configured list page.
 
 ### Employee visibility and access (since version 1.3.0)
 
@@ -226,7 +240,7 @@ In the test installation, the frontend user group selector became visible only a
 
 ## Languages
 
-Interface labels are available in German and English; an additional Low German frontend translation is included. **The domain records themselves are not yet configured for TYPO3's translation workflow.** A translated interface does not automatically mean translated employee, department, or job-function records.
+Interface translations are available in German, English, and Russian. An additional Low German frontend translation is included. Employee, department, and job-function records support TYPO3's translation workflow. Interface translations and translations of these records are maintained separately; translating the interface does not automatically translate record content.
 
 ## Known limitations
 
@@ -281,6 +295,7 @@ Interface labels are available in German and English; an additional Low German f
 * **TYPO3 14.3.6, Composer, Mittwald:** The development build was deployed, four changed PHP files passed syntax checks, and six new database fields were added.
 * Department descriptions as sublines and paragraphs, and optional department links, were checked in the frontend.
 * **Styling:** Standalone and Bootstrap modes were checked with and without department grouping on desktop and at 390 pixels. The department link arrow and keyboard focus were checked in both modes.
+* **Scheduled visibility:** A future publication start was tested with both the combined plugin and separate LIST/SHOW plugins; the employee was not listed, and the detail request returned a 404 response. An expired publication end was tested with the combined plugin.
 * **Frontend access:** An employee restricted to a frontend user group was inaccessible without login (LIST and SHOW) and accessible after login as a member of the permitted group.
 * **Test scope:** These checks concern the development build. Installation of the published package, full regression testing, caching edge cases, and further access combinations (e.g. login with an unauthorized group) have not yet been documented.
 
@@ -314,7 +329,7 @@ Some items below document earlier 1.0.x tests, while others cover the published 
 
 ## Outlook and roadmap
 
-Employee Directory will be developed incrementally, with an emphasis on ease of use, clear configuration, and a deliberately manageable feature set. **The following items are ideas or development intentions, not promised features or release dates.** They are **not part of the published version 1.4.0**.
+Employee Directory will be developed incrementally, with an emphasis on ease of use, clear configuration, and a deliberately manageable feature set. **The following items are ideas or development intentions, not promised features or release dates.** They are **not part of the current feature set**.
 
 * **Faceted filtering:** Adapt available filter options to previously selected criteria without making active selections inaccessible.
 * **Alternative card layouts:** Consider a more compact layout with fewer profile details alongside the existing cards.
