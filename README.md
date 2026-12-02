@@ -4,7 +4,7 @@
 
 A TYPO3 extension for managing employee profiles and displaying a searchable, filterable employee directory.
 
-> **Project status:** Version **1.5.0** is ready for release preparation following functional testing in TYPO3 14.3.12 (Composer/DDEV). It has not yet been published.
+> **Project status:** Version **1.5.0** is the current stable release. It introduces multilingual record support, optional individual TYPO3 detail pages, Russian translations, and improved cache handling. Release testing was completed on 2 December 2026 using TYPO3 14.3.12 in a Composer/DDEV environment.
 
 ## Features
 

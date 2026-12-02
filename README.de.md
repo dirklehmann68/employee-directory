@@ -4,7 +4,7 @@
 
 Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung eines durchsuchbaren und filterbaren Mitarbeiterverzeichnisses.
 
-> **Projektstand:** Version **1.5.0** befindet sich nach erfolgreichen Funktionstests unter TYPO3 14.3.12 (Composer/DDEV) in der Release-Vorbereitung. Sie ist noch nicht veröffentlicht.
+> **Projektstand:** Version **1.5.0** ist die aktuelle stabile Version. Sie erweitert die Extension um mehrsprachige Datensätze, optionale individuelle TYPO3-Detailseiten, russische Übersetzungen und eine verbesserte Cache-Verarbeitung. Die Release-Prüfung wurde am 2. Dezember 2026 unter TYPO3 14.3.12 in einer Composer-/DDEV-Umgebung abgeschlossen.
 
 ## Funktionen
 
