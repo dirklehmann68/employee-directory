@@ -4,26 +4,26 @@
 
 A TYPO3 extension for managing employee profiles and displaying a searchable, filterable employee directory.
 
-> **Project status:** Version **1.5.0** is in preparation and has not yet been released. It adds support for localized employee records, optional links to individual TYPO3 detail pages, and Russian translations. Release testing is in progress; final test results and publication status will be documented before release.
+> **Project status:** Version **1.5.0** is ready for release preparation following functional testing in TYPO3 14.3.12 (Composer/DDEV). It has not yet been published.
 
 ## Features
 
-* Employee records with salutation/title, first and last name, photo, phone number, email, room, location, office hours, and a rich-text description.
-* Separate department and job-function records that can be assigned to employees.
+* Employee profiles with name, title, photo, contact details, location, office hours, and rich-text description.
+* Separate department and job-function records.
 * Three plugin variants: combined employee directory (LIST + SHOW), standalone employee list (LIST), and standalone employee detail view (SHOW).
-* Employee overview with profile cards and individual detail pages.
-* **New in version 1.1.0:** Choose between the standard list and a list grouped by department. Groups are sorted alphabetically by department name; employees within each group are sorted by last name and then first name. Employees without an assigned department appear in a separate group at the end.
-* **New in version 1.2.0:** In department-grouped LIST mode, optionally prioritize selected departments using a sortable selection in the plugin settings. Departments not selected remain visible in alphabetical order; employees without a department stay at the end. The standard list and SHOW view are unaffected.
-* **New in version 1.3.0:** Optional department description displayed as a subline or paragraph, and an optional department link in the grouped LIST view.
-* **New in version 1.3.0:** Employee publication start and end (`starttime`, `endtime`) and access restrictions using TYPO3 frontend user groups (`fe_group`).
-* **New in version 1.4.0:** Optionally hide department headings, descriptions, and links in the department-grouped LIST view. All employees appear in one continuous card grid while the configured department order is preserved.
-* **New in version 1.5.0:** Support for localized employee records in multilingual TYPO3 installations.
-* **New in version 1.5.0:** Optionally link an employee record to an individual TYPO3 page to use as the employee's detail page.
-* Search by last name, filter by department or job function, and an alphabetical A–Z filter for last names.
-* Filter dropdowns include only departments and job functions assigned to employee records.
-* German, English, Low German, and Russian interface translations.
-* Integration through a TYPO3 Site Set, with a choice of standalone CSS or Bootstrap-oriented CSS.
-* Configurable filters, card content, images, placeholders, and frontend labels.
+* Search by last name, department and job-function filters, and an alphabetical A–Z filter. Dropdowns contain only departments and job functions assigned to employees.
+* Standard card grid or department grouping, with optional custom department order, department descriptions and links, and a continuous grid without department headings.
+* Scheduled publication and frontend user-group access restrictions.
+* Configurable filters, card content, photos, placeholders, and frontend labels.
+* TYPO3 Site Set integration with standalone or Bootstrap-oriented CSS.
+* German, English and Russian interface translations, plus Low German frontend labels.
+
+### What's new in version 1.5.0
+
+* Localization of employee, department, and job-function records using TYPO3's translation workflow.
+* Optional individual TYPO3 detail pages, configurable separately for each employee translation.
+* Improved handling of cached lists at scheduled employee publication start and end times.
+* Russian interface translations and corrected XLIFF namespaces across the language files.
 
 ## Preview
 
@@ -105,7 +105,13 @@ Manual installation via FTP was also tested successfully. The original ZIP uploa
 
 ## Updating to version 1.5.0
 
-Back up files and the database before updating. After updating the extension, review and apply the required database schema changes using the TYPO3 maintenance tools, then flush the TYPO3 caches. We recommend testing the update in a staging environment before deploying it to production.
+1. Back up files and the database.
+2. Update the extension using the installation method appropriate to your project.
+3. In **Admin Tools → Maintenance → Analyze Database Structure**, review and apply the required schema changes, including localization fields and indexes and the individual detail-page field.
+4. Flush TYPO3 caches.
+5. Verify existing employee records, filters, detail links, and any configured language versions.
+
+An update from 1.4.0 to the 1.5.0 development build was successfully tested in TYPO3 14.3.12 with Composer/DDEV. Test the update in a staging environment before deploying to production.
 
 ## Updating to version 1.4.0
 
@@ -228,9 +234,9 @@ routeEnhancers:
 
 Visitors can search for employees by last name and filter by job function, department, or the first letter of the last name. When available, the **View profile** button opens the detail view or an individually linked TYPO3 page. In the regular SHOW detail view, the **Overview** button returns to the unfiltered employee list. Preserving search and filter selections when returning to the list is planned for a future version.
 
-The **Hide record** toggle prevents an employee from appearing in the frontend. In an earlier test, the separate LIST and SHOW plugins were successfully checked with newly created records in a fresh TYPO3 14.3.10 Composer installation. This earlier test does not constitute acceptance testing of version 1.5.0. Outstanding edge cases are listed below.
+The **Hide record** toggle prevents an employee from appearing in the frontend. In an earlier test, the separate LIST and SHOW plugins were successfully checked with newly created records in a fresh TYPO3 14.3.10 Composer installation. Current 1.5.0 test results are summarized below.
 
-The **View profile** button links to the individual TYPO3 detail page if one is linked in the employee record. No employee description is required in this case. If the linked page is hidden or deleted, the button is not displayed; there is no automatic fallback to the SHOW detail view. If no individual detail page is configured, the button appears when an employee description is present and opens the regular SHOW detail view. With separate LIST/SHOW plugins, this view uses the configured detail page; the **Overview** button returns to the configured list page.
+The **View profile** button links to the individual TYPO3 detail page if one is linked in the employee record. No employee description is required in this case. If the linked page is unavailable, the button is not usable; there is no automatic fallback to the SHOW detail view. A hidden target page was tested in 1.5.0; deleted targets require further verification. If no individual detail page is configured, the button appears when an employee description is present and opens the regular SHOW detail view. With separate LIST/SHOW plugins, this view uses the configured detail page; the **Overview** button returns to the configured list page.
 
 ### Employee visibility and access (since version 1.3.0)
 
@@ -238,9 +244,41 @@ In the **Access** tab, editors can configure publication start, publication end,
 
 In the test installation, the frontend user group selector became visible only after at least one frontend user group had been created. The same behavior was observed in a TYPO3 core content element.
 
-## Languages
+### Individual detail pages (since version 1.5.0)
 
-Interface translations are available in German, English, and Russian. An additional Low German frontend translation is included. Employee, department, and job-function records support TYPO3's translation workflow. Interface translations and translations of these records are maintained separately; translating the interface does not automatically translate record content.
+In the employee record's **Detail view** tab, optionally select an individual TYPO3 page. This allows editors to build a custom profile using ordinary TYPO3 content elements instead of the regular SHOW view.
+
+* With a valid individual page assigned, **View profile** opens that page, even without an employee description.
+* With no individual page assigned, the regular SHOW view is used when an employee description is available.
+* A hidden individual page does not trigger an automatic fallback to SHOW.
+
+The individual page is responsible for its own content and navigation back to the directory.
+
+## Languages and multilingual records
+
+Interface translations are available in German, English and Russian, with an additional Low German frontend translation. Interface labels and database record translations are maintained separately.
+
+### Setting up a multilingual directory
+
+1. Configure the required languages and fallback behavior in the TYPO3 site configuration.
+2. Translate the directory page and, when using separate plugins, the page containing the regular SHOW view. Ensure the translated pages and their plugin content elements are enabled.
+3. Localize the record storage folder as appropriate for the TYPO3 backend workflow.
+4. Translate employee, department, and job-function records using TYPO3's localization tools. Enable the translated records.
+5. Keep employee relations assigned to the original department and job-function records. TYPO3 resolves their translations in the frontend.
+6. Verify the list, filter options, detail views, and navigation in each language.
+
+With the site configured to fall back to the default language, untranslated records can remain visible in their original language while interface labels follow the current frontend language. German-to-English localization and German fallback were verified in the 1.5.0 test installation.
+
+### Language-specific detail pages
+
+The individual detail-page field can be configured independently in each employee translation. Editors are not required to create a custom page for every language.
+
+| Employee language | Individual detail page | Result |
+| --- | --- | --- |
+| German | Assigned | Individual TYPO3 page |
+| English | Empty | Regular SHOW view (with a description) |
+
+The reverse configuration is also possible and was tested: a regular German SHOW view and an individual English detail page. For custom pages, configure and enable the appropriate page translations and verify the resulting links.
 
 ## Known limitations
 
@@ -249,7 +287,7 @@ Interface translations are available in German, English, and Russian. An additio
 * Multiple independently filterable plugin instances on the same page have not yet been tested.
 * A Route Enhancer for human-readable URLs is not provided automatically; a complete configuration example appears above.
 * Returning to the list does not preserve active filters.
-* Navigation between separate LIST/SHOW plugins was successfully tested in both directions in the fresh installation. Direct links to hidden/deleted records, missing target page IDs, multiple instances, and caching edge cases require further testing; scheduled visibility and group access tests for 1.3.0 are documented below.
+* Additional direct-link, deleted-record, missing-target, multiple-instance and caching edge cases remain to be tested. Scheduled visibility and selected access restrictions have been tested as described below.
 * A missing list page ID may cause a frontend exception when using the standalone detail view's back link. Configure both page IDs.
 * ZIP upload and manual activation in Classic Mode were successfully tested on TYPO3 14.3.7 (version 1.0.0). A subsequent **TER update from 1.0.1 to 1.1.0** succeeded on the same TYPO3 version; a complete fresh 1.1.0 installation with all functional tests remains outstanding.
 
@@ -264,68 +302,49 @@ Interface translations are available in German, English, and Russian. An additio
 | Department or job function is missing from a filter | Check that it exists, is accessible, and is assigned to visible employees. |
 | No CSS styling | Check Site Set dependencies and the selected CSS mode. Bootstrap itself must be included separately. In one test site, the Clear options for Constants and Setup in an additional TypoScript record prevented the extension stylesheet from loading; disabling both restored it. |
 | Frontend user group selector is missing | Check whether at least one frontend user group exists. |
+| Interface labels are translated but employee data remains in the default language | Check that the translated LIST and SHOW pages and their plugin content elements are enabled, that record translations exist and are enabled, and that site fallback settings are correct. |
 | Images are missing | Check file references, permissions, and TYPO3 image processing. |
 | Rich text renders unexpectedly | Check the rich-text editor and effective TypoScript configuration. |
 | Filters are lost after returning to the overview | Known limitation; an improvement is planned for a future version. |
 | Standalone detail back link triggers `RequiredArgumentMissingException` | Check **Sites → Settings → Employee Directory → Page linking → Page for employee list** and enter the actual page ID of the standalone list. The default `0` is unsuitable in this setup. |
 
-### Test status of the published 1.1.0 release
+## Test status and release history
 
-* **TYPO3 14.3.6, Composer, Mittwald (6–7 November 2026):** The local development build was transferred via SSH/SCP into a separate staging directory and then deployed to the test installation. The previous active extension was backed up; a directory comparison confirmed that the deployed files matched the staging version.
-* The modified `EmployeeController.php` passed PHP syntax checking. `EmployeeList.xml`, `locallang.xlf`, and `de.locallang.xlf` passed XML syntax checks. These checks do not replace functional testing.
-* The new **Display** FlexForm tab was verified in the backend with its German label and the choices **Standard view** and **Grouped by department**. The **Card content** and **Images** tabs remained available.
-* The department-grouped employee list was visually checked in Bootstrap mode with several departments, rows containing one or two cards, and a narrow layout. Hiding the department field within individual cards was tested using the existing plugin setting.
-* **Combined filtering verified:** Searching for `Dauer` while selecting the job function `Unfallchirurg` returned only **Dr. med. Manfred Dauerbruch** under the **Unfallchirurgie** department heading. The A–Z filter also visibly adjusted. This confirms the tested combination, not every possible filter combination.
-* During an earlier test, deploying new extension files required a database schema update (`hidden` fields for departments and job functions). Afterward, backend records and frontend output were accessible again.
-* **TYPO3 14.3.7, Classic Mode, ALL-INKL / as-sura.de (7 November 2026):** The published **1.1.0** release was installed as an update from version 1.0.1 through the TER-backed Extension Manager. The update completed without errors; all three FlexForm tabs and the display selection were checked in the backend.
-* **Frontend checks on as-sura.de:** The grouped list displayed employee cards under the expected department headings. Selected search/filter cases, the empty-results message, and a newly created employee **without a department** were checked. The **Without department** group appeared after the regular departments; the card and placeholder image also rendered.
-* **Still pending:** systematic regression testing of all filter and display combinations, language variants, caching and routing edge cases, and a complete fresh installation of the published 1.1.0 release. Successful individual checks are not exhaustive acceptance testing.
+### Version 1.5.0 – release testing (1–2 December 2026)
 
-## Version 1.2.0 tests and publication (11 November 2026)
+**Environment:** TYPO3 14.3.12, PHP 8.4.24, Composer/DDEV. An existing 1.4.0 installation was updated to the 1.5.0 development build, with required database schema changes applied. The final tested code revision was `c9fb52c`.
 
-* **TYPO3 14.3.6, Composer, Mittwald:** The optional department-order selector was populated from departments in the configured record storage and saved successfully. The selected department order was checked in the grouped frontend list. Unselected departments continued alphabetically; employees without a department remained last.
-* The list configuration was tested with German and English backend labels, including the new descriptions for the three FlexForm tabs and department ordering.
-* **Styling:** The alignment of the “More” action buttons at the bottom of employee cards was visually verified in standalone mode on Mittwald after a CSS adjustment.
-* **Release:** Commit `4fca60b` was pushed to GitHub, tag `v1.2.0` was created, and version 1.2.0 was published as the latest stable version in TER.
-* **TYPO3 14.3.7, Classic Mode, ALL-INKL / as-sura.de:** After updating to 1.2.0, editing the plugin initially triggered a constructor error involving `DepartmentItemsProvider`. Running **Admin Tools → Maintenance → Flush TYPO3 and PHP Cache** resolved the issue.
-* **Still pending:** systematic regression testing across all views, filter combinations, languages, routing, and caching edge cases. These successful individual checks are not a complete acceptance test.
+| Test | Result |
+| --- | --- |
+| Composer update from 1.4.0 and database schema synchronization | Passed |
+| Existing employee list, search and combined filters | Passed |
+| Individual detail page assignment and removal | Passed |
+| Hidden individual detail page | Passed: profile action unavailable, no automatic SHOW fallback |
+| Future publication start and expired publication end | Passed |
+| Automatic list visibility changes at scheduled start and end without manual cache clearing | Passed |
+| Direct regular detail URL for an expired employee | Passed: 404 response |
+| German/English record localization and translated filter options | Passed |
+| English department, job-function, name and A–Z filter combinations | Passed |
+| English SHOW view, translated description and return navigation | Passed |
+| Default-language fallback in LIST and SHOW | Passed |
+| Individual English detail page and language-specific choice of detail view | Passed |
+| XLIFF syntax checks and corrected backend tab labels after Composer update | Passed |
 
-## Version 1.3.0 tests (16–18 November 2026)
+Composer reported no security vulnerability advisories during the tested updates. The final XLIFF correction was installed through Composer and the affected backend labels were checked again.
 
-* **TYPO3 14.3.6, Composer, Mittwald:** The development build was deployed, four changed PHP files passed syntax checks, and six new database fields were added.
-* Department descriptions as sublines and paragraphs, and optional department links, were checked in the frontend.
-* **Styling:** Standalone and Bootstrap modes were checked with and without department grouping on desktop and at 390 pixels. The department link arrow and keyboard focus were checked in both modes.
-* **Scheduled visibility:** A future publication start was tested with both the combined plugin and separate LIST/SHOW plugins; the employee was not listed, and the detail request returned a 404 response. An expired publication end was tested with the combined plugin.
-* **Frontend access:** An employee restricted to a frontend user group was inaccessible without login (LIST and SHOW) and accessible after login as a member of the permitted group.
-* **Test scope:** These checks concern the development build. Installation of the published package, full regression testing, caching edge cases, and further access combinations (e.g. login with an unauthorized group) have not yet been documented.
+**Test scope:** These are successful checks of the development build, not a fresh installation of the published 1.5.0 package. Classic Mode update to 1.5.0, exhaustive language and access combinations, additional routing and caching edge cases, and a fresh installation of the final tagged package remain unverified. Backup restoration was not tested.
 
-## Version 1.4.0 tests (21 November 2026)
+### Earlier versions
 
-* **TYPO3 14.3.6, Composer, Mittwald:** The new FlexForm option was verified in the backend. German labels and descriptions appeared correctly after re-uploading the language file and flushing TYPO3 caches.
-* **Standalone mode:** With the switch enabled, a continuous card grid appeared without department headings, descriptions, or links. The configured department order was preserved. Disabling the switch restored the previous grouping, including department descriptions and links.
-* **Bootstrap mode:** The heading-free layout was visually checked with separate LIST/SHOW plugins. Language files were also checked.
-* **Test scope:** The modified controller passed PHP syntax checking; `git diff --check` reported no issues. A full regression test and a fresh installation of the published release package have not been performed.
+| Version | Verified features and installation history |
+| --- | --- |
+| 1.0.x | Fresh Composer/DDEV installation on TYPO3 14.3.10; LIST/SHOW, filters, images, placeholders, Site Set and CSS settings. Classic Mode ZIP upload and manual activation of 1.0.0 on TYPO3 14.3.7. |
+| 1.1.0 | Department grouping, selected combined filters, Bootstrap layout, empty results and employees without departments. Composer staging on TYPO3 14.3.6 and TER update from 1.0.1 on TYPO3 14.3.7. |
+| 1.2.0 | Custom department ordering, German/English backend labels, standalone card button alignment; published to TER. Classic Mode update required a full TYPO3/PHP cache flush to resolve a dependency injection error. |
+| 1.3.0 | Department descriptions and links, desktop and narrow layouts in both CSS modes, scheduled visibility, and selected frontend user-group access cases in TYPO3 14.3.6 Composer staging. |
+| 1.4.0 | Continuous card grid without department headings, preserved department ordering, restoration of grouping, and standalone/Bootstrap display checks in TYPO3 14.3.6 Composer staging. |
 
-## Test history and further checks
-
-Some items below document earlier 1.0.x tests, while others cover the published 1.1.0 release. **Earlier tests must not automatically be treated as a renewed acceptance test of 1.1.0.**
-
-* Installation from the public GitHub VCS repository in an **independent TYPO3 14.3.10 Composer/DDEV project** (23 October 2026).
-* Composer dependencies and TYPO3 database schema verified in that project.
-* Site Set and selection between standalone and Bootstrap stylesheets tested without demo TypoScript.
-* Department, job function, and employee created in a new record storage location.
-* List, detail view, images, placeholders, rich text, search, filters, reset, and empty-result display tested in the fresh project.
-* Individual card-content and image toggles, Site Set filters, and labels tested.
-* LIST → SHOW → LIST navigation verified, including another run with both page IDs configured.
-* German frontend labels verified in the fresh installation.
-* ZIP upload and manual activation in Classic Mode on TYPO3 14.3.7 successfully tested (14 October 2026).
-* Test all features with **page caching explicitly enabled**, plus additional caching edge cases.
-* Test direct links to hidden/deleted employees, missing page ID configuration, and multiple plugin instances.
-* Explicitly test the English interface and additional record-visibility cases.
-* Test a complete fresh Classic Mode installation, including schema synchronization, new records, and all features.
-* Update screenshots as needed to reflect the published feature set.
-* **1.1.0 – verified:** Department grouping, new tabs with German labels, Bootstrap layout, and selected filter combinations (Mittwald); plus TER update, backend display selection, grouped frontend list, empty results, and an employee without a department (as-sura.de).
-* **1.1.0 – still pending:** exhaustive checks of both views and all filter combinations, language variants, multiple plugin instances, caching edge cases, and a complete fresh installation of the published release package.
+Earlier tests were performed on the versions and environments indicated and do not constitute exhaustive regression testing of 1.5.0.
 
 ## Outlook and roadmap
 

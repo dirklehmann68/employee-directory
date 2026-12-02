@@ -8,20 +8,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Added support for localized employee records.
-- Added an optional link to an individual TYPO3 page as an employee's detail page.
-- Added Russian translations.
+- Support for localized employee, department, and job-function records using TYPO3's translation workflow, including language fallback according to the site configuration.
+- Optional links from employee records to individual TYPO3 pages as an alternative to the regular SHOW detail view.
+- Language-specific detail page selection: each employee translation can use an individual TYPO3 page or the regular SHOW view independently.
+- Russian interface translations.
+
+### Changed
+
+- The profile button is disabled when the assigned individual detail page is hidden; it does not automatically fall back to the regular SHOW view. Removing the page assignment restores the regular SHOW behavior when an employee description is available.
+- Restructured and updated the English and German README files with multilingual setup instructions, individual detail page configuration, and release test results.
 
 ### Fixed
 
 - Fixed employee cards in standalone mode so that the content column uses the full card width when neither an employee image nor a placeholder image is displayed.
 - Improved cache invalidation when employee records change.
-- Improved cache handling for scheduled employee visibility.
+- Improved cache handling for scheduled employee visibility, allowing employees to appear or disappear at their configured publication times without manually clearing caches in the tested setup.
+- Added the missing XLIFF 1.2 namespace to all ten language files, resolving missing backend tab labels.
+- Corrected XML formatting in the Russian language files without changing translation text.
 
 ### Upgrade notes
 
-- Update the database schema using the TYPO3 maintenance tools.
+- Back up the TYPO3 installation files and database before updating.
+- Review and apply the required database schema changes using the TYPO3 maintenance tools, including localization fields, the individual detail page field, and related indexes.
 - Clear the TYPO3 caches after updating.
+- For multilingual installations, ensure that the relevant page and plugin translations are configured and enabled, and verify the site language fallback settings.
+- Verify LIST and SHOW behavior, including individual detail page assignments, before deploying to production.
 
 ## [1.4.0] - 2026-11-21
 
