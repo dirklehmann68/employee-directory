@@ -4,7 +4,7 @@
 
 Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung eines durchsuchbaren und filterbaren Mitarbeiterverzeichnisses.
 
-> **Projektstand:** Version **1.5.0** ist die aktuelle stabile Version. Sie erweitert die Extension um mehrsprachige Datensätze, optionale individuelle TYPO3-Detailseiten, russische Übersetzungen und eine verbesserte Cache-Verarbeitung. Die Release-Prüfung wurde am 2. Dezember 2026 unter TYPO3 14.3.12 in einer Composer-/DDEV-Umgebung abgeschlossen.
+> **Projektstand:** Version **1.5.1** ist die aktuelle stabile Version. Sie korrigiert die Cache-Invalidierung beim Bearbeiten und erstmaligen Anlegen von Übersetzungen für Funktionen und Abteilungen. Die Release-Prüfung wurde am 4. Dezember 2026 in drei Installationen im Composer- und Classic Mode mit ein- und mehrsprachigen Konfigurationen erfolgreich abgeschlossen.
 
 ## Funktionen
 
@@ -17,6 +17,20 @@ Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung 
 * Konfigurierbare Filter, Karteninhalte, Fotos, Platzhalter und Frontend-Beschriftungen.
 * Integration über ein TYPO3 Site Set mit Standalone- oder Bootstrap-orientiertem CSS.
 * Deutsche, englische und russische Oberflächenübersetzungen sowie plattdeutsche Frontend-Beschriftungen.
+
+### Neu in Version 1.5.1
+
+Version 1.5.1 ist ein Bugfix-Release zur Verbesserung der
+Cache-Invalidierung bei mehrsprachigen Datensätzen.
+
+- Änderungen bestehender Funktions- und Abteilungsübersetzungen
+  werden automatisch im Frontend berücksichtigt.
+- Auch erstmalig angelegte Übersetzungen werden ohne manuelles
+  Leeren des Frontend-Caches berücksichtigt.
+- Die Korrekturen betreffen die LIST- und SHOW-Ansicht
+  einschließlich der Filter.
+- Es sind keine Datenbankschemaänderungen oder zusätzlichen
+  Konfigurationseinstellungen erforderlich.
 
 ### Neu in Version 1.5.0
 
@@ -309,6 +323,36 @@ Auch die umgekehrte Konfiguration ist möglich und wurde erfolgreich getestet: r
 | Rücklink der eigenständigen Detailansicht erzeugt `RequiredArgumentMissingException` | **Sites → Settings → Employee Directory → Page linking → Page for employee list** prüfen und die tatsächliche Seiten-ID der eigenständigen Liste eintragen. Der Standardwert `0` ist für diese Konstellation ungeeignet. |
 
 ## Teststand und Versionshistorie
+
+### Version 1.5.1 – Release-Prüfung (04.12.2026)
+
+Die Cache-Korrekturen wurden in drei bestehenden produktiven
+TYPO3-Installationen bei zwei unterschiedlichen Hosting-Anbietern
+mit unterschiedlichen TYPO3-Versionsständen geprüft.
+
+| Hosting | TYPO3 | PHP | Installationsart | Sprachkonfiguration | Bestanden |
+| --- | --- | --- | --- | --- | ---: |
+| Mittwald | 14.3.6 | 8.5 | Composer | Mehrsprachig | 18/18 |
+| ALL-INKL | 14.3.12 | 8.5 | Classic Mode | Einsprachig | 14/14 |
+| ALL-INKL | 14.3.7 | 8.5 | Classic Mode | Mehrsprachig | 16/16 |
+| **Gesamt** | | | | | **48/48** |
+
+Die Prüfungen umfassten:
+
+- Änderungen bestehender Funktionen und Abteilungen
+- Änderungen bestehender Mitarbeiterdatensätze
+- Änderungen bestehender Übersetzungen
+- Erstmaliges Anlegen von Übersetzungen
+- Anlegen neuer Mitarbeiter
+- Deaktivieren und erneutes Aktivieren von Mitarbeitern
+- Automatische Cache-Invalidierung in LIST, Filter und SHOW
+
+Die Frontend-Prüfungen wurden mit Firefox im privaten Modus und Microsoft Edge durchgeführt.
+
+Innerhalb der geprüften Szenarien wurden keine Regressionen festgestellt.
+
+**Prüfumfang:** Die Ergebnisse beziehen sich auf den Entwicklungsstand von Version 1.5.1. Die zeitgesteuerte Sichtbarkeit mittels starttime und endtime wurde in dieser Testreihe nicht erneut geprüft. Die entsprechende
+Implementierung blieb unverändert. Eine Neuinstallation des final veröffentlichten Pakets wurde noch nicht geprüft.
 
 ### Version 1.5.0 – Release-Prüfung (01.–02.12.2026)
 

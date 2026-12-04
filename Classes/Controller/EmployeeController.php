@@ -34,7 +34,9 @@ class EmployeeController extends ActionController
 
         if ($cacheCollector !== null) {
             $cacheCollector->addCacheTags(
-                new CacheTag('tx_employeedirectory_domain_model_employee')
+                new CacheTag('tx_employeedirectory_domain_model_employee'),
+                new CacheTag('tx_employeedirectory_domain_model_jobfunction'),
+                new CacheTag('tx_employeedirectory_domain_model_department')
             );
 
             $scope = $this->employeeCacheLifetimeService->getStorageScope(
@@ -192,6 +194,16 @@ class EmployeeController extends ActionController
 
     public function showAction(int $employee): ResponseInterface
     {
+        $cacheCollector = $this->request->getAttribute('frontend.cache.collector');
+
+        if ($cacheCollector !== null) {
+            $cacheCollector->addCacheTags(
+                new CacheTag('tx_employeedirectory_domain_model_employee'),
+                new CacheTag('tx_employeedirectory_domain_model_jobfunction'),
+                new CacheTag('tx_employeedirectory_domain_model_department')
+            );
+        }
+
         $employee = $this->employeeRepository->findByUid($employee);
 
         if ($employee === null) {

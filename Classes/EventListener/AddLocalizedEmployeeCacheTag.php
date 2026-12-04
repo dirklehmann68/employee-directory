@@ -12,7 +12,11 @@ use TYPO3\CMS\Core\Domain\Event\AfterRecordLanguageOverlayEvent;
 
 final readonly class AddLocalizedEmployeeCacheTag
 {
-    private const TABLE = 'tx_employeedirectory_domain_model_employee';
+    private const TABLES = [
+        'tx_employeedirectory_domain_model_employee',
+        'tx_employeedirectory_domain_model_department',
+        'tx_employeedirectory_domain_model_jobfunction',
+    ];
 
     public function __construct(
         private EventDispatcherInterface $eventDispatcher,
@@ -21,7 +25,9 @@ final readonly class AddLocalizedEmployeeCacheTag
     #[AsEventListener]
     public function __invoke(AfterRecordLanguageOverlayEvent $event): void
     {
-        if ($event->getTable() !== self::TABLE) {
+        $table = $event->getTable();
+
+        if (!in_array($table, self::TABLES, true)) {
             return;
         }
 
@@ -35,7 +41,7 @@ final readonly class AddLocalizedEmployeeCacheTag
         $this->eventDispatcher->dispatch(
             new AddCacheTagEvent(
                 new CacheTag(
-                    name: self::TABLE . '_' . $localizedUid
+                    name: $table . '_' . $localizedUid
                 ),
             ),
         );

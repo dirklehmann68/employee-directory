@@ -4,6 +4,25 @@ All notable changes to Employee Directory for TYPO3 are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.1] - 2026-12-04
+
+### Fixed
+
+- Fixed cache invalidation when existing translations of job functions
+  and departments are modified.
+- Fixed cache invalidation when translations of job functions
+  and departments are created for the first time.
+- Added table-level cache tags for employees, job functions
+  and departments in both LIST and SHOW views.
+
+### Testing
+
+- Successfully verified 48 test checkpoints across three installations.
+- Tested Composer and Classic Mode installations.
+- Tested single-language and multilingual configurations.
+- No regressions detected within the tested scenarios.
+- No database schema changes required.
+
 ## [1.5.0] - 2026-12-02
 
 ### Added
@@ -117,6 +136,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 <!-- Historical entries are reconstructed from project documentation and development records. -->
 
+[1.5.1]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.5.1
 [1.5.0]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.5.0
 [1.4.0]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.4.0
 [1.3.0]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.3.0

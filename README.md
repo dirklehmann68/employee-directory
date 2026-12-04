@@ -4,7 +4,7 @@
 
 A TYPO3 extension for managing employee profiles and displaying a searchable, filterable employee directory.
 
-> **Project status:** Version **1.5.0** is the current stable release. It introduces multilingual record support, optional individual TYPO3 detail pages, Russian translations, and improved cache handling. Release testing was completed on 2 December 2026 using TYPO3 14.3.12 in a Composer/DDEV environment.
+> **Project status:** Version **1.5.1** is the current stable release. It fixes cache invalidation when existing translations of job functions and departments are modified or when translations are created for the first time. Release testing was successfully completed on 4 December 2026 across three Composer and Classic Mode installations with single-language and multilingual configurations.
 
 ## Features
 
@@ -17,6 +17,19 @@ A TYPO3 extension for managing employee profiles and displaying a searchable, fi
 * Configurable filters, card content, photos, placeholders, and frontend labels.
 * TYPO3 Site Set integration with standalone or Bootstrap-oriented CSS.
 * German, English and Russian interface translations, plus Low German frontend labels.
+
+### What's new in version 1.5.1
+
+Version 1.5.1 is a bugfix release that improves cache
+invalidation for multilingual records.
+
+- Changes to existing translations of job functions and
+  departments are automatically reflected in the frontend.
+- Newly created translations are also reflected without
+  manually clearing the frontend cache.
+- The fixes apply to LIST and SHOW views, including filters.
+- No database schema changes or additional configuration
+  settings are required.
 
 ### What's new in version 1.5.0
 
@@ -309,6 +322,41 @@ The reverse configuration is also possible and was tested: a regular German SHOW
 | Standalone detail back link triggers `RequiredArgumentMissingException` | Check **Sites → Settings → Employee Directory → Page linking → Page for employee list** and enter the actual page ID of the standalone list. The default `0` is unsuitable in this setup. |
 
 ## Test status and release history
+
+### Version 1.5.1 – release testing (4 December 2026)
+
+The cache fixes were verified in three existing production
+TYPO3 installations across two different hosting providers
+and different TYPO3 versions.
+
+| Hosting | TYPO3 | PHP | Installation type | Language configuration | Passed |
+| --- | --- | --- | --- | --- | ---: |
+| Mittwald | 14.3.6 | 8.5 | Composer | Multilingual | 18/18 |
+| ALL-INKL | 14.3.12 | 8.5 | Classic Mode | Single-language | 14/14 |
+| ALL-INKL | 14.3.7 | 8.5 | Classic Mode | Multilingual | 16/16 |
+| **Total** | | | | | **48/48** |
+
+The tests covered:
+
+- Modifying existing job functions and departments
+- Modifying existing employee records
+- Modifying existing translations
+- Creating translations for the first time
+- Creating new employee records
+- Deactivating and reactivating employee records
+- Automatic cache invalidation in LIST, filters and SHOW
+
+Frontend testing was performed using Firefox in private
+browsing mode and Microsoft Edge.
+
+No regressions were detected within the tested scenarios.
+
+**Test scope:** The results refer to the development build
+of version 1.5.1. Scheduled visibility using starttime and
+endtime was not retested during this test series.
+The corresponding implementation remained unchanged.
+A fresh installation of the final published package has
+not yet been tested.
 
 ### Version 1.5.0 – release testing (1–2 December 2026)
 
