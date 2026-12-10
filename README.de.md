@@ -4,19 +4,54 @@
 
 Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung eines durchsuchbaren und filterbaren Mitarbeiterverzeichnisses.
 
-> **Projektstand:** Version **1.5.1** ist die aktuelle stabile Version. Sie korrigiert die Cache-Invalidierung beim Bearbeiten und erstmaligen Anlegen von Übersetzungen für Funktionen und Abteilungen. Die Release-Prüfung wurde am 4. Dezember 2026 in drei Installationen im Composer- und Classic Mode mit ein- und mehrsprachigen Konfigurationen erfolgreich abgeschlossen.
+> **Projektstand:** Version **1.5.2** erweitert die Mehrsprachigkeit
+> um sprachabhängige alphabetische Navigation, sprachgerechte Sortierung,
+> eine verbesserte Nachnamenssuche und konsistente Abteilungsreihenfolgen.
+> Die Entwicklungsfassung wurde erfolgreich in Composer- und Classic-Mode-
+> Installationen mit mehrsprachigen Konfigurationen und TYPO3-Workspaces getestet.
 
 ## Funktionen
 
 * Mitarbeiterprofile mit Anrede/Titel, Vor- und Nachnamen, Foto, Kontaktdaten, Raum, Standort, Sprechzeiten und Rich-Text-Beschreibung.
 * Eigene Datensätze für Abteilungen und Funktionen.
 * Drei Plugin-Varianten: kombiniertes Mitarbeiterverzeichnis (LIST + SHOW), eigenständige Mitarbeiterliste (LIST) und eigenständige Detailansicht (SHOW).
-* Suche nach Nachnamen, Filter nach Abteilung und Funktion sowie alphabetischer A–Z-Filter. Die Auswahllisten enthalten nur Abteilungen und Funktionen, die Mitarbeitern zugeordnet sind.
+* Optionale individuelle TYPO3-Detailseiten, separat konfigurierbar für jede Mitarbeiterübersetzung.
+* Nachnamenssuche unabhängig von Groß-/Kleinschreibung und diakritischen Zeichen, einschließlich gängiger alternativer Schreibweisen.
+* Abteilungs- und Funktionsfilter mit Optionen, die verfügbaren Mitarbeitern zugeordnet sind.
+* Sprachabhängige alphabetische Navigation mit dynamischer Erweiterung um zusätzliche Anfangszeichen.
+* Sprachgerechte Sortierung von Mitarbeitern, Abteilungen und Funktionen.
 * Standard-Kartenraster oder Gruppierung nach Abteilungen mit optionaler individueller Abteilungsreihenfolge, Abteilungsbeschreibungen und Links sowie einem durchgehenden Raster ohne Abteilungsüberschriften.
+* Übersetzbare Mitarbeiterdatensätze einschließlich Vor- und Nachnamen sowie übersetzbare Abteilungen und Funktionen.
 * Zeitgesteuerte Veröffentlichung und Zugriffsbeschränkungen über Frontend-Benutzergruppen.
 * Konfigurierbare Filter, Karteninhalte, Fotos, Platzhalter und Frontend-Beschriftungen.
 * Integration über ein TYPO3 Site Set mit Standalone- oder Bootstrap-orientiertem CSS.
-* Deutsche, englische und russische Oberflächenübersetzungen sowie plattdeutsche Frontend-Beschriftungen.
+* Zwölf unterstützte Sprachen: Deutsch, Englisch, Russisch, Plattdeutsch, Französisch, Niederländisch, Italienisch, Spanisch, Dänisch, Polnisch, Schwedisch und Tschechisch.
+
+### Neu in Version 1.5.2
+
+Version 1.5.2 konzentriert sich auf mehrsprachige Mitarbeiterverzeichnisse,
+sprachabhängige Navigation und konsistente Abteilungsreihenfolgen.
+
+- Acht zusätzliche Oberflächensprachen: Französisch, Niederländisch,
+  Italienisch, Spanisch, Dänisch, Polnisch, Schwedisch und Tschechisch.
+- Unabhängig voneinander übersetzbare Vor- und Nachnamen.
+- Sprachabhängige Alphabete einschließlich des vollständigen
+  tschechischen Alphabets mit 42 Buchstaben.
+- Dynamische Alphabeterweiterung um fremdsprachige Buchstaben,
+  Ziffern und Sonderzeichen.
+- Sprachgerechte Sortierung von Mitarbeitern, Abteilungen und Funktionen.
+- Nachnamenssuche unabhängig von Groß-/Kleinschreibung und diakritischen
+  Zeichen, einschließlich gängiger alternativer Schreibweisen.
+- Aktive alphabetische Filter bleiben auch bei ergebnislosen
+  Filterkombinationen zugänglich.
+- Übersetzte Abteilungsbezeichnungen in der Plugin-Konfiguration.
+- Konsistente individuelle Abteilungsreihenfolgen in den Sprachversionen.
+- Upgrade Wizard zur Migration bestehender Abteilungsreihenfolgen,
+  einschließlich übersetzter Plugin-Konfigurationen und Workspace-Versionen.
+
+Beim Update von Version 1.5.1 sind keine Datenbankschemaänderungen erforderlich.
+
+Weitere Einzelheiten stehen im [CHANGELOG](CHANGELOG.md).
 
 ### Neu in Version 1.5.1
 
@@ -47,6 +82,7 @@ Cache-Invalidierung bei mehrsprachigen Datensätzen.
 
 * TYPO3 **ab 14.3 und unterhalb von 15.0** (entsprechend den Composer-Versionsbedingungen).
 * Eine zur TYPO3-Installation passende PHP- und Datenbankversion.
+* PHP-Erweiterung Intl (`ext-intl`) für sprachgerechte Sortierung und Unicode-Normalisierung. Sie gehört bereits zu den Anforderungen des TYPO3 Core.
 * TYPO3 Core, Extbase und Fluid (`typo3/cms-core`, `typo3/cms-extbase`, `typo3/cms-fluid`).
 * Eine eingerichtete TYPO3-Website mit Site-Konfiguration, Dateispeicher und funktionierender Bildverarbeitung.
 
@@ -117,6 +153,79 @@ Nach der Installation den Datenbank-/Schema-Abgleich über `extension:setup` ode
 
 Auch die manuelle Installation per FTP wurde erfolgreich getestet. Der ZIP-Upload wurde ursprünglich mit Version 1.0.0 geprüft. **Neu:** Das Update einer bestehenden Classic-Mode-Installation von Version 1.0.1 auf **1.1.0 direkt über den TYPO3 Extension Manager / TER** verlief ohne Fehlermeldung. Vor dem Update wurden ein SQL-Export und eine lokale Sicherung des Webspaces erstellt. Dies belegt ein erfolgreiches Update, jedoch keine vollständige Neuinstallation der Version 1.1.0 aus dem TER.
 
+## Aktualisierung auf Version 1.5.2
+
+Beim Update von Version 1.5.1 auf 1.5.2 sind keine
+Datenbankschemaänderungen erforderlich.
+
+1. Extension-Dateien und Datenbank sichern.
+2. Die Extension entsprechend dem Installationsverfahren des Projekts aktualisieren.
+3. TYPO3- und PHP-Caches leeren.
+4. Prüfen, ob der Upgrade Wizard für die Abteilungsreihenfolge verfügbar ist,
+   und ihn bei Bedarf ausführen.
+5. Bestehende Plugin-Konfigurationen, Abteilungsreihenfolgen, alphabetische
+   Navigation, Suche, Filter und Detailansichten in den eingerichteten Sprachen prüfen.
+
+### Upgrade Wizard für die Abteilungsreihenfolge
+
+Version 1.5.2 führt einen Upgrade Wizard ein, der gespeicherte UIDs
+übersetzter Abteilungen in bestehenden Plugin-Konfigurationen durch
+die UIDs der Originaldatensätze ersetzt.
+
+Die konfigurierte Abteilungsreihenfolge und die übrigen
+FlexForm-Einstellungen bleiben erhalten.
+
+Den Wizard bei Bedarf ausführen, bevor bestehende
+Plugin-Konfigurationen bearbeitet und gespeichert werden.
+
+#### TYPO3-Backend (Composer und Classic Mode)
+
+Im Backend zu folgendem Modul wechseln:
+
+**System → Upgrade → Upgrade Wizard**
+
+Nach folgendem Wizard suchen:
+
+**Employee Directory: Migrate department order**
+
+Den Wizard ausführen, sofern er als ausstehend angezeigt wird.
+
+#### Kommandozeile (Composer)
+
+Im Hauptverzeichnis des TYPO3-Projekts die verfügbaren Upgrade Wizards prüfen:
+
+```bash
+vendor/bin/typo3 upgrade:list
+```
+
+Falls der Employee-Directory-Wizard aufgeführt wird, ausführen:
+
+```bash
+vendor/bin/typo3 upgrade:run employeeDirectory_departmentOrder
+```
+
+Unter DDEV diesen Befehlen `ddev exec` voranstellen.
+
+#### Verhalten bei der Migration
+
+- UIDs von Originaldatensätzen bleiben erhalten.
+- UIDs übersetzter Abteilungen werden durch die Original-UIDs ersetzt.
+- Die konfigurierte Abteilungsreihenfolge bleibt erhalten.
+- Doppelte Abteilungszuordnungen werden entfernt.
+- Unbekannte Abteilungs-UIDs bleiben erhalten.
+- Leere oder ungültige Werte der Abteilungsreihenfolge bleiben unverändert.
+- Übersetzte Plugin-Konfigurationen und Workspace-Versionen werden berücksichtigt.
+- Workspace-Datensätze werden nicht automatisch veröffentlicht.
+
+Der Wizard ist nur erforderlich, wenn bestehende Plugin-Konfigurationen
+migriert werden müssen. Manuelle Datenbankänderungen sind nicht notwendig.
+
+Die Migration wurde erfolgreich in Composer- und Classic-Mode-Installationen
+einschließlich übersetzter Plugin-Konfigurationen und TYPO3-Workspaces getestet.
+
+Bei einem Update von einer Version vor 1.5.1 auch die
+Aktualisierungshinweise der dazwischenliegenden Versionen beachten.
+
 ## Aktualisierung auf Version 1.5.0
 
 1. Dateien und Datenbank sichern.
@@ -175,11 +284,11 @@ Für die Navigation zwischen getrennten LIST-/SHOW-Seiten müssen **beide** Seit
 
 Die folgenden Einstellungen wurden in den beschriebenen Testumgebungen überprüft. Die Abteilungsgruppierung wurde auf Mittwald (TYPO3 14.3.6) und as-sura.de (TYPO3 14.3.7) getestet; die neue Sortierfunktion der Version 1.2.0 wurde auf Mittwald geprüft:
 
-* **Sites → Settings → Employee Directory → Filter:** Namenssuche, Funktionsfilter, Abteilungsfilter und A–Z-Filter einzeln ein-/ausblenden. Sind alle drei Formularfilter ausgeschaltet, verschwinden auch die Schaltflächen zum Anwenden und Zurücksetzen; der A–Z-Filter ist unabhängig davon.
+* **Sites → Settings → Employee Directory → Filter:** Namenssuche, Funktionsfilter, Abteilungsfilter und alphabetischen Filter einzeln ein-/ausblenden. Sind alle drei Formularfilter ausgeschaltet, verschwinden auch die Schaltflächen zum Anwenden und Zurücksetzen; der alphabetische Filter ist unabhängig davon. Seit Version 1.5.2 passt sich die alphabetische Navigation der aktuellen Frontend-Sprache an und wird bei Bedarf dynamisch erweitert.
 * **Sites → Settings → Employee Directory → Appearance:** Zwischen **Standalone CSS** und **Bootstrap CSS** wechseln. Im Test wurde jeweils nur das ausgewählte Stylesheet geladen.
 * **Sites → Settings → Employee Directory:** Frontend-Beschriftungen optional überschreiben. Leere Überschreibungen verwenden wieder die übersetzten Standardbeschriftungen.
-* **Inhaltselement → Plugin → Darstellung (ab Version 1.1.0):** Unter **Darstellung der Mitarbeiterliste** zwischen **Standardansicht** und **Nach Abteilungen gruppiert** wählen. Die Standardansicht bleibt unverändert. Im Gruppierungsmodus erscheinen Abteilungsüberschriften über den zugehörigen Cards. Der A–Z-Filter bezieht sich weiterhin auf den **Nachnamen**, nicht auf die Abteilung. Der eigene Reiter **Darstellung** wurde in TYPO3 14.3.6 und 14.3.7 im Backend geprüft.
-* **Inhaltselement → Plugin → Darstellung (neu in 1.2.0):** Bei Auswahl von **Nach Abteilungen gruppiert** lassen sich unter **Reihenfolge der Abteilungen** Abteilungen aus der gewählten Datensatzablage auswählen und in eine gewünschte Reihenfolge bringen. Ausgewählte Abteilungen erscheinen zuerst, nicht ausgewählte anschließend alphabetisch. Gruppen ohne sichtbare Mitarbeiter werden nicht ausgegeben; Mitarbeiter ohne Abteilung stehen in der letzten Gruppe. Bleibt die individuelle Reihenfolge leer, werden die Abteilungen alphabetisch sortiert. Die Einstellung betrifft ausschließlich LIST, nicht SHOW.
+* **Inhaltselement → Plugin → Darstellung (ab Version 1.1.0):** Unter **Darstellung der Mitarbeiterliste** zwischen **Standardansicht** und **Nach Abteilungen gruppiert** wählen. Die Standardansicht bleibt unverändert. Im Gruppierungsmodus erscheinen Abteilungsüberschriften über den zugehörigen Cards. Der alphabetische Filter bezieht sich auf den **Nachnamen**, nicht auf die Abteilung. Der eigene Reiter **Darstellung** wurde in TYPO3 14.3.6 und 14.3.7 im Backend geprüft.
+* **Inhaltselement → Plugin → Darstellung (ab Version 1.2.0):** Bei Auswahl von **Nach Abteilungen gruppiert** lassen sich unter **Reihenfolge der Abteilungen** Abteilungen aus der gewählten Datensatzablage auswählen und in eine gewünschte Reihenfolge bringen. Ausgewählte Abteilungen erscheinen zuerst in der festgelegten Reihenfolge, nicht ausgewählte anschließend in sprachgerechter alphabetischer Reihenfolge. Gruppen ohne sichtbare Mitarbeiter werden nicht ausgegeben; Mitarbeiter ohne Abteilung stehen in der letzten Gruppe. Bleibt die individuelle Reihenfolge leer, werden die Abteilungen sprachgerecht alphabetisch sortiert. Seit Version 1.5.2 erscheinen die Abteilungsbezeichnungen in der Sprache des Plugins, während intern die UIDs der Originaldatensätze gespeichert werden. Dies ermöglicht eine konsistente Abteilungsreihenfolge in den Sprachversionen. Die Einstellung betrifft ausschließlich LIST, nicht SHOW.
 * **Inhaltselement → Plugin → Darstellung (neu in 1.4.0):** Bei **Nach Abteilungen gruppiert** erscheint der Schalter **Abteilungsüberschriften ausblenden**. Ist er aktiviert, entfallen die Überschriften, Beschreibungen und Links der Abteilungen. Alle Mitarbeiterkarten bilden ein durchgehendes Raster; die unter **Reihenfolge der Abteilungen** festgelegte Sortierung bleibt bestehen. Standardmäßig ist der Schalter deaktiviert. Die Einstellung betrifft ausschließlich LIST, nicht SHOW.
 * **Inhaltselement → Plugin → Card-Inhalte:** Funktion, Abteilung, Telefon, E-Mail, Standort, Raum und Sprechzeiten einzeln ein-/ausblenden.
 * **Inhaltselement → Plugin → Bilder:** Mitarbeiterfotos und Platzhalter bei fehlendem Foto ein-/ausblenden. Bei deaktivierter Fotoanzeige wird auch kein Platzhalter angezeigt.
@@ -248,7 +357,7 @@ routeEnhancers:
 
 Besucher können Mitarbeiter nach Nachnamen suchen sowie nach Funktion, Abteilung und Anfangsbuchstaben des Nachnamens filtern. Sofern verfügbar, führt der Button „Mehr erfahren“ zur Detailansicht oder zu einer individuell verknüpften TYPO3-Seite. In der regulären SHOW-Detailansicht führt der Button **„Übersicht“** zurück zur ungefilterten Mitarbeiterliste. Die Rückkehr unter Beibehaltung der Filter ist für eine spätere Version vorgesehen.
 
-Mit dem Schalter **„Datensatz verbergen“** lässt sich die Anzeige eines Mitarbeiters im Frontend unterbinden. In einem früheren Test wurden die getrennten LIST- und SHOW-Plugins mit neu angelegten Datensätzen in einer frischen TYPO3-14.3.10-Composer-Installation erfolgreich geprüft. Die aktuellen Testergebnisse zu Version 1.5.0 sind weiter unten zusammengefasst.
+Mit dem Schalter **„Datensatz verbergen“** lässt sich die Anzeige eines Mitarbeiters im Frontend unterbinden. In einem früheren Test wurden die getrennten LIST- und SHOW-Plugins mit neu angelegten Datensätzen in einer frischen TYPO3-14.3.10-Composer-Installation erfolgreich geprüft. Die Testergebnisse der einzelnen Versionen sind weiter unten zusammengefasst.
 
 Der **„Mehr erfahren“**-Button führt vorrangig zur individuellen TYPO3-Detailseite, sofern im Mitarbeiterdatensatz eine solche Seite verknüpft ist. Dafür ist keine Beschreibung im Mitarbeiterdatensatz erforderlich. Ist die verknüpfte Seite nicht verfügbar, ist der Button nicht nutzbar; es erfolgt kein automatischer Rückfall auf die SHOW-Detailansicht. Eine ausgeblendete Zielseite wurde in Version 1.5.0 getestet; gelöschte Zielseiten sind noch gesondert zu prüfen. Ist keine individuelle Detailseite hinterlegt, erscheint der Button bei vorhandener Beschreibung und führt zur regulären SHOW-Detailansicht. Bei getrennten LIST-/SHOW-Plugins verwendet diese die konfigurierte Detailseite; über den Button **„Übersicht“** gelangt man zurück zur konfigurierten Listenseite.
 
@@ -270,7 +379,33 @@ Inhalte und Rücknavigation zum Mitarbeiterverzeichnis werden auf der individuel
 
 ## Sprachen und mehrsprachige Datensätze
 
-Oberflächenübersetzungen sind auf Deutsch, Englisch und Russisch verfügbar. Zusätzlich ist eine plattdeutsche Frontend-Übersetzung enthalten. Oberflächenbeschriftungen und Datensatzübersetzungen werden getrennt gepflegt.
+Employee Directory unterstützt seit Version 1.5.2 zwölf Sprachen.
+
+| Sprache | Locale |
+| --- | --- |
+| Englisch | `en` |
+| Deutsch | `de` |
+| Plattdeutsch | `nds_DE` |
+| Russisch | `ru` |
+| Französisch | `fr` |
+| Niederländisch | `nl` |
+| Italienisch | `it` |
+| Spanisch | `es` |
+| Dänisch | `da` |
+| Polnisch | `pl` |
+| Schwedisch | `sv` |
+| Tschechisch | `cs` |
+
+Plattdeutsch steht für Frontend-Beschriftungen zur Verfügung.
+Die übrigen elf Sprachen umfassen Frontend- und Backend-Oberflächenübersetzungen.
+
+Oberflächenbeschriftungen und Datensatzübersetzungen werden getrennt gepflegt.
+Eine Übersetzung der Oberfläche übersetzt nicht automatisch Mitarbeiter-,
+Abteilungs- oder Funktionsdatensätze.
+
+Die Locale-Kennungen in der Tabelle beziehen sich auf die mitgelieferten
+Übersetzungen. Die passenden Site-Locales und das gewünschte
+Sprach-Fallback-Verhalten werden in TYPO3 konfiguriert.
 
 ### Einrichtung eines mehrsprachigen Mitarbeiterverzeichnisses
 
@@ -282,6 +417,90 @@ Oberflächenübersetzungen sind auf Deutsch, Englisch und Russisch verfügbar. Z
 6. Liste, Filteroptionen, Detailansichten und Navigation in jeder Sprache überprüfen.
 
 Bei einem entsprechend konfigurierten Fallback auf die Standardsprache können nicht übersetzte Datensätze weiterhin in ihrer ursprünglichen Sprache erscheinen, während die Oberflächenbeschriftungen der aktuellen Frontend-Sprache folgen. Die deutsch-englische Übersetzung und der Rückfall auf deutsche Datensätze wurden in der Testinstallation von Version 1.5.0 geprüft.
+
+### Übersetzbare Mitarbeiternamen (ab Version 1.5.2)
+
+Vor- und Nachnamen von Mitarbeitern können unabhängig voneinander
+über den TYPO3-Übersetzungsworkflow lokalisiert werden.
+
+Redakteure können die Synchronisierung mit dem Originaldatensatz
+beibehalten oder eine sprachspezifische Schreibweise des Namens hinterlegen.
+
+Der lokalisierte Nachname wird verwendet für:
+
+- Die Anzeige in LIST und SHOW.
+- Die alphabetische Filterung.
+- Die Nachnamenssuche.
+- Die sprachgerechte Mitarbeitersortierung.
+
+Dadurch lassen sich Mitarbeiternamen in der jeweiligen sprachgerechten
+Schreibweise oder im entsprechenden Schriftsystem anzeigen und suchen.
+
+### Sprachabhängige Alphabete (ab Version 1.5.2)
+
+Die alphabetische Navigation richtet sich nach dem Locale
+der aktuellen Frontend-Sprache.
+
+| Sprache | Besonderheiten des Alphabets |
+| --- | --- |
+| Schwedisch | A–Z, gefolgt von Å, Ä und Ö |
+| Dänisch | A–Z, gefolgt von Æ, Ø und Å |
+| Polnisch | Polnisches Alphabet mit seinen sprachspezifischen Buchstaben |
+| Tschechisch | Vollständiges Alphabet mit 42 Buchstaben, einschließlich CH zwischen H und I |
+| Spanisch | Ñ zwischen N und O |
+| Russisch | Kyrillisches Alphabet mit 33 Buchstaben |
+| Übrige unterstützte Sprachen | Standardnavigation A–Z |
+
+Anfangszeichen werden entsprechend der jeweiligen Sprache normalisiert.
+Beispielsweise wird Ä im Deutschen dem Buchstaben A zugeordnet,
+bleibt im Schwedischen jedoch ein eigenständiger Buchstabe.
+
+Anfangszeichen, die nach der Normalisierung nicht zum Standardalphabet
+gehören, werden bei Bedarf dynamisch ergänzt.
+
+Dazu können fremdsprachige Buchstaben, Ziffern und Sonderzeichen gehören.
+Eine optische Trennlinie grenzt sie in beiden CSS-Varianten
+vom Standardalphabet ab.
+
+Aktive alphabetische Filter bleiben auch dann zugänglich, wenn
+kombinierte Such- und Filterkriterien keine passenden Mitarbeiter ergeben.
+
+### Sprachgerechte Sortierung (ab Version 1.5.2)
+
+Die Mitarbeitersortierung verwendet den PHP-Intl-Collator und richtet
+sich nach dem Locale der aktuellen Frontend-Sprache.
+
+Mitarbeiter werden zunächst nach Nachnamen und anschließend nach Vornamen sortiert.
+
+Auch Funktionen, Abteilungen und Abteilungsgruppen werden sprachgerecht
+sortiert. Für Funktions- und Abteilungsbezeichnungen wird die natürliche
+numerische Sortierung unterstützt.
+
+Individuell konfigurierte Abteilungsprioritäten haben Vorrang vor
+der alphabetischen Abteilungssortierung.
+
+### Tolerante Nachnamenssuche (ab Version 1.5.2)
+
+Die Nachnamenssuche unterscheidet weder Groß- und Kleinschreibung
+noch diakritische Zeichen. Gängige alternative Schreibweisen werden
+ebenfalls unterstützt.
+
+| Nachname | Beispielhafte Suchbegriffe |
+| --- | --- |
+| Ängström | Ängström, Angstrom, Aengstroem |
+| Knatterbüx | Knatterbüx, Knatterbux, Knatterbuex |
+| Ågaard | Ågaard, Agaard, Aagaard |
+| Østergaard | Østergaard, Ostergaard, Oestergaard |
+| Łukaszewicz | Łukaszewicz, Lukaszewicz |
+| Żukowski | Żukowski, Zukowski |
+| Černý | Černý, Cerny |
+| Úlehla | Úlehla, Ulehla |
+
+Auch die Suche nach Teilen des Nachnamens wird unterstützt.
+
+Die alphabetische Filterung bleibt sprachabhängig, während die
+Nachnamenssuche bewusst Unterschiede bei diakritischen Zeichen
+und gängigen alternativen Schreibweisen toleriert.
 
 ### Sprachabhängige Detailseiten
 
@@ -296,7 +515,6 @@ Auch die umgekehrte Konfiguration ist möglich und wurde erfolgreich getestet: r
 
 ## Bekannte Einschränkungen
 
-* Der A–Z-Filter bezieht sich auf Nachnamen. Die Suche nach Umlauten kann von der Datenbank-Kollation abhängen.
 * Eine Seitennavigation (Pagination) für umfangreiche Verzeichnisse ist noch nicht vorhanden.
 * Mehrere unabhängig filterbare Plugin-Instanzen auf derselben Seite sind noch nicht getestet.
 * Ein Route Enhancer für sprechende URLs wird nicht automatisch mitgeliefert; ein vollständiges Konfigurationsbeispiel steht oben.
@@ -321,8 +539,123 @@ Auch die umgekehrte Konfiguration ist möglich und wurde erfolgreich getestet: r
 | Richtext wird unerwartet dargestellt | Rich-Text-Editor und wirksame TypoScript-Konfiguration. |
 | Filter gehen beim Wechsel zurück zur Übersicht verloren | Bekannte Einschränkung; Verbesserung für eine spätere Version geplant. |
 | Rücklink der eigenständigen Detailansicht erzeugt `RequiredArgumentMissingException` | **Sites → Settings → Employee Directory → Page linking → Page for employee list** prüfen und die tatsächliche Seiten-ID der eigenständigen Liste eintragen. Der Standardwert `0` ist für diese Konstellation ungeeignet. |
+| Individuelle Abteilungsreihenfolge ist nach dem Update auf 1.5.2 fehlerhaft | Prüfen, ob der Upgrade Wizard **Employee Directory: Migrate department order** verfügbar ist, und ihn bei Bedarf ausführen. Anschließend die konfigurierte Reihenfolge überprüfen. |
+| Upgrade Wizard für die Abteilungsreihenfolge wird nicht angezeigt | Der Wizard wird nur als ausstehend angezeigt, wenn bestehende Plugin-Konfigurationen migriert werden müssen. Prüfen, ob die Extension aktiv ist und die TYPO3- und PHP-Caches geleert wurden. |
+| Zusätzliche Buchstaben, Ziffern oder Sonderzeichen erscheinen hinter dem Standardalphabet | Dies ist beabsichtigt. Anfangszeichen außerhalb des Standardalphabets der aktuellen Sprache werden nach der Normalisierung dynamisch ergänzt und optisch abgetrennt. |
+| Ein aktiver alphabetischer Filter bleibt sichtbar, obwohl keine Mitarbeiter gefunden werden | Dies ist beabsichtigt. Seit Version 1.5.2 bleiben aktive alphabetische Filter auch bei ergebnislosen Filterkombinationen zugänglich. Filter anpassen oder zurücksetzen. |
 
 ## Teststand und Versionshistorie
+
+### Version 1.5.2 – Release-Prüfung (Dezember 2026)
+
+Die Entwicklungsfassung wurde in drei TYPO3-Installationen
+mit Composer und Classic Mode, mehrsprachigen Konfigurationen
+und TYPO3-Workspaces getestet.
+
+| Testumgebung | TYPO3 | Installationsart | Prüfschwerpunkte |
+| --- | --- | --- | --- |
+| Mittwald | 14.3.6 | Composer | Mehrsprachige Datensätze, Upgrade Wizard, Standalone- und Bootstrap-Darstellung |
+| ALL-INKL (as-sura.de) | 14.3.7 | Classic Mode | Sprachabhängige Alphabete, Sortierung, Filterung, Backend-Konfiguration und Upgrade Wizard |
+| Lokales DDEV | 14.3.12 | Composer | Workspace-Migration, Veröffentlichung, Datenintegrität und abschließender Regressionstest |
+
+#### Funktionstests
+
+| Prüfbereich | Ergebnis |
+| --- | --- |
+| Übersetzung von Vor- und Nachnamen | Bestanden |
+| Sprachabhängige alphabetische Filterung | Bestanden |
+| Sprachgerechte Mitarbeitersortierung | Bestanden |
+| Nachnamenssuche unabhängig von Groß-/Kleinschreibung und diakritischen Zeichen | Bestanden |
+| Alternative Schreibweisen von Buchstaben mit diakritischen Zeichen | Bestanden |
+| Kombinierte Namens-, Alphabet-, Abteilungs- und Funktionsfilter | Bestanden |
+| Dynamische Alphabeterweiterung um fremdsprachige Buchstaben, Ziffern und Sonderzeichen | Bestanden |
+| Erhalt aktiver alphabetischer Filter ohne passende Mitarbeiter | Bestanden |
+| Sprachgerechte Sortierung von Abteilungen und Funktionen | Bestanden |
+| Natürliche numerische Sortierung von Abteilungsbezeichnungen | Bestanden |
+| Übersetzte Abteilungsbezeichnungen in der Plugin-Konfiguration | Bestanden |
+| Individuelle Abteilungsreihenfolge in den Sprachversionen | Bestanden |
+| Durchgehendes Kartenraster mit erhaltener Abteilungsreihenfolge | Bestanden |
+| Mitarbeiter ohne Abteilung werden zuletzt angezeigt | Bestanden |
+| Standalone- und Bootstrap-Darstellung | Bestanden |
+| Responsive Navigation einschließlich Hell- und Dunkelmodus | Bestanden |
+
+#### Prüfung des tschechischen Alphabets
+
+Alle zehn Testgruppen zum tschechischen Alphabet wurden in der
+mehrsprachigen Classic-Mode-Installation erfolgreich abgeschlossen.
+
+| Testgruppe | Ergebnis |
+| --- | --- |
+| Vollständiges tschechisches Alphabet mit 42 Buchstaben | Bestanden |
+| Korrekte Position der acht zusätzlichen Buchstaben | Bestanden |
+| Filterung nach den acht zusätzlichen Buchstaben | 8/8 |
+| Filterung nach den bereits unterstützten Sonderbuchstaben | 7/7 |
+| Eigenständiger CH-Filter zwischen H und I | 6/6 |
+| Tolerante Nachnamenssuche | 9/9 |
+| Sprachgerechte Mitarbeitersortierung | Bestanden |
+| Regressionstest des deutschen Alphabets | 5/5 |
+| Dynamische Alphabeterweiterung | 6/6 |
+| Responsive Darstellung bis hinunter zu 320 px | 7/7 |
+
+Alle zehn Testgruppen wurden ohne weitere Code-Korrekturen bestanden.
+
+#### Prüfung des Upgrade Wizards
+
+Der Upgrade Wizard für die Abteilungsreihenfolge wurde sowohl
+in Composer- als auch in Classic-Mode-Installationen überprüft.
+
+Die Prüfungen umfassten:
+
+- Erkennung migrationsbedürftiger Plugin-Konfigurationen.
+- Umwandlung übersetzter Abteilungs-UIDs in Original-UIDs.
+- Erhalt der konfigurierten Abteilungsreihenfolge.
+- Verarbeitung gemischter Original- und Übersetzungs-UIDs.
+- Entfernung doppelter Abteilungszuordnungen.
+- Erhalt unbekannter UIDs.
+- Verarbeitung leerer und ungültiger Werte der Abteilungsreihenfolge.
+- Erhalt der übrigen FlexForm-Einstellungen.
+- Wiederholte Ausführung ohne unnötige Änderungen.
+- Migration übersetzter Plugin-Konfigurationen.
+- Migration von Workspace-Versionen ohne Änderung der LIVE-Datensätze.
+- Veröffentlichung migrierter Workspace-Datensätze.
+- Korrekte Backend-Konfiguration und Frontend-Ausgabe nach der Migration.
+
+Der Wizard wurde sowohl über die TYPO3-Kommandozeile als auch
+über das Upgrade-Wizard-Modul im Backend erfolgreich ausgeführt.
+
+#### Abschließender DDEV-Regressionstest (09.12.2026)
+
+Testumgebung: DDEV 1.25.4, TYPO3 14.3.12, PHP 8.4.24 (CLI),
+MariaDB 11.8, Composer, Deutsch und Englisch.
+
+| Prüfbereich | Ergebnis |
+| --- | --- |
+| Deutsche LIST- und SHOW-Ansicht | Bestanden |
+| Tolerante Nachnamenssuche einschließlich negativem Suchfall | 6/6 |
+| Individuelle Abteilungsreihenfolge in beiden LIST-Plugin-Varianten, mit und ohne Überschriften | Bestanden |
+| Englische LIST- und SHOW-Ansicht | Bestanden |
+| Verlinkung zur individuellen TYPO3-Detailseite | Bestanden |
+| PHP-Syntaxprüfung der beiden aktualisierten PHP-Dateien | 2/2 |
+| Composer-Validierung (`--strict`) | Bestanden |
+| Registrierung des Upgrade Wizards | Bestanden (`DONE`) |
+| Datei-Abgleich des Programmcodes mit dem Entwicklungsstand | Bestanden |
+
+Der aktualisierte AlphabetService und der ergänzend kommentierte Upgrade
+Wizard wurden anhand ihrer SHA256-Prüfsummen abgeglichen. Die tschechischen
+Frontend-Tests wurden in DDEV nicht wiederholt, da dort nur Deutsch und
+Englisch eingerichtet sind. Die Workspace-Migration wurde bereits zuvor
+in derselben Umgebung erfolgreich geprüft.
+
+#### Prüfumfang
+
+Innerhalb der geprüften Szenarien wurden keine Regressionen festgestellt.
+
+Die Ergebnisse beziehen sich auf die Entwicklungsfassung von Version 1.5.2.
+Eine Neuinstallation des final veröffentlichten Pakets und die
+Wiederherstellung der Sicherungen wurden nicht getestet.
+
+Die abschließende Synchronisierung des Programmcodes und der
+Regressionstest in DDEV wurden am 09.12.2026 erfolgreich abgeschlossen.
 
 ### Version 1.5.1 – Release-Prüfung (04.12.2026)
 
@@ -388,16 +721,17 @@ Composer meldete bei den geprüften Aktualisierungen keine Sicherheitshinweise z
 | 1.3.0 | Abteilungsbeschreibungen und Links, Desktop- und schmale Darstellung in beiden CSS-Modi, zeitgesteuerte Sichtbarkeit und ausgewählte Zugriffsfälle mit Frontend-Benutzergruppen unter TYPO3 14.3.6 (Composer-Staging). |
 | 1.4.0 | Durchgehendes Kartenraster ohne Abteilungsüberschriften, Erhalt der Abteilungsreihenfolge, Wiederherstellung der Gruppierung und Darstellungsprüfungen in Standalone und Bootstrap unter TYPO3 14.3.6 (Composer-Staging). |
 
-Die früheren Tests wurden mit den jeweils angegebenen Versionen und Umgebungen durchgeführt. Sie stellen keinen vollständigen Regressionstest der Version 1.5.0 dar.
+Die früheren Tests wurden mit den jeweils angegebenen Versionen und Umgebungen durchgeführt. Sie stellen keinen vollständigen Regressionstest nachfolgender Versionen dar.
 
 ## Ausblick und Roadmap
 
 Die Employee Directory wird schrittweise weiterentwickelt. Im Mittelpunkt stehen eine einfache Bedienung, eine übersichtliche Konfiguration und ein bewusst begrenzter Funktionsumfang. **Die folgenden Punkte sind Ideen beziehungsweise Entwicklungsabsichten, keine zugesagten Funktionen oder Veröffentlichungstermine.** Sie gehören **nicht zum aktuellen Funktionsumfang**.
 
-* **Facettierte Filterung:** Die verfügbaren Filteroptionen sollen sich an bereits gewählte Suchkriterien anpassen, ohne aktive Auswahlen unzugänglich zu machen.
+* **Erweiterte facettierte Filterung:** Die verfügbaren Filteroptionen sollen sich weiter an bereits gewählte Suchkriterien anpassen. Seit Version 1.5.2 bleiben aktive alphabetische Auswahlen auch bei ergebnislosen Filterkombinationen zugänglich.
 * **Alternative Card-Layouts:** Zusätzlich zur bisherigen Card-Darstellung ist ein kompakteres Layout mit reduzierten Profilinformationen denkbar.
 * **Unabhängig wählbare Gruppierung:** Gruppierung (beispielsweise keine, nach Abteilung oder alphabetisch nach Nachnamen) und Card-Layout sollen perspektivisch getrennt konfigurierbar sein.
 * **Verbesserte Rücknavigation:** Such- und Filtereinstellungen beim Wechsel von der Detailansicht zurück zur Liste beibehalten.
+* **Zusätzliche Inhalte in der SHOW-Ansicht:** Redakteure sollen die reguläre Mitarbeiterdetailansicht um individuell zugewiesene TYPO3-Inhaltselemente erweitern können.
 * **Pagination:** Seitennavigation für größere Mitarbeiterverzeichnisse.
 * **Optionale Adress- und Kartenanzeige:** Ein Adressfeld mit möglicher Kartenintegration auf der Mitarbeiterdetailseite; technische und datenschutzrechtliche Fragen sind noch zu klären.
 * **CSV-Import:** Import von Mitarbeiterdaten, beispielsweise aus Excel, als **separate, optional installierbare Extension**, damit die Haupt-Extension übersichtlich bleibt.

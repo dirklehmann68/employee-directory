@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="nl">
+        <body>
+            <!-- List view settings -->
+            <trans-unit id="flexform.department_order">
+                <source>Department order</source>
+                <target>Afdelingsvolgorde</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.department_order.description">
+                <source>Selected departments appear first in the specified order. Departments not selected follow automatically in alphabetical order.</source>
+                <target>Geselecteerde afdelingen verschijnen eerst in de opgegeven volgorde. Niet-geselecteerde afdelingen volgen automatisch in alfabetische volgorde.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.display.description">
+                <source>The following options affect only the employee list (LIST). The detail view (SHOW) remains unchanged.</source>
+                <target>De volgende opties gelden alleen voor de medewerkerslijst (LIST). De detailweergave (SHOW) blijft ongewijzigd.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.card_content.description">
+                <source>Choose which information is displayed in the employee cards of the list view (LIST). The detail view (SHOW) remains unchanged.</source>
+                <target>Kies welke informatie op de medewerkerskaarten in de lijstweergave (LIST) wordt getoond. De detailweergave (SHOW) blijft ongewijzigd.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.images.description">
+                <source>Configure how employee images are displayed in the list view (LIST). The detail view (SHOW) remains unchanged.</source>
+                <target>Stel in hoe medewerkersfoto’s in de lijstweergave (LIST) worden getoond. De detailweergave (SHOW) blijft ongewijzigd.</target>
+            </trans-unit>
+            <!-- Filter -->
+            <trans-unit id="filter.name">
+                <source>Name</source>
+                <target>Naam</target>
+            </trans-unit>
+
+            <trans-unit id="filter.job_function">
+                <source>Job function</source>
+                <target>Functie</target>
+            </trans-unit>
+
+            <trans-unit id="filter.department">
+                <source>Department</source>
+                <target>Afdeling</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all_job_functions">
+                <source>All job functions</source>
+                <target>Alle functies</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all_departments">
+                <source>All departments</source>
+                <target>Alle afdelingen</target>
+            </trans-unit>
+
+            <trans-unit id="filter.apply">
+                <source>Apply</source>
+                <target>Toepassen</target>
+            </trans-unit>
+
+            <trans-unit id="filter.reset">
+                <source>Reset</source>
+                <target>Resetten</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all">
+                <source>All</source>
+                <target>Alle</target>
+            </trans-unit>
+
+            <trans-unit id="filter.no_results">
+                <source>No employees found.</source>
+                <target>Geen medewerkers gevonden.</target>
+            </trans-unit>
+
+            <!-- Accessibility -->
+            <trans-unit id="accessibility.alphabetical_filter">
+                <source>Filter employees alphabetically</source>
+                <target>Medewerkers alfabetisch filteren</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.call">
+                <source>Call:</source>
+                <target>Bellen:</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.write_email">
+                <source>Write email:</source>
+                <target>E-mail sturen:</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.department_details">
+                <source>More information about department %s</source>
+                <target>Meer informatie over afdeling %s</target>
+            </trans-unit>
+
+            <!-- Employee card -->
+            <trans-unit id="employee.phone">
+                <source>Phone:</source>
+                <target>Telefoon:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.email">
+                <source>Email:</source>
+                <target>E-mail:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.location">
+                <source>Location:</source>
+                <target>Locatie:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.department">
+                <source>Department:</source>
+                <target>Afdeling:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.room">
+                <source>Room:</source>
+                <target>Ruimte:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.office_hours">
+                <source>Office hours:</source>
+                <target>Spreekuren:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.more">
+                <source>View profile</source>
+                <target>Profiel bekijken</target>
+            </trans-unit>
+
+            <trans-unit id="employee.back">
+                <source>Overview</source>
+                <target>Overzicht</target>
+            </trans-unit>
+            <!-- FlexForm -->
+            <trans-unit id="flexform.sheet.display">
+                <source>Display</source>
+                <target>Weergave</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.card_content">
+                <source>Card content</source>
+                <target>Kaartinhoud</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.images">
+                <source>Images</source>
+                <target>Afbeeldingen</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_image">
+                <source>Show employee photo</source>
+                <target>Medewerkersfoto tonen</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_image_placeholder">
+                <source>Show placeholder if no photo is available</source>
+                <target>Tijdelijke afbeelding tonen als er geen foto beschikbaar is</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_job_function">
+                <source>Show job function</source>
+                <target>Functie tonen</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_department">
+                <source>Show department</source>
+                <target>Afdeling tonen</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_phone">
+                <source>Show phone number</source>
+                <target>Telefoonnummer tonen</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_email">
+                <source>Show email address</source>
+                <target>E-mailadres tonen</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_location">
+                <source>Show location</source>
+                <target>Locatie tonen</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_room">
+                <source>Show room</source>
+                <target>Ruimte tonen</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_office_hours">
+                <source>Show office hours</source>
+                <target>Spreekuren tonen</target>
+            </trans-unit>
+
+            <trans-unit id="list.withoutDepartment">
+                <source>Without department</source>
+                <target>Zonder afdeling</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.list_layout">
+                <source>List layout</source>
+                <target>Lijstindeling</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.list_layout.default">
+                <source>Standard view</source>
+                <target>Standaardweergave</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.list_layout.department">
+                <source>Grouped by department</source>
+                <target>Gegroepeerd per afdeling</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.hide_department_headings">
+                <source>Hide department headings</source>
+                <target>Afdelingskoppen verbergen</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.hide_department_headings.description">
+                <source>Display all employees in one continuous grid while preserving the configured department order.</source>
+                <target>Toon alle medewerkers in één doorlopend raster met behoud van de ingestelde afdelingsvolgorde.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

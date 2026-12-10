@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="sv">
+        <body>
+            <trans-unit id="category.employeeDirectory">
+                <source>Employee Directory</source>
+                <target>Employee Directory</target>
+            </trans-unit>
+
+            <trans-unit id="category.filter">
+                <source>Filter</source>
+                <target>Filter</target>
+            </trans-unit>
+
+            <trans-unit id="category.card">
+                <source>Employee cards</source>
+                <target>Medarbetarkort</target>
+            </trans-unit>
+
+            <trans-unit id="category.accessibility">
+                <source>Accessibility</source>
+                <target>Tillgänglighet</target>
+            </trans-unit>
+
+            <trans-unit id="category.templates">
+                <source>Templates</source>
+                <target>Mallar</target>
+            </trans-unit>
+
+            <trans-unit id="category.pages">
+                <source>Page linking</source>
+                <target>Sidkoppling</target>
+            </trans-unit>
+
+            <trans-unit id="pages.detailPageUid">
+                <source>Page for employee profiles</source>
+                <target>Sida för medarbetarprofiler</target>
+            </trans-unit>
+
+            <trans-unit id="pages.listPageUid">
+                <source>Page for employee list</source>
+                <target>Sida för medarbetarlista</target>
+            </trans-unit>
+
+            <trans-unit id="templates.templateRootPath">
+                <source>Template root path</source>
+                <target>Bassökväg för mallar</target>
+            </trans-unit>
+
+            <trans-unit id="templates.partialRootPath">
+                <source>Partial root path</source>
+                <target>Bassökväg för partials</target>
+            </trans-unit>
+
+            <trans-unit id="templates.layoutRootPath">
+                <source>Layout root path</source>
+                <target>Bassökväg för layouter</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showName">
+                <source>Show name filter</source>
+                <target>Visa namnfilter</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showJobFunction">
+                <source>Show job function filter</source>
+                <target>Visa befattningsfilter</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showDepartment">
+                <source>Show department filter</source>
+                <target>Visa avdelningsfilter</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showAlphabetical">
+                <source>Show alphabetical filter</source>
+                <target>Visa alfabetiskt filter</target>
+            </trans-unit>
+
+            <trans-unit id="filter.name">
+                <source>Name</source>
+                <target>Namn</target>
+            </trans-unit>
+
+            <trans-unit id="filter.jobFunction">
+                <source>Job function</source>
+                <target>Befattning</target>
+            </trans-unit>
+
+            <trans-unit id="filter.department">
+                <source>Department (filter)</source>
+                <target>Avdelning (filter)</target>
+            </trans-unit>
+
+            <trans-unit id="filter.allJobFunctions">
+                <source>All job functions</source>
+                <target>Alla befattningar</target>
+            </trans-unit>
+
+            <trans-unit id="filter.allDepartments">
+                <source>All departments</source>
+                <target>Alla avdelningar</target>
+            </trans-unit>
+
+            <trans-unit id="filter.apply">
+                <source>Apply</source>
+                <target>Tillämpa</target>
+            </trans-unit>
+
+            <trans-unit id="filter.reset">
+                <source>Reset</source>
+                <target>Återställ</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all">
+                <source>All (A–Z filter)</source>
+                <target>Alla (A–Z-filter)</target>
+            </trans-unit>
+
+            <trans-unit id="filter.noResults">
+                <source>No employees found</source>
+                <target>Inga medarbetare hittades</target>
+            </trans-unit>
+
+            <trans-unit id="card.phone">
+                <source>Phone</source>
+                <target>Telefon</target>
+            </trans-unit>
+
+            <trans-unit id="card.email">
+                <source>Email</source>
+                <target>E-post</target>
+            </trans-unit>
+
+            <trans-unit id="card.location">
+                <source>Location</source>
+                <target>Plats</target>
+            </trans-unit>
+
+            <trans-unit id="card.department">
+                <source>Department (employee card)</source>
+                <target>Avdelning (medarbetarkort)</target>
+            </trans-unit>
+
+            <trans-unit id="card.room">
+                <source>Room</source>
+                <target>Rum</target>
+            </trans-unit>
+
+            <trans-unit id="card.officeHours">
+                <source>Office hours</source>
+                <target>Mottagningstider</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.alphabeticalFilter">
+                <source>Alphabetical filter (ARIA)</source>
+                <target>Alfabetiskt filter (ARIA)</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.call">
+                <source>Call (ARIA)</source>
+                <target>Ring (ARIA)</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.writeEmail">
+                <source>Write email (ARIA)</source>
+                <target>Skicka e-post (ARIA)</target>
+            </trans-unit>
+
+            <trans-unit id="category.styles">
+                <source>Appearance</source>
+                <target>Utseende</target>
+            </trans-unit>
+
+            <trans-unit id="styles.cssVariant">
+                <source>CSS variant</source>
+                <target>CSS-variant</target>
+            </trans-unit>
+
+            <trans-unit id="styles.standalone">
+                <source>Standalone CSS</source>
+                <target>Fristående CSS</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

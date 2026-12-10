@@ -3,6 +3,7 @@
 namespace DirkLehmann\EmployeeDirectory\Domain\Repository;
 
 use TYPO3\CMS\Extbase\Persistence\Repository;
+use DirkLehmann\EmployeeDirectory\Service\AlphabetService;
 
 class EmployeeRepository extends Repository
 {
@@ -14,30 +15,54 @@ class EmployeeRepository extends Repository
         string $name = '',
         int $jobFunction = 0,
         int $department = 0,
-        string $initial = ''
-    ) {
+        string $initial = '',
+        string $locale = 'de_DE'
+    ): array {
         $query = $this->createQuery();
         $constraints = [];
 
-        if ($name !== '') {
-            $constraints[] = $query->like('lastName', '%' . $name . '%');
-        }
         if ($jobFunction > 0) {
             $constraints[] = $query->equals('jobFunction', $jobFunction);
         }
+
         if ($department > 0) {
             $constraints[] = $query->equals('department', $department);
         }
-        if ($initial !== '') {
-            $constraints[] = $query->like('lastName', $initial . '%');
-        }
+
         if ($constraints !== []) {
             $query->matching(
                 $query->logicalAnd(...$constraints)
             );
         }
 
-        return $query->execute();
+        $employees = $query->execute()->toArray();
+
+        $alphabetService = new AlphabetService();
+
+        // Fehlertolerante Suche in lokalisierten Nachnamen.
+        if (trim($name) !== '') {
+            $employees = array_values(array_filter(
+                $employees,
+                static fn ($employee): bool =>
+                    $alphabetService->matchesName(
+                        $employee->getLastName(),
+                        $name
+                    )
+            ));
+        }
+
+        if ($initial === '') {
+            return $employees;
+        }
+
+        return array_values(array_filter(
+            $employees,
+            static fn ($employee): bool =>
+                $alphabetService->getInitial(
+                    $employee->getLastName(),
+                    $locale
+                ) === $initial
+        ));
     }
 
     public function findUsedDepartmentIds(): array
@@ -73,21 +98,29 @@ class EmployeeRepository extends Repository
     public function findAvailableInitials(
         string $name = '',
         int $jobFunction = 0,
-        int $department = 0
+        int $department = 0,
+        string $locale = 'de_DE'
     ): array {
         $employees = $this->findFiltered(
             $name,
             $jobFunction,
-            $department
+            $department,
+            '',
+            $locale
         );
 
+        $alphabetService = new AlphabetService();
         $initials = [];
 
         foreach ($employees as $employee) {
-            $lastName = $employee->getLastName();
-            $initial = mb_strtoupper(mb_substr($lastName, 0, 1));
-            $initial = strtr($initial, ['Ä' => 'A', 'Ö' => 'O', 'Ü' => 'U']);
-            $initials[$initial] = true;
+            $initial = $alphabetService->getInitial(
+                $employee->getLastName(),
+                $locale
+            );
+
+            if ($initial !== '') {
+                $initials[$initial] = true;
+            }
         }
 
         return $initials;

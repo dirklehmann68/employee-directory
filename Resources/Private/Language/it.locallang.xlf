@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="it">
+        <body>
+            <!-- List view settings -->
+            <trans-unit id="flexform.department_order">
+                <source>Department order</source>
+                <target>Ordine dei reparti</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.department_order.description">
+                <source>Selected departments appear first in the specified order. Departments not selected follow automatically in alphabetical order.</source>
+                <target>I reparti selezionati vengono visualizzati per primi nell’ordine specificato. Quelli non selezionati seguono automaticamente in ordine alfabetico.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.display.description">
+                <source>The following options affect only the employee list (LIST). The detail view (SHOW) remains unchanged.</source>
+                <target>Le opzioni seguenti riguardano solo l’elenco del personale (LIST). La vista di dettaglio (SHOW) rimane invariata.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.card_content.description">
+                <source>Choose which information is displayed in the employee cards of the list view (LIST). The detail view (SHOW) remains unchanged.</source>
+                <target>Scegliere quali informazioni visualizzare nelle schede del personale nella vista elenco (LIST). La vista di dettaglio (SHOW) rimane invariata.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.images.description">
+                <source>Configure how employee images are displayed in the list view (LIST). The detail view (SHOW) remains unchanged.</source>
+                <target>Configurare la visualizzazione delle foto del personale nella vista elenco (LIST). La vista di dettaglio (SHOW) rimane invariata.</target>
+            </trans-unit>
+            <!-- Filter -->
+            <trans-unit id="filter.name">
+                <source>Name</source>
+                <target>Nome</target>
+            </trans-unit>
+
+            <trans-unit id="filter.job_function">
+                <source>Job function</source>
+                <target>Funzione</target>
+            </trans-unit>
+
+            <trans-unit id="filter.department">
+                <source>Department</source>
+                <target>Reparto</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all_job_functions">
+                <source>All job functions</source>
+                <target>Tutte le funzioni</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all_departments">
+                <source>All departments</source>
+                <target>Tutti i reparti</target>
+            </trans-unit>
+
+            <trans-unit id="filter.apply">
+                <source>Apply</source>
+                <target>Applica</target>
+            </trans-unit>
+
+            <trans-unit id="filter.reset">
+                <source>Reset</source>
+                <target>Reimposta</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all">
+                <source>All</source>
+                <target>Tutti</target>
+            </trans-unit>
+
+            <trans-unit id="filter.no_results">
+                <source>No employees found.</source>
+                <target>Nessun dipendente trovato.</target>
+            </trans-unit>
+
+            <!-- Accessibility -->
+            <trans-unit id="accessibility.alphabetical_filter">
+                <source>Filter employees alphabetically</source>
+                <target>Filtra il personale in ordine alfabetico</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.call">
+                <source>Call:</source>
+                <target>Chiama:</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.write_email">
+                <source>Write email:</source>
+                <target>Invia e-mail:</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.department_details">
+                <source>More information about department %s</source>
+                <target>Ulteriori informazioni sul reparto %s</target>
+            </trans-unit>
+
+            <!-- Employee card -->
+            <trans-unit id="employee.phone">
+                <source>Phone:</source>
+                <target>Telefono:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.email">
+                <source>Email:</source>
+                <target>E-mail:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.location">
+                <source>Location:</source>
+                <target>Sede:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.department">
+                <source>Department:</source>
+                <target>Reparto:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.room">
+                <source>Room:</source>
+                <target>Stanza:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.office_hours">
+                <source>Office hours:</source>
+                <target>Orari di ricevimento:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.more">
+                <source>View profile</source>
+                <target>Visualizza profilo</target>
+            </trans-unit>
+
+            <trans-unit id="employee.back">
+                <source>Overview</source>
+                <target>Panoramica</target>
+            </trans-unit>
+            <!-- FlexForm -->
+            <trans-unit id="flexform.sheet.display">
+                <source>Display</source>
+                <target>Visualizzazione</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.card_content">
+                <source>Card content</source>
+                <target>Contenuto delle schede</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.images">
+                <source>Images</source>
+                <target>Immagini</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_image">
+                <source>Show employee photo</source>
+                <target>Mostra la foto del dipendente</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_image_placeholder">
+                <source>Show placeholder if no photo is available</source>
+                <target>Mostra un’immagine segnaposto se non è disponibile una foto</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_job_function">
+                <source>Show job function</source>
+                <target>Mostra la funzione</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_department">
+                <source>Show department</source>
+                <target>Mostra il reparto</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_phone">
+                <source>Show phone number</source>
+                <target>Mostra il numero di telefono</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_email">
+                <source>Show email address</source>
+                <target>Mostra l’indirizzo e-mail</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_location">
+                <source>Show location</source>
+                <target>Mostra la sede</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_room">
+                <source>Show room</source>
+                <target>Mostra la stanza</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_office_hours">
+                <source>Show office hours</source>
+                <target>Mostra gli orari di ricevimento</target>
+            </trans-unit>
+
+            <trans-unit id="list.withoutDepartment">
+                <source>Without department</source>
+                <target>Senza reparto</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.list_layout">
+                <source>List layout</source>
+                <target>Layout dell’elenco</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.list_layout.default">
+                <source>Standard view</source>
+                <target>Vista standard</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.list_layout.department">
+                <source>Grouped by department</source>
+                <target>Raggruppamento per reparto</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.hide_department_headings">
+                <source>Hide department headings</source>
+                <target>Nascondi le intestazioni dei reparti</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.hide_department_headings.description">
+                <source>Display all employees in one continuous grid while preserving the configured department order.</source>
+                <target>Visualizza tutto il personale in un’unica griglia continua mantenendo l’ordine dei reparti configurato.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

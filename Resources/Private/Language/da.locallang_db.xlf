@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="da">
+        <body>
+            <trans-unit id="tabs.detail">
+                <source>Detail view</source>
+                <target>Detaljevisning</target>
+            </trans-unit>
+
+            <trans-unit id="tabs.access">
+                <source>Access</source>
+                <target>Adgang</target>
+            </trans-unit>
+
+            <trans-unit id="employee.record">
+                <source>Employee</source>
+                <target>Medarbejder</target>
+            </trans-unit>
+
+            <trans-unit id="employee.hidden">
+                <source>Hide record</source>
+                <target>Skjul post</target>
+            </trans-unit>
+
+            <trans-unit id="employee.image">
+                <source>Image</source>
+                <target>Billede</target>
+            </trans-unit>
+
+            <trans-unit id="employee.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+
+            <trans-unit id="employee.first_name">
+                <source>First name</source>
+                <target>Fornavn</target>
+            </trans-unit>
+
+            <trans-unit id="employee.last_name">
+                <source>Last name</source>
+                <target>Efternavn</target>
+            </trans-unit>
+
+            <trans-unit id="employee.slug">
+                <source>URL segment</source>
+                <target>URL-segment</target>
+            </trans-unit>
+
+            <trans-unit id="employee.phone">
+                <source>Phone</source>
+                <target>Telefon</target>
+            </trans-unit>
+
+            <trans-unit id="employee.email">
+                <source>Email</source>
+                <target>E-mail</target>
+            </trans-unit>
+
+            <trans-unit id="employee.room">
+                <source>Room</source>
+                <target>Lokale</target>
+            </trans-unit>
+
+            <trans-unit id="employee.location">
+                <source>Location</source>
+                <target>Placering</target>
+            </trans-unit>
+
+            <trans-unit id="employee.office_hours">
+                <source>Office hours</source>
+                <target>Træffetider</target>
+            </trans-unit>
+
+            <trans-unit id="employee.description">
+                <source>Description</source>
+                <target>Beskrivelse</target>
+            </trans-unit>
+
+            <trans-unit id="employee.detail_page">
+                <source>Alternative detail page</source>
+                <target>Alternativ detaljeside</target>
+            </trans-unit>
+
+            <trans-unit id="employee.detail_page.description">
+                <source>If you select a TYPO3 page, it replaces the standard employee detail view (SHOW). If no page is selected, SHOW will continue to be used.</source>
+                <target>Hvis du vælger en TYPO3-side, erstatter den medarbejderens standarddetaljevisning (SHOW). Hvis der ikke vælges en side, anvendes SHOW fortsat.</target>
+            </trans-unit>
+
+            <trans-unit id="employee.department">
+                <source>Department</source>
+                <target>Afdeling</target>
+            </trans-unit>
+
+            <trans-unit id="employee.job_function">
+                <source>Job function</source>
+                <target>Jobfunktion</target>
+            </trans-unit>
+
+            <trans-unit id="common.copy">
+                <source> (Copy %s)</source>
+                <target> (Kopi %s)</target>
+            </trans-unit>
+
+            <trans-unit id="department.record">
+                <source>Department</source>
+                <target>Afdeling</target>
+            </trans-unit>
+
+            <trans-unit id="department.title">
+                <source>Department name</source>
+                <target>Afdelingsnavn</target>
+            </trans-unit>
+
+            <trans-unit id="department.description">
+                <source>Description</source>
+                <target>Beskrivelse</target>
+            </trans-unit>
+
+            <trans-unit id="department.description.help">
+                <source>Optional description of the department.</source>
+                <target>Valgfri beskrivelse af afdelingen.</target>
+            </trans-unit>
+
+            <trans-unit id="department.description_display">
+                <source>Description display</source>
+                <target>Visning af beskrivelse</target>
+            </trans-unit>
+
+            <trans-unit id="department.description_display.subline">
+                <source>Subline</source>
+                <target>Underoverskrift</target>
+            </trans-unit>
+
+            <trans-unit id="department.description_display.text">
+                <source>Body text</source>
+                <target>Brødtekst</target>
+            </trans-unit>
+
+            <trans-unit id="department.detail_link">
+                <source>Further information</source>
+                <target>Flere oplysninger</target>
+            </trans-unit>
+
+            <trans-unit id="department.detail_link.help">
+                <source>Optional page with further information about the department.</source>
+                <target>Valgfri side med flere oplysninger om afdelingen.</target>
+            </trans-unit>
+
+            <trans-unit id="job_function.record">
+                <source>Job function</source>
+                <target>Jobfunktion</target>
+            </trans-unit>
+
+            <trans-unit id="job_function.title">
+                <source>Job function name</source>
+                <target>Jobfunktionens navn</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_list.title">
+                <source>Employee directory</source>
+                <target>Medarbejderoversigt</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_list.description">
+                <source>Displays an employee directory with filters for name, job function, department and initial.</source>
+                <target>Viser en medarbejderoversigt med filtre for navn, jobfunktion, afdeling og begyndelsesbogstav.</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_list_only.title">
+                <source>Employee list</source>
+                <target>Medarbejderliste</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_list_only.description">
+                <source>Displays a list of employees.</source>
+                <target>Viser en liste over medarbejdere.</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_detail.title">
+                <source>Employee detail</source>
+                <target>Medarbejderdetaljer</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_detail.description">
+                <source>Displays the detailed profile of an employee.</source>
+                <target>Viser en medarbejders detaljerede profil.</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.record_storage">
+                <source>Record storage</source>
+                <target>Lagring af poster</target>
+            </trans-unit>
+
+            <trans-unit id="employee.department.none">
+                <source>— no department —</source>
+                <target>— ingen afdeling —</target>
+            </trans-unit>
+
+            <trans-unit id="employee.job_function.none">
+                <source>— no function —</source>
+                <target>— ingen jobfunktion —</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

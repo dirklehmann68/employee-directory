@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="es">
+        <body>
+            <trans-unit id="tabs.detail">
+                <source>Detail view</source>
+                <target>Vista de detalle</target>
+            </trans-unit>
+
+            <trans-unit id="tabs.access">
+                <source>Access</source>
+                <target>Acceso</target>
+            </trans-unit>
+
+            <trans-unit id="employee.record">
+                <source>Employee</source>
+                <target>Empleado</target>
+            </trans-unit>
+
+            <trans-unit id="employee.hidden">
+                <source>Hide record</source>
+                <target>Ocultar registro</target>
+            </trans-unit>
+
+            <trans-unit id="employee.image">
+                <source>Image</source>
+                <target>Imagen</target>
+            </trans-unit>
+
+            <trans-unit id="employee.title">
+                <source>Title</source>
+                <target>Título</target>
+            </trans-unit>
+
+            <trans-unit id="employee.first_name">
+                <source>First name</source>
+                <target>Nombre</target>
+            </trans-unit>
+
+            <trans-unit id="employee.last_name">
+                <source>Last name</source>
+                <target>Apellidos</target>
+            </trans-unit>
+
+            <trans-unit id="employee.slug">
+                <source>URL segment</source>
+                <target>Segmento de URL</target>
+            </trans-unit>
+
+            <trans-unit id="employee.phone">
+                <source>Phone</source>
+                <target>Teléfono</target>
+            </trans-unit>
+
+            <trans-unit id="employee.email">
+                <source>Email</source>
+                <target>Correo electrónico</target>
+            </trans-unit>
+
+            <trans-unit id="employee.room">
+                <source>Room</source>
+                <target>Despacho</target>
+            </trans-unit>
+
+            <trans-unit id="employee.location">
+                <source>Location</source>
+                <target>Ubicación</target>
+            </trans-unit>
+
+            <trans-unit id="employee.office_hours">
+                <source>Office hours</source>
+                <target>Horario de atención</target>
+            </trans-unit>
+
+            <trans-unit id="employee.description">
+                <source>Description</source>
+                <target>Descripción</target>
+            </trans-unit>
+
+            <trans-unit id="employee.detail_page">
+                <source>Alternative detail page</source>
+                <target>Página de detalle alternativa</target>
+            </trans-unit>
+
+            <trans-unit id="employee.detail_page.description">
+                <source>If you select a TYPO3 page, it replaces the standard employee detail view (SHOW). If no page is selected, SHOW will continue to be used.</source>
+                <target>Si selecciona una página de TYPO3, esta sustituye la vista de detalle estándar del empleado (SHOW). Si no selecciona ninguna página, se seguirá utilizando SHOW.</target>
+            </trans-unit>
+
+            <trans-unit id="employee.department">
+                <source>Department</source>
+                <target>Departamento</target>
+            </trans-unit>
+
+            <trans-unit id="employee.job_function">
+                <source>Job function</source>
+                <target>Función</target>
+            </trans-unit>
+
+            <trans-unit id="common.copy">
+                <source> (Copy %s)</source>
+                <target> (Copia %s)</target>
+            </trans-unit>
+
+            <trans-unit id="department.record">
+                <source>Department</source>
+                <target>Departamento</target>
+            </trans-unit>
+
+            <trans-unit id="department.title">
+                <source>Department name</source>
+                <target>Nombre del departamento</target>
+            </trans-unit>
+
+            <trans-unit id="department.description">
+                <source>Description</source>
+                <target>Descripción</target>
+            </trans-unit>
+
+            <trans-unit id="department.description.help">
+                <source>Optional description of the department.</source>
+                <target>Descripción opcional del departamento.</target>
+            </trans-unit>
+
+            <trans-unit id="department.description_display">
+                <source>Description display</source>
+                <target>Visualización de la descripción</target>
+            </trans-unit>
+
+            <trans-unit id="department.description_display.subline">
+                <source>Subline</source>
+                <target>Subtítulo</target>
+            </trans-unit>
+
+            <trans-unit id="department.description_display.text">
+                <source>Body text</source>
+                <target>Texto principal</target>
+            </trans-unit>
+
+            <trans-unit id="department.detail_link">
+                <source>Further information</source>
+                <target>Más información</target>
+            </trans-unit>
+
+            <trans-unit id="department.detail_link.help">
+                <source>Optional page with further information about the department.</source>
+                <target>Página opcional con más información sobre el departamento.</target>
+            </trans-unit>
+
+            <trans-unit id="job_function.record">
+                <source>Job function</source>
+                <target>Función</target>
+            </trans-unit>
+
+            <trans-unit id="job_function.title">
+                <source>Job function name</source>
+                <target>Nombre de la función</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_list.title">
+                <source>Employee directory</source>
+                <target>Directorio de empleados</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_list.description">
+                <source>Displays an employee directory with filters for name, job function, department and initial.</source>
+                <target>Muestra un directorio de empleados con filtros por nombre, función, departamento e inicial.</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_list_only.title">
+                <source>Employee list</source>
+                <target>Lista de empleados</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_list_only.description">
+                <source>Displays a list of employees.</source>
+                <target>Muestra una lista de empleados.</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_detail.title">
+                <source>Employee detail</source>
+                <target>Detalle del empleado</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.employee_detail.description">
+                <source>Displays the detailed profile of an employee.</source>
+                <target>Muestra el perfil detallado de un empleado.</target>
+            </trans-unit>
+
+            <trans-unit id="plugin.record_storage">
+                <source>Record storage</source>
+                <target>Almacenamiento de registros</target>
+            </trans-unit>
+
+            <trans-unit id="employee.department.none">
+                <source>— no department —</source>
+                <target>— sin departamento —</target>
+            </trans-unit>
+
+            <trans-unit id="employee.job_function.none">
+                <source>— no function —</source>
+                <target>— sin función —</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

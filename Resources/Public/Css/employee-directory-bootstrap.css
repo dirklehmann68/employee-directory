@@ -21,6 +21,13 @@
     padding-left: .75rem;
 }
 
+/* Separator between standard and additional alphabet letters */
+.employee-directory .employee-filter-az .employee-alphabet-separator {
+    padding-inline-start: .75rem;
+    margin-inline-start: .25rem;
+    border-inline-start: 1px solid var(--bs-border-color);
+}
+
 /* Kontakt-Icons nebeneinander anordnen */
 .employee-directory .employee-contact-wrap {
     display: flex;

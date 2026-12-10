@@ -4,6 +4,96 @@ All notable changes to Employee Directory for TYPO3 are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.2] - 2026-12-10
+
+### Added
+
+- Added French, Dutch, Italian, Spanish, Danish, Polish, Swedish,
+  and Czech translations for frontend and backend interfaces.
+- Added language-specific alphabets for alphabetical employee filtering,
+  including Swedish, Danish, Polish, Czech, Spanish, and Russian.
+- Added support for the complete Czech alphabet with 42 letters,
+  including the digraph CH as an independent alphabetical filter.
+- Added dynamic alphabet extensions for initial characters not covered
+  by the standard alphabet of the current language, including foreign
+  letters, numbers, and special characters.
+- Added a visual separator between the standard alphabet and
+  dynamically added initial characters in standalone and Bootstrap mode.
+- Added an upgrade wizard to migrate translated department UIDs
+  in existing plugin configurations to their original record UIDs.
+
+### Changed
+
+- Employee first and last names can now be localized independently
+  while retaining TYPO3's language synchronization option.
+- Introduced locale-aware employee sorting using the PHP Intl Collator,
+  taking both last names and first names into account.
+- Introduced locale-aware sorting of job functions, departments,
+  and department groups, including natural numeric sorting
+  of job-function and department titles.
+- Improved last-name searching with case-insensitive and
+  accent-insensitive matching, including common alternative spellings
+  such as umlauts and their expanded forms.
+- Improved the department-order configuration in the backend
+  by displaying department labels in the plugin's language
+  while storing original department record UIDs.
+- Preserved individually configured department priorities across
+  language versions, followed by remaining departments in
+  locale-aware alphabetical order.
+
+### Fixed
+
+- Fixed incorrect alphabetical filtering and employee sorting
+  for language-specific letters and accented characters.
+- Fixed inconsistent last-name search results caused by
+  database-dependent character comparison.
+- Fixed missing alphabetical navigation entries for employee names
+  beginning with characters outside the standard alphabet.
+- Fixed disappearing active alphabetical filters when combined
+  search and filter criteria return no matching employees.
+- Fixed duplicate department entries in multilingual
+  plugin configuration.
+- Fixed individually configured department ordering when
+  localized department records are used.
+
+### Testing
+
+- Tested Composer and Classic Mode installations.
+- Tested single-language and multilingual configurations.
+- Verified alphabetical filtering, locale-aware sorting,
+  tolerant name searching, and combined filter behavior.
+- Verified responsive alphabetical navigation in standalone
+  and Bootstrap mode, including light and dark mode.
+- Successfully completed all ten Czech alphabet test groups,
+  including responsive layouts down to 320 px.
+- Verified the upgrade wizard using both the TYPO3 command-line
+  interface and the backend Upgrade Wizard module.
+- Verified migration of localized plugin configurations
+  and workspace versions, including subsequent publication.
+- Verified preservation of unrelated plugin configurations
+  during department-order migration.
+- No regressions detected within the tested scenarios.
+
+### Upgrade notes
+
+- Back up the TYPO3 installation files and database before updating.
+- Clear the TYPO3 and PHP caches after updating.
+- Check the TYPO3 Upgrade Wizard module for the following wizard:
+  **Employee Directory: Migrate department order**.
+- Execute the upgrade wizard if it is listed as requiring an update.
+  It converts translated department UIDs to their original record UIDs
+  while preserving the configured department order.
+- Composer installations can also execute the wizard using:
+
+  `vendor/bin/typo3 upgrade:run employeeDirectory_departmentOrder`
+
+- The upgrade wizard is only required when existing plugin
+  configurations contain department-order values requiring migration.
+- No database schema changes are required when updating from
+  version 1.5.1.
+- Verify multilingual employee lists, alphabetical filters,
+  and individually configured department ordering after updating.
+
 ## [1.5.1] - 2026-12-04
 
 ### Fixed
@@ -136,6 +226,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 <!-- Historical entries are reconstructed from project documentation and development records. -->
 
+[1.5.2]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.5.2
 [1.5.1]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.5.1
 [1.5.0]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.5.0
 [1.4.0]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.4.0

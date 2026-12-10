@@ -4,19 +4,56 @@
 
 A TYPO3 extension for managing employee profiles and displaying a searchable, filterable employee directory.
 
-> **Project status:** Version **1.5.1** is the current stable release. It fixes cache invalidation when existing translations of job functions and departments are modified or when translations are created for the first time. Release testing was successfully completed on 4 December 2026 across three Composer and Classic Mode installations with single-language and multilingual configurations.
+> **Project status:** Version **1.5.2** introduces extended multilingual
+> support, language-specific alphabetical navigation, locale-aware sorting,
+> improved last-name searching, and consistent department ordering.
+> The development build has been successfully tested in Composer and
+> Classic Mode installations, including multilingual configurations
+> and TYPO3 workspaces.
 
 ## Features
 
 * Employee profiles with name, title, photo, contact details, location, office hours, and rich-text description.
 * Separate department and job-function records.
 * Three plugin variants: combined employee directory (LIST + SHOW), standalone employee list (LIST), and standalone employee detail view (SHOW).
-* Search by last name, department and job-function filters, and an alphabetical A–Z filter. Dropdowns contain only departments and job functions assigned to employees.
+* Optional individual TYPO3 detail pages, configurable separately for each employee translation.
+* Case-insensitive and accent-insensitive last-name search with support for common alternative spellings.
+* Department and job-function filters containing only options assigned to available employees.
+* Language-specific alphabetical navigation with dynamic extensions for additional initial characters.
+* Locale-aware sorting of employees, departments, and job functions.
 * Standard card grid or department grouping, with optional custom department order, department descriptions and links, and a continuous grid without department headings.
+* Localization of employee records, including first and last names, departments, and job functions.
 * Scheduled publication and frontend user-group access restrictions.
 * Configurable filters, card content, photos, placeholders, and frontend labels.
 * TYPO3 Site Set integration with standalone or Bootstrap-oriented CSS.
-* German, English and Russian interface translations, plus Low German frontend labels.
+* Twelve supported languages: English, German, Russian, Low German, French, Dutch, Italian, Spanish, Danish, Polish, Swedish, and Czech.
+
+### What's new in version 1.5.2
+
+Version 1.5.2 focuses on multilingual employee directories,
+language-specific navigation, and consistent department ordering.
+
+- Eight additional interface languages: French, Dutch, Italian,
+  Spanish, Danish, Polish, Swedish, and Czech.
+- Independently localizable employee first and last names.
+- Language-specific alphabets, including the complete Czech
+  alphabet with 42 letters.
+- Dynamic alphabet extensions for foreign letters, numbers,
+  and special characters.
+- Locale-aware sorting of employees, departments, and job functions.
+- Case-insensitive and accent-insensitive last-name search,
+  including common alternative spellings.
+- Preservation of active alphabetical filters when combined
+  filters return no matching employees.
+- Localized department labels in plugin configuration.
+- Consistent custom department ordering across language versions.
+- Upgrade wizard for migrating existing department-order settings,
+  including localized plugin configurations and workspace versions.
+
+No database schema changes are required when updating
+from version 1.5.1.
+
+See the [CHANGELOG](CHANGELOG.md) for further details.
 
 ### What's new in version 1.5.1
 
@@ -46,6 +83,7 @@ invalidation for multilingual records.
 
 * TYPO3 **14.3 or later, but below 15.0** (as specified by the Composer version constraints).
 * PHP and database versions compatible with the TYPO3 installation.
+* PHP Intl extension (`ext-intl`) for locale-aware sorting and Unicode normalization. This is already a requirement of TYPO3 Core.
 * TYPO3 Core, Extbase, and Fluid (`typo3/cms-core`, `typo3/cms-extbase`, `typo3/cms-fluid`).
 * A configured TYPO3 site with file storage and working image processing.
 
@@ -116,6 +154,83 @@ After installation, synchronize the database schema using `extension:setup` or t
 
 Manual installation via FTP was also tested successfully. The original ZIP upload test used version 1.0.0. **New:** Updating an existing Classic Mode installation from 1.0.1 to **1.1.0 directly through the TYPO3 Extension Manager / TER** succeeded without errors. A SQL export and a local webspace backup were created before updating. This confirms a successful update, not a complete fresh installation of version 1.1.0 from TER.
 
+## Updating to version 1.5.2
+
+No database schema changes are required when updating
+from version 1.5.1 to 1.5.2.
+
+1. Back up the extension files and the database.
+2. Update the extension using the installation method
+   appropriate to your project.
+3. Flush TYPO3 and PHP caches.
+4. Check whether the department-order upgrade wizard
+   is available and execute it if required.
+5. Verify existing plugin configurations, department ordering,
+   alphabetical navigation, search, filters, and detail views
+   in the configured languages.
+
+### Department-order upgrade wizard
+
+Version 1.5.2 introduces an upgrade wizard that migrates
+translated department UIDs stored in existing plugin
+configurations to their original record UIDs.
+
+The migration preserves the configured department order
+and unrelated FlexForm settings.
+
+Run the wizard, if required, before editing and saving
+existing plugin configurations.
+
+#### TYPO3 backend (Composer and Classic Mode)
+
+Navigate to:
+
+**System → Upgrade → Upgrade Wizard**
+
+Look for:
+
+**Employee Directory: Migrate department order**
+
+Execute the wizard if it is listed as pending.
+
+#### Command-line interface (Composer)
+
+From the TYPO3 project root, check the available upgrade wizards:
+
+```bash
+vendor/bin/typo3 upgrade:list
+```
+
+If the Employee Directory wizard is listed, execute:
+
+```bash
+vendor/bin/typo3 upgrade:run employeeDirectory_departmentOrder
+```
+
+When using DDEV, prefix these commands with `ddev exec`.
+
+#### Migration behavior
+
+- Existing original department UIDs are retained.
+- Translated department UIDs are replaced with original UIDs.
+- The configured department order is preserved.
+- Duplicate department references are removed.
+- Unknown department UIDs are retained.
+- Empty or invalid department-order values remain unchanged.
+- Localized plugin configurations and workspace versions
+  are included in the migration.
+- Workspace records are not automatically published.
+
+The wizard is only required when existing plugin configurations
+need migration. No manual database changes are necessary.
+
+The migration was successfully tested in Composer and Classic
+Mode installations, including localized plugin configurations
+and TYPO3 workspaces.
+
+When updating from a version earlier than 1.5.1, also review
+the update instructions for the intervening versions.
+
 ## Updating to version 1.5.0
 
 1. Back up files and the database.
@@ -174,11 +289,11 @@ For navigation between separate LIST/SHOW pages, **both** page IDs must be set u
 
 The settings below were checked in the test environments described in this document. Department grouping was tested on Mittwald (TYPO3 14.3.6) and as-sura.de (TYPO3 14.3.7); the new 1.2.0 ordering control was tested on Mittwald:
 
-* **Sites → Settings → Employee Directory → Filter:** Toggle name search, job-function filter, department filter, and A–Z filter independently. If all three form filters are disabled, the Apply and Reset buttons disappear as well; the A–Z filter is independent.
+* **Sites → Settings → Employee Directory → Filter:** Toggle name search, job-function filter, department filter, and alphabetical filter independently. If all three form filters are disabled, the Apply and Reset buttons disappear as well; the alphabetical filter is independent. Since version 1.5.2, alphabetical navigation adapts to the current frontend language and is dynamically extended when required.
 * **Sites → Settings → Employee Directory → Appearance:** Switch between **Standalone CSS** and **Bootstrap CSS**. Only the selected stylesheet was loaded in the test.
 * **Sites → Settings → Employee Directory:** Optionally override frontend labels. Empty overrides fall back to the translated defaults.
-* **Content element → Plugin → Display (since version 1.1.0):** Under **Employee list display**, choose **Standard view** or **Grouped by department**. The standard view remains unchanged. In grouped mode, department headings appear above the relevant cards. The A–Z filter still applies to **last names**, not department names. The dedicated **Display** tab was verified in the TYPO3 14.3.6 and 14.3.7 backends.
-* **Content element → Plugin → Display (new in 1.2.0):** When **Grouped by department** is selected, **Department order** lets editors choose and arrange departments from the configured record storage. Selected departments are displayed first in the chosen order; unselected departments follow alphabetically. Groups without visible employees are not shown, and employees without an assigned department remain in the final group. Leaving the custom order empty preserves alphabetical department sorting. This affects LIST only, not SHOW.
+* **Content element → Plugin → Display (since version 1.1.0):** Under **Employee list display**, choose **Standard view** or **Grouped by department**. In grouped mode, department headings appear above the relevant cards. The alphabetical filter applies to employee last names, not department names.
+* **Content element → Plugin → Display (since version 1.2.0):** When **Grouped by department** is selected, **Department order** lets editors choose and arrange departments from the configured record storage. Selected departments are displayed first in the chosen order; unselected departments follow in locale-aware alphabetical order. Groups without visible employees are not shown, and employees without an assigned department remain in the final group. Leaving the custom order empty preserves alphabetical department sorting. Since version 1.5.2, department labels are displayed in the plugin's language while original record UIDs are stored internally. This ensures consistent department ordering across language versions. This setting affects LIST only, not SHOW.
 * **Content element → Plugin → Display (new in 1.4.0):** With **Grouped by department** selected, the **Hide department headings** switch becomes available. When enabled, department headings, descriptions, and links are omitted, and all employee cards appear in one continuous grid. The configured **Department order** is preserved. The switch is disabled by default and affects LIST only, not SHOW.
 * **Content element → Plugin → Card content:** Toggle job function, department, phone, email, location, room, and office hours independently.
 * **Content element → Plugin → Images:** Toggle employee photos and placeholders for missing photos. Disabling photo display also disables the placeholder.
@@ -247,7 +362,7 @@ routeEnhancers:
 
 Visitors can search for employees by last name and filter by job function, department, or the first letter of the last name. When available, the **View profile** button opens the detail view or an individually linked TYPO3 page. In the regular SHOW detail view, the **Overview** button returns to the unfiltered employee list. Preserving search and filter selections when returning to the list is planned for a future version.
 
-The **Hide record** toggle prevents an employee from appearing in the frontend. In an earlier test, the separate LIST and SHOW plugins were successfully checked with newly created records in a fresh TYPO3 14.3.10 Composer installation. Current 1.5.0 test results are summarized below.
+The **Hide record** toggle prevents an employee from appearing in the frontend. In an earlier test, the separate LIST and SHOW plugins were successfully checked with newly created records in a fresh TYPO3 14.3.10 Composer installation. Test results for the individual releases are summarized below.
 
 The **View profile** button links to the individual TYPO3 detail page if one is linked in the employee record. No employee description is required in this case. If the linked page is unavailable, the button is not usable; there is no automatic fallback to the SHOW detail view. A hidden target page was tested in 1.5.0; deleted targets require further verification. If no individual detail page is configured, the button appears when an employee description is present and opens the regular SHOW detail view. With separate LIST/SHOW plugins, this view uses the configured detail page; the **Overview** button returns to the configured list page.
 
@@ -269,7 +384,33 @@ The individual page is responsible for its own content and navigation back to th
 
 ## Languages and multilingual records
 
-Interface translations are available in German, English and Russian, with an additional Low German frontend translation. Interface labels and database record translations are maintained separately.
+Employee Directory supports twelve languages as of version 1.5.2.
+
+| Language | Locale |
+| --- | --- |
+| English | `en` |
+| German | `de` |
+| Low German | `nds_DE` |
+| Russian | `ru` |
+| French | `fr` |
+| Dutch | `nl` |
+| Italian | `it` |
+| Spanish | `es` |
+| Danish | `da` |
+| Polish | `pl` |
+| Swedish | `sv` |
+| Czech | `cs` |
+
+Low German is available for frontend labels. The other eleven
+languages include frontend and backend interface translations.
+
+Interface labels and database record translations are maintained
+separately. Translating the interface does not automatically
+translate employee records, departments, or job functions.
+
+The locale identifiers above refer to the supplied translations.
+Configure the appropriate site locales and language fallback
+behavior in TYPO3.
 
 ### Setting up a multilingual directory
 
@@ -281,6 +422,89 @@ Interface translations are available in German, English and Russian, with an add
 6. Verify the list, filter options, detail views, and navigation in each language.
 
 With the site configured to fall back to the default language, untranslated records can remain visible in their original language while interface labels follow the current frontend language. German-to-English localization and German fallback were verified in the 1.5.0 test installation.
+
+### Localized employee names (since version 1.5.2)
+
+Employee first and last names can be localized independently
+using TYPO3's translation workflow.
+
+Editors can retain synchronization with the original record
+or enter a language-specific spelling of an employee's name.
+
+The localized last name is used for:
+
+- Display in LIST and SHOW views.
+- Alphabetical filtering.
+- Last-name searching.
+- Locale-aware employee sorting.
+
+This allows employee names to be displayed and searched using
+the appropriate spelling or writing system for each language.
+
+### Language-specific alphabets (since version 1.5.2)
+
+The alphabetical navigation adapts to the locale of the
+current frontend language.
+
+| Language | Alphabet characteristics |
+| --- | --- |
+| Swedish | A–Z followed by Å, Ä and Ö |
+| Danish | A–Z followed by Æ, Ø and Å |
+| Polish | Polish alphabet with its language-specific letters |
+| Czech | Complete alphabet with 42 letters, including CH between H and I |
+| Spanish | Ñ between N and O |
+| Russian | Cyrillic alphabet with 33 letters |
+| Other supported languages | Standard A–Z navigation |
+
+Initial characters are normalized where appropriate for the
+current language. For example, Ä is assigned to A in German
+but remains a separate letter in Swedish.
+
+Initial characters that remain outside the standard alphabet
+after normalization are added dynamically when required.
+
+These additional characters may include foreign letters,
+numbers, or special characters. A visual separator distinguishes
+them from the standard alphabet in both CSS modes.
+
+Active alphabetical selections remain accessible even when
+combined search and filter criteria return no matching employees.
+
+### Locale-aware sorting (since version 1.5.2)
+
+Employee sorting uses the PHP Intl Collator and follows the
+locale of the current frontend language.
+
+Employees are sorted by last name, followed by first name.
+
+Job functions, departments, and department groups are also
+sorted according to the current locale. Natural numeric sorting
+is supported for job-function and department titles.
+
+Individually configured department priorities take precedence
+over alphabetical department sorting.
+
+### Tolerant last-name search (since version 1.5.2)
+
+Last-name searching is case-insensitive and accent-insensitive.
+Common alternative spellings are also supported.
+
+| Employee last name | Example search terms |
+| --- | --- |
+| Ängström | Ängström, Angstrom, Aengstroem |
+| Knatterbüx | Knatterbüx, Knatterbux, Knatterbuex |
+| Ågaard | Ågaard, Agaard, Aagaard |
+| Østergaard | Østergaard, Ostergaard, Oestergaard |
+| Łukaszewicz | Łukaszewicz, Lukaszewicz |
+| Żukowski | Żukowski, Zukowski |
+| Černý | Černý, Cerny |
+| Úlehla | Úlehla, Ulehla |
+
+Partial last-name searches are supported as well.
+
+Alphabetical filtering remains language-specific, whereas
+last-name searching deliberately tolerates differences in
+accents and common alternative spellings.
 
 ### Language-specific detail pages
 
@@ -295,7 +519,6 @@ The reverse configuration is also possible and was tested: a regular German SHOW
 
 ## Known limitations
 
-* The A–Z filter applies to last names. Searching for umlauts may depend on the database collation.
 * Pagination for large directories is not yet available.
 * Multiple independently filterable plugin instances on the same page have not yet been tested.
 * A Route Enhancer for human-readable URLs is not provided automatically; a complete configuration example appears above.
@@ -320,8 +543,122 @@ The reverse configuration is also possible and was tested: a regular German SHOW
 | Rich text renders unexpectedly | Check the rich-text editor and effective TypoScript configuration. |
 | Filters are lost after returning to the overview | Known limitation; an improvement is planned for a future version. |
 | Standalone detail back link triggers `RequiredArgumentMissingException` | Check **Sites → Settings → Employee Directory → Page linking → Page for employee list** and enter the actual page ID of the standalone list. The default `0` is unsuitable in this setup. |
+| Custom department order is incorrect after updating to 1.5.2 | Check whether the upgrade wizard **Employee Directory: Migrate department order** is available and execute it if required. Verify the configured department order afterward. |
+| Department-order upgrade wizard is not listed | The wizard is only displayed as pending when existing plugin configurations require migration. Ensure that the extension is active and the TYPO3 and PHP caches have been cleared. |
+| Additional letters, numbers or special characters appear after the standard alphabet | This is intentional. Initial characters not covered by the current language's standard alphabet are added dynamically and visually separated. |
+| An active alphabetical filter remains visible although no employees match | This is intentional. Since version 1.5.2, active alphabetical selections remain accessible even when combined filter criteria return no results. Adjust or reset the filters. |
 
 ## Test status and release history
+
+### Version 1.5.2 – release testing (December 2026)
+
+The development build was tested across three TYPO3 installations,
+covering Composer and Classic Mode, multilingual configurations,
+and TYPO3 workspaces.
+
+| Environment | TYPO3 | Installation type | Test focus |
+| --- | --- | --- | --- |
+| Mittwald | 14.3.6 | Composer | Multilingual records, upgrade wizard, standalone and Bootstrap layouts |
+| ALL-INKL (as-sura.de) | 14.3.7 | Classic Mode | Language-specific alphabets, sorting, filtering, backend configuration and upgrade wizard |
+| Local DDEV | 14.3.12 | Composer | Workspace migration, publication, data integrity and final regression testing |
+
+#### Functional testing
+
+| Test area | Result |
+| --- | --- |
+| Localization of employee first and last names | Passed |
+| Language-specific alphabetical filtering | Passed |
+| Locale-aware employee sorting | Passed |
+| Case-insensitive and accent-insensitive last-name search | Passed |
+| Alternative spellings of accented characters | Passed |
+| Combined name, alphabet, department and job-function filters | Passed |
+| Dynamic alphabet extensions for foreign letters, numbers and special characters | Passed |
+| Preservation of active alphabetical filters with no matching employees | Passed |
+| Locale-aware sorting of departments and job functions | Passed |
+| Natural numeric sorting of department titles | Passed |
+| Localized department labels in plugin configuration | Passed |
+| Custom department ordering across language versions | Passed |
+| Continuous card grid with preserved department order | Passed |
+| Employees without a department displayed last | Passed |
+| Standalone and Bootstrap layouts | Passed |
+| Responsive navigation, including light and dark mode | Passed |
+
+#### Czech alphabet testing
+
+All ten Czech alphabet test groups were completed successfully
+on the multilingual Classic Mode installation.
+
+| Test group | Result |
+| --- | --- |
+| Complete Czech alphabet with 42 letters | Passed |
+| Correct position of the eight additional letters | Passed |
+| Filtering by the eight additional letters | 8/8 |
+| Filtering by previously supported special letters | 7/7 |
+| Independent CH filter between H and I | 6/6 |
+| Tolerant last-name search | 9/9 |
+| Locale-aware employee sorting | Passed |
+| German alphabet regression testing | 5/5 |
+| Dynamic alphabet extensions | 6/6 |
+| Responsive layouts down to 320 px | 7/7 |
+
+All ten test groups passed without requiring further code corrections.
+
+#### Upgrade wizard testing
+
+The department-order upgrade wizard was verified in both
+Composer and Classic Mode installations.
+
+The tests covered:
+
+- Detection of plugin configurations requiring migration.
+- Conversion of translated department UIDs to original record UIDs.
+- Preservation of the configured department order.
+- Handling of mixed original and translated UIDs.
+- Removal of duplicate department references.
+- Preservation of unknown UIDs.
+- Handling of empty and invalid department-order values.
+- Preservation of unrelated FlexForm settings.
+- Repeated execution without unnecessary changes.
+- Migration of localized plugin configurations.
+- Migration of workspace versions without modifying live records.
+- Publication of migrated workspace records.
+- Correct backend configuration and frontend output after migration.
+
+The wizard was successfully executed using both the TYPO3
+command-line interface and the backend Upgrade Wizard module.
+
+#### Final DDEV regression testing (9 December 2026)
+
+Test environment: DDEV 1.25.4, TYPO3 14.3.12, PHP 8.4.24 (CLI),
+MariaDB 11.8, Composer, German and English.
+
+| Test area | Result |
+| --- | --- |
+| German LIST and SHOW views | Passed |
+| Tolerant last-name search, including a negative search case | 6/6 |
+| Custom department ordering in both LIST plugin variants, with and without headings | Passed |
+| English LIST and SHOW views | Passed |
+| Link to an individual TYPO3 detail page | Passed |
+| PHP syntax checks of the two updated PHP files | 2/2 |
+| Composer validation (`--strict`) | Passed |
+| Upgrade wizard registration | Passed (`DONE`) |
+| Application-code file comparison against the development checkout | Passed |
+
+The updated AlphabetService and the upgrade wizard with additional comments
+were verified against their SHA256 checksums. Czech frontend tests were not
+repeated in DDEV because only German and English are configured there.
+Workspace migration had already been successfully tested in the same environment.
+
+#### Test scope
+
+No regressions were detected within the tested scenarios.
+
+The results refer to the development build of version 1.5.2.
+A fresh installation of the final published package and backup
+restoration have not been tested.
+
+The final application-code synchronization and regression testing in DDEV
+were successfully completed on 9 December 2026.
 
 ### Version 1.5.1 – release testing (4 December 2026)
 
@@ -392,16 +729,24 @@ Composer reported no security vulnerability advisories during the tested updates
 | 1.3.0 | Department descriptions and links, desktop and narrow layouts in both CSS modes, scheduled visibility, and selected frontend user-group access cases in TYPO3 14.3.6 Composer staging. |
 | 1.4.0 | Continuous card grid without department headings, preserved department ordering, restoration of grouping, and standalone/Bootstrap display checks in TYPO3 14.3.6 Composer staging. |
 
-Earlier tests were performed on the versions and environments indicated and do not constitute exhaustive regression testing of 1.5.0.
+Earlier tests were performed on the versions and environments
+indicated and do not constitute exhaustive regression testing
+of subsequent releases.
 
 ## Outlook and roadmap
 
 Employee Directory will be developed incrementally, with an emphasis on ease of use, clear configuration, and a deliberately manageable feature set. **The following items are ideas or development intentions, not promised features or release dates.** They are **not part of the current feature set**.
 
-* **Faceted filtering:** Adapt available filter options to previously selected criteria without making active selections inaccessible.
+* **Extended faceted filtering:** Further adapt available filter
+  options to previously selected criteria. Since version 1.5.2,
+  active alphabetical selections remain accessible even when
+  combined filters return no matching employees.
 * **Alternative card layouts:** Consider a more compact layout with fewer profile details alongside the existing cards.
 * **Independently configurable grouping:** Allow grouping (for example, none, by department, or alphabetically by last name) and card layout to be configured separately in the future.
 * **Improved back navigation:** Preserve search and filter selections when returning from a detail view to the list.
+* **Additional content in the SHOW view:** Allow editors to extend
+  the regular employee detail view with individually assigned
+  TYPO3 content elements.
 * **Pagination:** Add page navigation for larger employee directories.
 * **Optional address and map display:** Consider an address field with a map on employee detail pages; technical and data-protection questions remain to be resolved.
 * **CSV import:** Import employee data, for example from Excel, through a **separate, optional extension** so that the main extension remains focused.

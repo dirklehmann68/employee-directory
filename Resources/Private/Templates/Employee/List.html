@@ -109,9 +109,9 @@
                     </f:link.action>
                 </li>
                 <f:for each="{letters}" as="letter">
-                    <f:if condition="{availableInitials.{letter}}">
+                    <f:if condition="{availableInitials.{letter}} || {letter} == {selectedInitial}">
                         <f:then>
-                            <li class="page-item{f:if(condition: '{letter} == {selectedInitial}', then: ' active')}">
+                            <li class="page-item{f:if(condition: '{letter} == {selectedInitial}', then: ' active')}{f:if(condition: '{additionalLetters} && {letter} == {additionalLetters.0}', then: ' employee-alphabet-separator')}">
                                 <f:link.action
                                     action="list"
                                     arguments="{
@@ -128,7 +128,7 @@
                         </f:then>
 
                         <f:else>
-                            <li class="page-item disabled">
+                            <li class="page-item disabled{f:if(condition: '{additionalLetters} && {letter} == {additionalLetters.0}', then: ' employee-alphabet-separator')}">
                                 <span class="page-link">{letter}</span>
                             </li>
                         </f:else>

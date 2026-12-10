@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="es">
+        <body>
+            <trans-unit id="category.employeeDirectory">
+                <source>Employee Directory</source>
+                <target>Employee Directory</target>
+            </trans-unit>
+
+            <trans-unit id="category.filter">
+                <source>Filter</source>
+                <target>Filtros</target>
+            </trans-unit>
+
+            <trans-unit id="category.card">
+                <source>Employee cards</source>
+                <target>Tarjetas de empleados</target>
+            </trans-unit>
+
+            <trans-unit id="category.accessibility">
+                <source>Accessibility</source>
+                <target>Accesibilidad</target>
+            </trans-unit>
+
+            <trans-unit id="category.templates">
+                <source>Templates</source>
+                <target>Plantillas</target>
+            </trans-unit>
+
+            <trans-unit id="category.pages">
+                <source>Page linking</source>
+                <target>Enlace de páginas</target>
+            </trans-unit>
+
+            <trans-unit id="pages.detailPageUid">
+                <source>Page for employee profiles</source>
+                <target>Página de perfiles de empleados</target>
+            </trans-unit>
+
+            <trans-unit id="pages.listPageUid">
+                <source>Page for employee list</source>
+                <target>Página de la lista de empleados</target>
+            </trans-unit>
+
+            <trans-unit id="templates.templateRootPath">
+                <source>Template root path</source>
+                <target>Ruta base de las plantillas</target>
+            </trans-unit>
+
+            <trans-unit id="templates.partialRootPath">
+                <source>Partial root path</source>
+                <target>Ruta base de los partials</target>
+            </trans-unit>
+
+            <trans-unit id="templates.layoutRootPath">
+                <source>Layout root path</source>
+                <target>Ruta base de los layouts</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showName">
+                <source>Show name filter</source>
+                <target>Mostrar filtro por nombre</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showJobFunction">
+                <source>Show job function filter</source>
+                <target>Mostrar filtro por función</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showDepartment">
+                <source>Show department filter</source>
+                <target>Mostrar filtro por departamento</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showAlphabetical">
+                <source>Show alphabetical filter</source>
+                <target>Mostrar filtro alfabético</target>
+            </trans-unit>
+
+            <trans-unit id="filter.name">
+                <source>Name</source>
+                <target>Nombre</target>
+            </trans-unit>
+
+            <trans-unit id="filter.jobFunction">
+                <source>Job function</source>
+                <target>Función</target>
+            </trans-unit>
+
+            <trans-unit id="filter.department">
+                <source>Department (filter)</source>
+                <target>Departamento (filtro)</target>
+            </trans-unit>
+
+            <trans-unit id="filter.allJobFunctions">
+                <source>All job functions</source>
+                <target>Todas las funciones</target>
+            </trans-unit>
+
+            <trans-unit id="filter.allDepartments">
+                <source>All departments</source>
+                <target>Todos los departamentos</target>
+            </trans-unit>
+
+            <trans-unit id="filter.apply">
+                <source>Apply</source>
+                <target>Aplicar</target>
+            </trans-unit>
+
+            <trans-unit id="filter.reset">
+                <source>Reset</source>
+                <target>Restablecer</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all">
+                <source>All (A–Z filter)</source>
+                <target>Todos (filtro A–Z)</target>
+            </trans-unit>
+
+            <trans-unit id="filter.noResults">
+                <source>No employees found</source>
+                <target>No se encontraron empleados</target>
+            </trans-unit>
+
+            <trans-unit id="card.phone">
+                <source>Phone</source>
+                <target>Teléfono</target>
+            </trans-unit>
+
+            <trans-unit id="card.email">
+                <source>Email</source>
+                <target>Correo electrónico</target>
+            </trans-unit>
+
+            <trans-unit id="card.location">
+                <source>Location</source>
+                <target>Ubicación</target>
+            </trans-unit>
+
+            <trans-unit id="card.department">
+                <source>Department (employee card)</source>
+                <target>Departamento (tarjeta del empleado)</target>
+            </trans-unit>
+
+            <trans-unit id="card.room">
+                <source>Room</source>
+                <target>Despacho</target>
+            </trans-unit>
+
+            <trans-unit id="card.officeHours">
+                <source>Office hours</source>
+                <target>Horario de atención</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.alphabeticalFilter">
+                <source>Alphabetical filter (ARIA)</source>
+                <target>Filtro alfabético (ARIA)</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.call">
+                <source>Call (ARIA)</source>
+                <target>Llamar (ARIA)</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.writeEmail">
+                <source>Write email (ARIA)</source>
+                <target>Enviar correo electrónico (ARIA)</target>
+            </trans-unit>
+
+            <trans-unit id="category.styles">
+                <source>Appearance</source>
+                <target>Apariencia</target>
+            </trans-unit>
+
+            <trans-unit id="styles.cssVariant">
+                <source>CSS variant</source>
+                <target>Variante CSS</target>
+            </trans-unit>
+
+            <trans-unit id="styles.standalone">
+                <source>Standalone CSS</source>
+                <target>CSS independiente</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

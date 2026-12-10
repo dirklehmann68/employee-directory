@@ -574,6 +574,13 @@
     font-weight: 600;
 }
 
+/* Separator between standard and additional alphabet letters */
+.employee-directory .employee-filter-az .employee-alphabet-separator {
+    padding-inline-start: .75rem;
+    margin-inline-start: .25rem;
+    border-inline-start: 1px solid var(--employee-directory-disabled-border);
+}
+
 /* ==========================================================
    7. Employee Detail
    ========================================================== */

@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="cs">
+        <body>
+            <trans-unit id="category.employeeDirectory">
+                <source>Employee Directory</source>
+                <target>Employee Directory</target>
+            </trans-unit>
+
+            <trans-unit id="category.filter">
+                <source>Filter</source>
+                <target>Filtry</target>
+            </trans-unit>
+
+            <trans-unit id="category.card">
+                <source>Employee cards</source>
+                <target>Karty zaměstnanců</target>
+            </trans-unit>
+
+            <trans-unit id="category.accessibility">
+                <source>Accessibility</source>
+                <target>Přístupnost</target>
+            </trans-unit>
+
+            <trans-unit id="category.templates">
+                <source>Templates</source>
+                <target>Šablony</target>
+            </trans-unit>
+
+            <trans-unit id="category.pages">
+                <source>Page linking</source>
+                <target>Propojení stránek</target>
+            </trans-unit>
+
+            <trans-unit id="pages.detailPageUid">
+                <source>Page for employee profiles</source>
+                <target>Stránka profilů zaměstnanců</target>
+            </trans-unit>
+
+            <trans-unit id="pages.listPageUid">
+                <source>Page for employee list</source>
+                <target>Stránka seznamu zaměstnanců</target>
+            </trans-unit>
+
+            <trans-unit id="templates.templateRootPath">
+                <source>Template root path</source>
+                <target>Základní cesta k šablonám</target>
+            </trans-unit>
+
+            <trans-unit id="templates.partialRootPath">
+                <source>Partial root path</source>
+                <target>Základní cesta k dílčím šablonám (partials)</target>
+            </trans-unit>
+
+            <trans-unit id="templates.layoutRootPath">
+                <source>Layout root path</source>
+                <target>Základní cesta k rozložením (layouts)</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showName">
+                <source>Show name filter</source>
+                <target>Zobrazit filtr podle jména</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showJobFunction">
+                <source>Show job function filter</source>
+                <target>Zobrazit filtr podle pracovní funkce</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showDepartment">
+                <source>Show department filter</source>
+                <target>Zobrazit filtr podle oddělení</target>
+            </trans-unit>
+
+            <trans-unit id="filter.showAlphabetical">
+                <source>Show alphabetical filter</source>
+                <target>Zobrazit abecední filtr</target>
+            </trans-unit>
+
+            <trans-unit id="filter.name">
+                <source>Name</source>
+                <target>Jméno</target>
+            </trans-unit>
+
+            <trans-unit id="filter.jobFunction">
+                <source>Job function</source>
+                <target>Pracovní funkce</target>
+            </trans-unit>
+
+            <trans-unit id="filter.department">
+                <source>Department (filter)</source>
+                <target>Oddělení (filtr)</target>
+            </trans-unit>
+
+            <trans-unit id="filter.allJobFunctions">
+                <source>All job functions</source>
+                <target>Všechny pracovní funkce</target>
+            </trans-unit>
+
+            <trans-unit id="filter.allDepartments">
+                <source>All departments</source>
+                <target>Všechna oddělení</target>
+            </trans-unit>
+
+            <trans-unit id="filter.apply">
+                <source>Apply</source>
+                <target>Použít</target>
+            </trans-unit>
+
+            <trans-unit id="filter.reset">
+                <source>Reset</source>
+                <target>Obnovit</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all">
+                <source>All (A–Z filter)</source>
+                <target>Všichni (filtr A–Z)</target>
+            </trans-unit>
+
+            <trans-unit id="filter.noResults">
+                <source>No employees found</source>
+                <target>Nebyli nalezeni žádní zaměstnanci</target>
+            </trans-unit>
+
+            <trans-unit id="card.phone">
+                <source>Phone</source>
+                <target>Telefon</target>
+            </trans-unit>
+
+            <trans-unit id="card.email">
+                <source>Email</source>
+                <target>E-mail</target>
+            </trans-unit>
+
+            <trans-unit id="card.location">
+                <source>Location</source>
+                <target>Pracoviště</target>
+            </trans-unit>
+
+            <trans-unit id="card.department">
+                <source>Department (employee card)</source>
+                <target>Oddělení (karta zaměstnance)</target>
+            </trans-unit>
+
+            <trans-unit id="card.room">
+                <source>Room</source>
+                <target>Místnost</target>
+            </trans-unit>
+
+            <trans-unit id="card.officeHours">
+                <source>Office hours</source>
+                <target>Konzultační hodiny</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.alphabeticalFilter">
+                <source>Alphabetical filter (ARIA)</source>
+                <target>Abecední filtr (ARIA)</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.call">
+                <source>Call (ARIA)</source>
+                <target>Zavolat (ARIA)</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.writeEmail">
+                <source>Write email (ARIA)</source>
+                <target>Napsat e-mail (ARIA)</target>
+            </trans-unit>
+
+            <trans-unit id="category.styles">
+                <source>Appearance</source>
+                <target>Vzhled</target>
+            </trans-unit>
+
+            <trans-unit id="styles.cssVariant">
+                <source>CSS variant</source>
+                <target>Varianta CSS</target>
+            </trans-unit>
+
+            <trans-unit id="styles.standalone">
+                <source>Standalone CSS</source>
+                <target>Samostatné CSS</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

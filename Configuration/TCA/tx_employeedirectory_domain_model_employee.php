@@ -119,19 +119,23 @@ return [
         ],
         'first_name' => [
             'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.first_name',
-            'l10n_mode' => 'exclude',
             'config' => [
                 'type' => 'input',
                 'max' => 255,
+                'behaviour' => [
+                    'allowLanguageSynchronization' => true,
+                ],
             ],
         ],
         'last_name' => [
             'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.last_name',
-            'l10n_mode' => 'exclude',
             'config' => [
                 'type' => 'input',
                 'max' => 255,
                 'required' => true,
+                'behaviour' => [
+                    'allowLanguageSynchronization' => true,
+                ],
             ],
         ],
         'slug' => [

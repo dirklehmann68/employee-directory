@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+    <file source-language="en" datatype="plaintext" original="messages" target-language="cs">
+        <body>
+            <!-- List view settings -->
+            <trans-unit id="flexform.department_order">
+                <source>Department order</source>
+                <target>Pořadí oddělení</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.department_order.description">
+                <source>Selected departments appear first in the specified order. Departments not selected follow automatically in alphabetical order.</source>
+                <target>Vybraná oddělení se zobrazí jako první v určeném pořadí. Nevybraná oddělení následují automaticky v abecedním pořadí.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.display.description">
+                <source>The following options affect only the employee list (LIST). The detail view (SHOW) remains unchanged.</source>
+                <target>Následující možnosti ovlivňují pouze seznam zaměstnanců (LIST). Detailní zobrazení (SHOW) zůstává beze změny.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.card_content.description">
+                <source>Choose which information is displayed in the employee cards of the list view (LIST). The detail view (SHOW) remains unchanged.</source>
+                <target>Vyberte informace zobrazované na kartách zaměstnanců v seznamu (LIST). Detailní zobrazení (SHOW) zůstává beze změny.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.images.description">
+                <source>Configure how employee images are displayed in the list view (LIST). The detail view (SHOW) remains unchanged.</source>
+                <target>Nastavte způsob zobrazení fotografií zaměstnanců v seznamu (LIST). Detailní zobrazení (SHOW) zůstává beze změny.</target>
+            </trans-unit>
+            <!-- Filter -->
+            <trans-unit id="filter.name">
+                <source>Name</source>
+                <target>Jméno</target>
+            </trans-unit>
+
+            <trans-unit id="filter.job_function">
+                <source>Job function</source>
+                <target>Pracovní funkce</target>
+            </trans-unit>
+
+            <trans-unit id="filter.department">
+                <source>Department</source>
+                <target>Oddělení</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all_job_functions">
+                <source>All job functions</source>
+                <target>Všechny pracovní funkce</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all_departments">
+                <source>All departments</source>
+                <target>Všechna oddělení</target>
+            </trans-unit>
+
+            <trans-unit id="filter.apply">
+                <source>Apply</source>
+                <target>Použít</target>
+            </trans-unit>
+
+            <trans-unit id="filter.reset">
+                <source>Reset</source>
+                <target>Obnovit</target>
+            </trans-unit>
+
+            <trans-unit id="filter.all">
+                <source>All</source>
+                <target>Všichni</target>
+            </trans-unit>
+
+            <trans-unit id="filter.no_results">
+                <source>No employees found.</source>
+                <target>Nebyli nalezeni žádní zaměstnanci.</target>
+            </trans-unit>
+
+            <!-- Accessibility -->
+            <trans-unit id="accessibility.alphabetical_filter">
+                <source>Filter employees alphabetically</source>
+                <target>Filtrovat zaměstnance podle abecedy</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.call">
+                <source>Call:</source>
+                <target>Zavolat:</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.write_email">
+                <source>Write email:</source>
+                <target>Napsat e-mail:</target>
+            </trans-unit>
+
+            <trans-unit id="accessibility.department_details">
+                <source>More information about department %s</source>
+                <target>Více informací o oddělení %s</target>
+            </trans-unit>
+
+            <!-- Employee card -->
+            <trans-unit id="employee.phone">
+                <source>Phone:</source>
+                <target>Telefon:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.email">
+                <source>Email:</source>
+                <target>E-mail:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.location">
+                <source>Location:</source>
+                <target>Pracoviště:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.department">
+                <source>Department:</source>
+                <target>Oddělení:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.room">
+                <source>Room:</source>
+                <target>Místnost:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.office_hours">
+                <source>Office hours:</source>
+                <target>Konzultační hodiny:</target>
+            </trans-unit>
+
+            <trans-unit id="employee.more">
+                <source>View profile</source>
+                <target>Zobrazit profil</target>
+            </trans-unit>
+
+            <trans-unit id="employee.back">
+                <source>Overview</source>
+                <target>Přehled</target>
+            </trans-unit>
+            <!-- FlexForm -->
+            <trans-unit id="flexform.sheet.display">
+                <source>Display</source>
+                <target>Zobrazení</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.card_content">
+                <source>Card content</source>
+                <target>Obsah karet</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.sheet.images">
+                <source>Images</source>
+                <target>Obrázky</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_image">
+                <source>Show employee photo</source>
+                <target>Zobrazit fotografii zaměstnance</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_image_placeholder">
+                <source>Show placeholder if no photo is available</source>
+                <target>Zobrazit zástupný obrázek, pokud fotografie není k dispozici</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_job_function">
+                <source>Show job function</source>
+                <target>Zobrazit pracovní funkci</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_department">
+                <source>Show department</source>
+                <target>Zobrazit oddělení</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_phone">
+                <source>Show phone number</source>
+                <target>Zobrazit telefonní číslo</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_email">
+                <source>Show email address</source>
+                <target>Zobrazit e-mailovou adresu</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_location">
+                <source>Show location</source>
+                <target>Zobrazit pracoviště</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_room">
+                <source>Show room</source>
+                <target>Zobrazit místnost</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.show_office_hours">
+                <source>Show office hours</source>
+                <target>Zobrazit konzultační hodiny</target>
+            </trans-unit>
+
+            <trans-unit id="list.withoutDepartment">
+                <source>Without department</source>
+                <target>Bez oddělení</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.list_layout">
+                <source>List layout</source>
+                <target>Rozložení seznamu</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.list_layout.default">
+                <source>Standard view</source>
+                <target>Standardní zobrazení</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.list_layout.department">
+                <source>Grouped by department</source>
+                <target>Seskupení podle oddělení</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.hide_department_headings">
+                <source>Hide department headings</source>
+                <target>Skrýt nadpisy oddělení</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.hide_department_headings.description">
+                <source>Display all employees in one continuous grid while preserving the configured department order.</source>
+                <target>Zobrazit všechny zaměstnance v jedné souvislé mřížce při zachování nastaveného pořadí oddělení.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

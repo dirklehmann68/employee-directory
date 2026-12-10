@@ -11,6 +11,7 @@ use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Frontend\Typolink\LinkFactory;
 use TYPO3\CMS\Core\Cache\CacheTag;
+use DirkLehmann\EmployeeDirectory\Service\AlphabetService;
 
 class EmployeeController extends ActionController
 {
@@ -18,7 +19,8 @@ class EmployeeController extends ActionController
         private readonly EmployeeRepository $employeeRepository,
         private readonly JobFunctionRepository $jobFunctionRepository,
         private readonly DepartmentRepository $departmentRepository,
-        private readonly \DirkLehmann\EmployeeDirectory\Service\EmployeeCacheLifetimeService $employeeCacheLifetimeService
+        private readonly \DirkLehmann\EmployeeDirectory\Service\EmployeeCacheLifetimeService $employeeCacheLifetimeService,
+        private readonly AlphabetService $alphabetService
     ) {
     }
 
@@ -61,22 +63,49 @@ class EmployeeController extends ActionController
             }
         }
 
+        $siteLanguage = $this->request->getAttribute('language');
+        $locale = $siteLanguage->getLocale()->getName();
+        $collator = $this->alphabetService->createCollator($locale);
+
         if ($name !== '' || $jobFunction > 0 || $department > 0 || $initial !== '') {
             $employees = $this->employeeRepository->findFiltered(
                 $name,
                 $jobFunction,
                 $department,
-                $initial
+                $initial,
+                $locale
             );
         } else {
-            $employees = $this->employeeRepository->findAll();
+            $employees = $this->employeeRepository->findAll()->toArray();
         }
 
-        $letters = range('A', 'Z');
+        $employees = $this->alphabetService->sortEmployees(
+            $employees,
+            $locale
+        );
+
+        $standardLetters = $this->alphabetService->getAlphabet($locale);
+        $letters = $standardLetters;
         $availableInitials = $this->employeeRepository->findAvailableInitials(
             $name,
             $jobFunction,
-            $department
+            $department,
+            $locale
+        );
+        // Aktiven Alphabetfilter auch ohne Treffer sichtbar halten.
+        $navigationInitials = $availableInitials;
+
+        if ($initial !== '') {
+            $navigationInitials[$initial] = true;
+        }
+
+        $letters = $this->alphabetService->extendAlphabet(
+            $letters,
+            $navigationInitials,
+            $locale
+        );
+        $additionalLetters = array_values(
+            array_diff($letters, $standardLetters)
         );
         $usedJobFunctionIds = $this->employeeRepository->findUsedJobFunctionIds();
         $usedDepartmentIds = $this->employeeRepository->findUsedDepartmentIds();
@@ -87,6 +116,12 @@ class EmployeeController extends ActionController
                 $jobFunctions[] = $functionItem;
             }
         }
+        // Sort job functions according to the current language.
+        usort(
+            $jobFunctions,
+            static fn ($a, $b): int =>
+                $collator->compare($a->getTitle(), $b->getTitle()) ?: 0
+        );
 
         $departments = [];
         foreach ($this->departmentRepository->findAll() as $departmentItem) {
@@ -94,6 +129,12 @@ class EmployeeController extends ActionController
                 $departments[] = $departmentItem;
             }
         }
+        // Sort departments according to the current language.
+        usort(
+            $departments,
+            static fn ($a, $b): int =>
+                $collator->compare($a->getTitle(), $b->getTitle()) ?: 0
+        );
 
         // Prepare department groups from the already filtered employees.
         // The original employee collection and its ordering remain unchanged.
@@ -108,7 +149,9 @@ class EmployeeController extends ActionController
                 continue;
             }
 
-            $departmentUid = $employeeDepartment->getUid();
+            $departmentUid = $this->departmentRepository->resolveOriginalUid(
+                (int)$employeeDepartment->getUid()
+            );
             if (!isset($departmentGroupsByUid[$departmentUid])) {
                 $departmentGroupsByUid[$departmentUid] = [
                     'title' => $employeeDepartment->getTitle(),
@@ -129,6 +172,15 @@ class EmployeeController extends ActionController
             static fn (int $uid): bool => $uid > 0
         ));
 
+        // Normalize previously stored translated department UIDs.
+        $orderedDepartmentIds = array_values(array_unique(
+            array_map(
+                fn (int $uid): int =>
+                    $this->departmentRepository->resolveOriginalUid($uid),
+                $orderedDepartmentIds
+            )
+        ));
+
         $departmentPositions = array_flip($orderedDepartmentIds);
 
         // Abteilungen nach individueller Reihenfolge sortieren.
@@ -137,7 +189,8 @@ class EmployeeController extends ActionController
             $departmentGroupsByUid,
             static function (int|string $uidA, int|string $uidB) use (
                 $departmentPositions,
-                $departmentGroupsByUid
+                $departmentGroupsByUid,
+                $collator
             ): int {
                 $positionA = $departmentPositions[(int)$uidA] ?? PHP_INT_MAX;
                 $positionB = $departmentPositions[(int)$uidB] ?? PHP_INT_MAX;
@@ -146,10 +199,10 @@ class EmployeeController extends ActionController
                     return $positionA <=> $positionB;
                 }
 
-                return strnatcasecmp(
+                return $collator->compare(
                     $departmentGroupsByUid[$uidA]['title'],
                     $departmentGroupsByUid[$uidB]['title']
-                );
+                ) ?: 0;
             }
         );
 
@@ -176,6 +229,7 @@ class EmployeeController extends ActionController
         $this->view->assign('prioritizedEmployees', $prioritizedEmployees);
         $this->view->assign('departmentGroups', $departmentGroups);
         $this->view->assign('letters', $letters);
+        $this->view->assign('additionalLetters', $additionalLetters);
         $this->view->assign('availableInitials', $availableInitials);
         $this->view->assign('employees', $employees);
         $this->view->assign('selectedInitial', $initial);
