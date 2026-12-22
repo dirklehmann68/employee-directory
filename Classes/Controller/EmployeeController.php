@@ -12,6 +12,14 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Frontend\Typolink\LinkFactory;
 use TYPO3\CMS\Core\Cache\CacheTag;
 use DirkLehmann\EmployeeDirectory\Service\AlphabetService;
+use DirkLehmann\EmployeeDirectory\Service\PageContentRenderingService;
+use DirkLehmann\EmployeeDirectory\Service\EmployeeCanonicalContext;
+use DirkLehmann\EmployeeDirectory\PageTitle\EmployeePageTitleProvider;
+use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
+use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Routing\PageArguments;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 
 class EmployeeController extends ActionController
 {
@@ -20,7 +28,10 @@ class EmployeeController extends ActionController
         private readonly JobFunctionRepository $jobFunctionRepository,
         private readonly DepartmentRepository $departmentRepository,
         private readonly \DirkLehmann\EmployeeDirectory\Service\EmployeeCacheLifetimeService $employeeCacheLifetimeService,
-        private readonly AlphabetService $alphabetService
+        private readonly AlphabetService $alphabetService,
+        private readonly PageContentRenderingService $pageContentRenderingService,
+        private readonly EmployeePageTitleProvider $employeePageTitleProvider,
+        private readonly EmployeeCanonicalContext $employeeCanonicalContext
     ) {
     }
 
@@ -246,7 +257,7 @@ class EmployeeController extends ActionController
         return $this->htmlResponse();
     }
 
-    public function showAction(int $employee): ResponseInterface
+    public function showAction(int $employee = 0): ResponseInterface
     {
         $cacheCollector = $this->request->getAttribute('frontend.cache.collector');
 
@@ -258,7 +269,14 @@ class EmployeeController extends ActionController
             );
         }
 
-        $employee = $this->employeeRepository->findByUid($employee);
+        $originalEmployeeUid = $this->employeeRepository
+            ->resolveOriginalUid($employee);
+
+        $employee = $originalEmployeeUid !== null
+            ? $this->employeeRepository->findProfileByOriginalUid(
+                $originalEmployeeUid
+            )
+            : null;
 
         if ($employee === null) {
             $response = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(
@@ -286,6 +304,73 @@ class EmployeeController extends ActionController
             return $this->redirectToUri($targetUrl, 0, 301);
         }
 
+        // Consider scheduled visibility changes of the employee and its translations.
+        if ($cacheCollector !== null) {
+            $currentTimestamp = (int)$GLOBALS['ACCESS_TIME'];
+
+            $nextTransition = $this->employeeCacheLifetimeService->findNextTransition(
+                null,
+                $currentTimestamp,
+                $originalEmployeeUid
+            );
+
+            if ($nextTransition !== null && $nextTransition > $currentTimestamp) {
+                $cacheCollector->restrictMaximumLifetime(
+                    $nextTransition - $currentTimestamp
+                );
+            }
+        }
+
+        // Provide the validated employee profile for canonical URL generation.
+        $routing = $this->request->getAttribute("routing");
+
+        if ($routing instanceof PageArguments) {
+            $this->employeeCanonicalContext->setProfile(
+                $routing,
+                $originalEmployeeUid,
+                $this->request->getPluginName()
+            );
+        }
+
+        // Set the individual employee page title.
+        $this->employeePageTitleProvider->setTitle(
+            trim($employee->getFirstName() . " " . $employee->getLastName())
+        );
+
+        // Resolve the content displayed in the employee detail view.
+        $renderedPageContent = null;
+        $showDescription = !$employee->getUsePageContent();
+
+        if ($employee->getUsePageContent()) {
+            $contentObjectRenderer = $this->request->getAttribute(
+                'currentContentObject'
+            );
+
+            if (
+                !$contentObjectRenderer instanceof ContentObjectRenderer
+                || !$cacheCollector instanceof CacheDataCollectorInterface
+            ) {
+                throw new \RuntimeException(
+                    'Required frontend rendering context is missing.'
+                );
+            }
+
+            $renderedPageContent = $this->pageContentRenderingService->render(
+                $employee->getContentPage(),
+                $contentObjectRenderer,
+                $this->request,
+                GeneralUtility::makeInstance(Context::class),
+                $cacheCollector,
+                (int)$GLOBALS['SIM_ACCESS_TIME'],
+                (int)$GLOBALS['SIM_EXEC_TIME']
+            );
+
+            $showDescription = $renderedPageContent === null
+                && $employee->getContentFallback();
+        }
+
+        $this->view->assign('renderedPageContent', $renderedPageContent);
+        $this->view->assign('showDescription', $showDescription);
         $this->view->assign('employee', $employee);
 
         $this->view->assign(

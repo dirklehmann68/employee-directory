@@ -72,6 +72,36 @@
                 <target>Sprechzeiten</target>
             </trans-unit>
 
+            <trans-unit id="employee.use_page_content">
+                <source>Use page content</source>
+                <target>Seiteninhalte verwenden</target>
+            </trans-unit>
+
+            <trans-unit id="employee.use_page_content.description">
+                <source>Display content elements from a TYPO3 page instead of the employee description.</source>
+                <target>Inhaltselemente einer TYPO3-Seite anstelle der Mitarbeiterbeschreibung anzeigen.</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_page">
+                <source>Content source page</source>
+                <target>Seite mit Inhaltselementen</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_page.description">
+                <source>Select the page containing the content elements to display. Only content elements from the Normal column (colPos = 0) are used.</source>
+                <target>Wählen Sie die Seite mit den anzuzeigenden Inhaltselementen aus. Es werden ausschließlich Inhaltselemente der Spalte Normal (colPos = 0) verwendet.</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_fallback">
+                <source>Use description as fallback</source>
+                <target>Beschreibung als Fallback verwenden</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_fallback.description">
+                <source>Display the employee description if no content elements are available from the selected page.</source>
+                <target>Die Mitarbeiterbeschreibung anzeigen, wenn keine Inhaltselemente der ausgewählten Seite verfügbar sind.</target>
+            </trans-unit>
+
             <trans-unit id="employee.description">
                 <source>Description</source>
                 <target>Beschreibung</target>

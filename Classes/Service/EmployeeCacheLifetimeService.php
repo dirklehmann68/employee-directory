@@ -81,6 +81,7 @@ final class EmployeeCacheLifetimeService
     public function findNextTransition(
         ?array $storagePageIds,
         int $currentTimestamp,
+        ?int $originalEmployeeUid = null,
     ): ?int {
         if ($storagePageIds === []) {
             return null;
@@ -125,6 +126,26 @@ final class EmployeeCacheLifetimeService
             );
         }
 
+        if ($originalEmployeeUid !== null) {
+            $queryBuilder->andWhere(
+                $queryBuilder->expr()->or(
+                    $queryBuilder->expr()->eq(
+                        'uid',
+                        $queryBuilder->createNamedParameter(
+                            $originalEmployeeUid,
+                            \TYPO3\CMS\Core\Database\Connection::PARAM_INT,
+                        ),
+                    ),
+                    $queryBuilder->expr()->eq(
+                        'l10n_parent',
+                        $queryBuilder->createNamedParameter(
+                            $originalEmployeeUid,
+                            \TYPO3\CMS\Core\Database\Connection::PARAM_INT,
+                        ),
+                    ),
+                ),
+            );
+        }
         $row = $queryBuilder->executeQuery()->fetchAssociative();
         $next = null;
 

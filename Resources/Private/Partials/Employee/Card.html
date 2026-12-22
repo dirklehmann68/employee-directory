@@ -110,7 +110,7 @@
                 </f:if>
                 <f:if condition="{employee.detailPage}">
                     <f:then>
-                        <!-- Individuelle TYPO3-Seite ersetzt SHOW -->
+                        <f:comment>Alternative TYPO3 page replaces SHOW view</f:comment>
                         <f:if condition="{f:uri.typolink(parameter: employee.detailPage)}">
                             <div class="employee-card-actions mt-auto">
                                 <f:link.typolink
@@ -122,8 +122,8 @@
                         </f:if>
                     </f:then>
                     <f:else>
-                        <!-- Bisherige SHOW-Verlinkung -->
-                        <f:if condition="{employee.description}">
+                        <f:comment>Internal SHOW view link</f:comment>
+                        <f:if condition="{employee.detailContent}">
                             <div class="employee-card-actions mt-auto">
                                 <f:if condition="{isStandaloneList}">
                                     <f:then>

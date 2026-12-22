@@ -72,6 +72,36 @@
                 <target>Orari di ricevimento</target>
             </trans-unit>
 
+            <trans-unit id="employee.use_page_content">
+                <source>Use page content</source>
+                <target>Usa il contenuto della pagina</target>
+            </trans-unit>
+
+            <trans-unit id="employee.use_page_content.description">
+                <source>Display content elements from a TYPO3 page instead of the employee description.</source>
+                <target>Visualizza gli elementi di contenuto di una pagina TYPO3 al posto della descrizione del dipendente.</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_page">
+                <source>Content source page</source>
+                <target>Pagina di origine del contenuto</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_page.description">
+                <source>Select the page containing the content elements to display. Only content elements from the Normal column (colPos = 0) are used.</source>
+                <target>Seleziona la pagina contenente gli elementi di contenuto da visualizzare. Vengono utilizzati esclusivamente gli elementi di contenuto della colonna Normal (colPos = 0).</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_fallback">
+                <source>Use description as fallback</source>
+                <target>Usa la descrizione come contenuto alternativo</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_fallback.description">
+                <source>Display the employee description if no content elements are available from the selected page.</source>
+                <target>Visualizza la descrizione del dipendente se non sono disponibili elementi di contenuto nella pagina selezionata.</target>
+            </trans-unit>
+
             <trans-unit id="employee.description">
                 <source>Description</source>
                 <target>Descrizione</target>

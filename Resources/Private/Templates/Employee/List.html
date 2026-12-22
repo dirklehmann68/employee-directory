@@ -1,5 +1,5 @@
 <div class="employee-directory">
-    <!-- Individuelle Beschriftungen mit XLIFF-Fallback -->
+    <f:comment>Custom labels with XLIFF fallback</f:comment>
     <f:variable name="labelName"><f:if condition="{settings.labels.name}"><f:then>{settings.labels.name}</f:then><f:else><f:translate key="filter.name" extensionName="EmployeeDirectory" /></f:else></f:if></f:variable>
     <f:variable name="labelJobFunction"><f:if condition="{settings.labels.jobFunction}"><f:then>{settings.labels.jobFunction}</f:then><f:else><f:translate key="filter.job_function" extensionName="EmployeeDirectory" /></f:else></f:if></f:variable>
     <f:variable name="labelDepartment"><f:if condition="{settings.labels.department}"><f:then>{settings.labels.department}</f:then><f:else><f:translate key="filter.department" extensionName="EmployeeDirectory" /></f:else></f:if></f:variable>
@@ -148,7 +148,7 @@
         <f:then>
             <f:if condition="{settings.hideDepartmentHeadings}">
                 <f:then>
-                    <!-- Department order without headings: one continuous grid -->
+                    <f:comment>Department order without headings: one continuous grid</f:comment>
                     <div class="row employee-list-grid row-cols-1 row-cols-lg-2 g-4">
                         <f:for each="{prioritizedEmployees}" as="employee">
                             <f:render partial="Employee/Card" arguments="{_all}" />
@@ -156,7 +156,7 @@
                     </div>
                 </f:then>
                 <f:else>
-                    <!-- Department groups with headings and descriptions -->
+                    <f:comment>Department groups with headings and descriptions</f:comment>
                     <f:for each="{departmentGroups}" as="group">
                         <section class="employee-department-group mb-5">
                             <h2 class="employee-department-heading">{group.title}</h2>
@@ -205,7 +205,7 @@
             </f:if>
         </f:then>
         <f:else>
-            <!-- Default alphabetical list -->
+            <f:comment>Default alphabetical list</f:comment>
             <div class="row employee-list-grid row-cols-1 row-cols-lg-2 g-4">
                 <f:for each="{employees}" as="employee">
                     <f:render partial="Employee/Card" arguments="{_all}" />

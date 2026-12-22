@@ -4,11 +4,9 @@
 
 Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung eines durchsuchbaren und filterbaren Mitarbeiterverzeichnisses.
 
-> **Projektstand:** Version **1.5.2** erweitert die Mehrsprachigkeit
-> um sprachabhängige alphabetische Navigation, sprachgerechte Sortierung,
-> eine verbesserte Nachnamenssuche und konsistente Abteilungsreihenfolgen.
-> Die Entwicklungsfassung wurde erfolgreich in Composer- und Classic-Mode-
-> Installationen mit mehrsprachigen Konfigurationen und TYPO3-Workspaces getestet.
+> **Projektstand:** Version **1.6.0** erweitert die reguläre Mitarbeiterdetailansicht um individuell zugewiesene TYPO3-Inhaltselemente mit optionalem Rückfall auf die Mitarbeiterbeschreibung.
+>
+> Dynamische Seitentitel sowie mitarbeiterbezogene Canonical- und Hreflang-Tags verbessern die Suchmaschinenoptimierung der Mitarbeiterprofile. TYPO3 CMS SEO bleibt optional.
 
 ## Funktionen
 
@@ -16,6 +14,10 @@ Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung 
 * Eigene Datensätze für Abteilungen und Funktionen.
 * Drei Plugin-Varianten: kombiniertes Mitarbeiterverzeichnis (LIST + SHOW), eigenständige Mitarbeiterliste (LIST) und eigenständige Detailansicht (SHOW).
 * Optionale individuelle TYPO3-Detailseiten, separat konfigurierbar für jede Mitarbeiterübersetzung.
+* Einbindung regulärer TYPO3-Inhaltselemente in die SHOW-Ansicht über eine individuell zugewiesene Inhaltsseite.
+* Optionaler Rückfall auf die Mitarbeiterbeschreibung, wenn keine Seiteninhalte zur Verfügung stehen.
+* Dynamische Seitentitel für Mitarbeiterprofile.
+* Mitarbeiterbezogene Canonical- und sprachabhängige Hreflang-Tags bei installiertem TYPO3 CMS SEO.
 * Nachnamenssuche unabhängig von Groß-/Kleinschreibung und diakritischen Zeichen, einschließlich gängiger alternativer Schreibweisen.
 * Abteilungs- und Funktionsfilter mit Optionen, die verfügbaren Mitarbeitern zugeordnet sind.
 * Sprachabhängige alphabetische Navigation mit dynamischer Erweiterung um zusätzliche Anfangszeichen.
@@ -27,52 +29,27 @@ Eine TYPO3-Extension zur Verwaltung von Mitarbeiterprofilen und zur Darstellung 
 * Integration über ein TYPO3 Site Set mit Standalone- oder Bootstrap-orientiertem CSS.
 * Zwölf unterstützte Sprachen: Deutsch, Englisch, Russisch, Plattdeutsch, Französisch, Niederländisch, Italienisch, Spanisch, Dänisch, Polnisch, Schwedisch und Tschechisch.
 
-### Neu in Version 1.5.2
+### Neu in Version 1.6.0
 
-Version 1.5.2 konzentriert sich auf mehrsprachige Mitarbeiterverzeichnisse,
-sprachabhängige Navigation und konsistente Abteilungsreihenfolgen.
+Version 1.6.0 erweitert die Gestaltungsmöglichkeiten der Mitarbeiterdetailansicht und verbessert die Suchmaschinenoptimierung mehrsprachiger Mitarbeiterprofile.
 
-- Acht zusätzliche Oberflächensprachen: Französisch, Niederländisch,
-  Italienisch, Spanisch, Dänisch, Polnisch, Schwedisch und Tschechisch.
-- Unabhängig voneinander übersetzbare Vor- und Nachnamen.
-- Sprachabhängige Alphabete einschließlich des vollständigen
-  tschechischen Alphabets mit 42 Buchstaben.
-- Dynamische Alphabeterweiterung um fremdsprachige Buchstaben,
-  Ziffern und Sonderzeichen.
-- Sprachgerechte Sortierung von Mitarbeitern, Abteilungen und Funktionen.
-- Nachnamenssuche unabhängig von Groß-/Kleinschreibung und diakritischen
-  Zeichen, einschließlich gängiger alternativer Schreibweisen.
-- Aktive alphabetische Filter bleiben auch bei ergebnislosen
-  Filterkombinationen zugänglich.
-- Übersetzte Abteilungsbezeichnungen in der Plugin-Konfiguration.
-- Konsistente individuelle Abteilungsreihenfolgen in den Sprachversionen.
-- Upgrade Wizard zur Migration bestehender Abteilungsreihenfolgen,
-  einschließlich übersetzter Plugin-Konfigurationen und Workspace-Versionen.
+* Einbindung regulärer TYPO3-Inhaltselemente aus einer individuell zugewiesenen Inhaltsseite in die SHOW-Ansicht.
+* Optionaler Rückfall auf die Mitarbeiterbeschreibung, wenn keine Seiteninhalte verfügbar sind.
+* Angepasste Anzeigelogik des Buttons „Mehr erfahren“ unter Berücksichtigung der gewählten Detailansicht.
+* Berücksichtigung der Sprachkonfiguration, Sichtbarkeit und Zugriffsberechtigungen eingebundener Inhalte.
+* Automatische Cache-Invalidierung bei Änderungen eingebundener Seiteninhalte.
+* Dynamische Seitentitel mit Vor- und Nachnamen des Mitarbeiters in der jeweiligen Sprachversion.
+* Mitarbeiterbezogene Canonical-Tags für die reguläre Detailansicht.
+* Hreflang-Tags für tatsächlich verfügbare, zugängliche Mitarbeiterübersetzungen.
+* Übersetzung der neuen Backend-Felder und ihrer Erläuterungen in allen elf unterstützten Backend-Sprachen.
 
-Beim Update von Version 1.5.1 sind keine Datenbankschemaänderungen erforderlich.
+Canonical- und Hreflang-Tags setzen die optionale System-Extension TYPO3 CMS SEO voraus. Die übrigen Funktionen einschließlich der dynamischen Seitentitel stehen auch ohne diese Extension zur Verfügung.
 
-Weitere Einzelheiten stehen im [CHANGELOG](CHANGELOG.md).
+Die bisherige Darstellung der Mitarbeiterprofile bleibt erhalten. Die Einbindung von Seiteninhalten ist optional und standardmäßig deaktiviert. Bei einem Update ist ein Datenbankschema-Abgleich erforderlich.
 
-### Neu in Version 1.5.1
+### Frühere Versionen
 
-Version 1.5.1 ist ein Bugfix-Release zur Verbesserung der
-Cache-Invalidierung bei mehrsprachigen Datensätzen.
-
-- Änderungen bestehender Funktions- und Abteilungsübersetzungen
-  werden automatisch im Frontend berücksichtigt.
-- Auch erstmalig angelegte Übersetzungen werden ohne manuelles
-  Leeren des Frontend-Caches berücksichtigt.
-- Die Korrekturen betreffen die LIST- und SHOW-Ansicht
-  einschließlich der Filter.
-- Es sind keine Datenbankschemaänderungen oder zusätzlichen
-  Konfigurationseinstellungen erforderlich.
-
-### Neu in Version 1.5.0
-
-* Übersetzung von Mitarbeiter-, Abteilungs- und Funktionsdatensätzen über den TYPO3-Übersetzungsworkflow.
-* Optionale individuelle TYPO3-Detailseiten, die für jede Sprachversion eines Mitarbeiters separat konfiguriert werden können.
-* Verbesserte Cache-Behandlung bei zeitgesteuertem Veröffentlichungsbeginn und -ende von Mitarbeitern.
-* Russische Oberflächenübersetzungen und korrigierte XLIFF-Namensräume in den Sprachdateien.
+Die Änderungen früherer Versionen sind im [CHANGELOG](CHANGELOG.md) dokumentiert. Die Aktualisierungshinweise einschließlich des Upgrade Wizards für die Abteilungsreihenfolge stehen weiterhin in dieser Dokumentation.
 
 ## Vorschau
 
@@ -85,10 +62,12 @@ Cache-Invalidierung bei mehrsprachigen Datensätzen.
 * PHP-Erweiterung Intl (`ext-intl`) für sprachgerechte Sortierung und Unicode-Normalisierung. Sie gehört bereits zu den Anforderungen des TYPO3 Core.
 * TYPO3 Core, Extbase und Fluid (`typo3/cms-core`, `typo3/cms-extbase`, `typo3/cms-fluid`).
 * Eine eingerichtete TYPO3-Website mit Site-Konfiguration, Dateispeicher und funktionierender Bildverarbeitung.
+* Für die Einbindung von Seiteninhalten eine funktionsfähige TypoScript-Konfiguration für die Ausgabe der TYPO3-Inhaltselemente; hierfür empfiehlt sich beispielsweise Fluid Styled Content.
+* Optional: TYPO3 CMS SEO (`typo3/cms-seo`) für Canonical- und Hreflang-Tags. Die Extension ist keine Pflichtabhängigkeit.
 
 ## Installation
 
-### Installation mit Composer (vorgesehener Installationsweg)
+### Installation mit Composer
 
 Der Composer-Paketname lautet `dirk-lehmann/employee-directory`, der TYPO3-Extension-Key `employee_directory`.
 
@@ -96,28 +75,39 @@ Für eine reguläre Installation der neuesten kompatiblen stabilen Version im Ha
 
 ```bash
 composer require dirk-lehmann/employee-directory
+vendor/bin/typo3 extension:setup --extension=employee_directory
 ```
 
-Unter DDEV dem Befehl `ddev` voranstellen. Nach der Installation das TYPO3-Extension-/Datenbank-Setup durchführen, beispielsweise unter DDEV mit:
+Unter DDEV lauten die entsprechenden Befehle:
 
 ```bash
-ddev exec vendor/bin/typo3 extension:setup
+ddev composer require dirk-lehmann/employee-directory
+ddev exec vendor/bin/typo3 extension:setup --extension=employee_directory
 ```
 
-**Erfolgreich getestete Installation über GitHub-VCS (TYPO3 14.3.10, DDEV, 23.10.2026):** Im Hauptverzeichnis des TYPO3-Projekts das öffentliche Git-Repository registrieren und die Entwicklungsversion installieren:
+Das Extension-Setup führt die erforderlichen Datenbankänderungen durch. Das Hinzufügen des Composer-Pakets allein garantiert nicht, dass die Tabellen und Felder angelegt sind. Anschließend die Website wie unter [Einrichtung in TYPO3](#einrichtung-in-typo3) beschrieben konfigurieren.
 
-```
+### Installation ohne Composer (Classic Mode)
+
+1. Employee Directory im TYPO3 Extension Manager aus dem TYPO3 Extension Repository (TER) installieren oder das Extension-ZIP hochladen.
+2. Prüfen, ob die Extension unter dem Key `employee_directory` vorhanden und aktiviert ist; bei Bedarf manuell aktivieren.
+3. Über die TYPO3-Wartungswerkzeuge das Datenbankschema prüfen und die erforderlichen Änderungen durchführen.
+4. TYPO3- und PHP-Caches leeren und die Website einrichten.
+
+Beim manuellen ZIP-Upload müssen `composer.json`, `Classes/`, `Configuration/`, `Resources/`, `ext_emconf.php` und die weiteren Extension-Dateien direkt auf der obersten Archivebene liegen, nicht innerhalb eines zusätzlichen Verzeichnisses `employee_directory/`. Auch eine manuelle Installation per FTP in das Extension-Verzeichnis der Classic-Installation ist möglich. Hinweise zu Problemen beim ZIP-Upload stehen unter [Fehlerbehebung](#fehlerbehebung).
+
+### Installation einer Entwicklungsversion
+
+Für Entwicklungs- und Testumgebungen kann die Extension direkt aus dem öffentlichen GitHub-Repository installiert werden:
+
+```bash
 composer config repositories.employee-directory vcs https://github.com/dirklehmann68/employee-directory
-composer require "dirk-lehmann/employee-directory:@dev"
+composer require "dirk-lehmann/employee-directory:dev-main"
 ```
 
-Unter DDEV beiden Befehlen `ddev` voranstellen. Anschließend das oben beschriebene Extension-/Datenbank-Setup durchführen.
+Alternativ kann ein lokaler Quellcode-Checkout als Path-Repository in der `composer.json` des **TYPO3-Hauptprojekts** eingetragen werden (Pfad an die eigene Umgebung anpassen):
 
-Dieser Installationsweg über GitHub wurde in einem frischen Composer-Projekt überprüft. **Dies beschreibt den damals getesteten Entwicklungsweg; für veröffentlichte Versionen ist die reguläre Composer-Installation vorzuziehen.**
-
-**Alternative: lokaler Quellcode-Checkout.** Das Verzeichnis als Composer-Path-Repository in der `composer.json` des **TYPO3-Hauptprojekts** eintragen (Pfad an die eigene Umgebung anpassen):
-
-```
+```json
 {
   "repositories": [
     {
@@ -131,29 +121,43 @@ Dieser Installationsweg über GitHub wurde in einem frischen Composer-Projekt ü
 
 Anschließend im Hauptverzeichnis des TYPO3-Projekts ausführen:
 
+```bash
+composer require "dirk-lehmann/employee-directory:@dev"
 ```
-composer require dirk-lehmann/employee-directory:@dev
+
+Unter DDEV den Composer-Befehlen `ddev` voranstellen. Auch bei Entwicklungsinstallationen anschließend das Extension-/Datenbank-Setup durchführen. Für produktive Installationen wird eine veröffentlichte stabile Version empfohlen.
+
+## Aktualisierung auf Version 1.6.0
+
+1. Extension-Dateien und Datenbank sichern.
+2. Die Extension entsprechend dem Installationsverfahren des Projekts aktualisieren.
+3. Das Datenbankschema abgleichen.
+4. TYPO3- und PHP-Caches leeren.
+5. Bestehende Mitarbeiterprofile, LIST- und SHOW-Plugins, Seitenverknüpfungen und Sprachversionen überprüfen.
+
+Version 1.6.0 ergänzt die Tabelle `tx_employeedirectory_domain_model_employee` um folgende Felder:
+
+| Feld | Bedeutung |
+| --- | --- |
+| `use_page_content` | Seiteninhalte anstelle der Mitarbeiterbeschreibung verwenden. |
+| `content_page` | UID der ausgewählten Inhaltsseite. |
+| `content_fallback` | Mitarbeiterbeschreibung als Rückfall verwenden, wenn keine Seiteninhalte verfügbar sind. |
+
+In Composer-Installationen kann das Schema über folgenden Befehl abgeglichen werden:
+
+```bash
+vendor/bin/typo3 extension:setup --extension=employee_directory
 ```
 
-`@dev` kennzeichnet die aktuelle Entwicklungsversion – sowohl bei GitHub-VCS als auch bei lokalen Path-Repositories. Es ist keine Empfehlung für eine produktive Veröffentlichung. Sobald ein getaggtes Release über ein Composer-Repository veröffentlicht wurde, sollte dessen reguläre Versionsnummer verwendet werden. **Die oben gezeigten `@dev`-Befehle sind für Entwicklungsinstallationen gedacht.**
+Unter DDEV `ddev exec` voranstellen. Alternativ können die erforderlichen Änderungen in den TYPO3-Wartungswerkzeugen unter **Admin Tools → Maintenance → Analyze Database Structure** geprüft und durchgeführt werden.
 
-Nach der Installation den Datenbank-/Schema-Abgleich über `extension:setup` oder die TYPO3-Backend-Werkzeuge durchführen. Das Hinzufügen des Composer-Pakets allein garantiert nicht, dass alle Tabellen angelegt sind. Beim frischen DDEV-Test wurde anschließend bestätigt, dass das Datenbankschema aktuell ist.
+Die neuen Felder sind standardmäßig deaktiviert beziehungsweise nicht befüllt. Bestehende Mitarbeiterbeschreibungen, individuelle Detailseiten und Plugin-Konfigurationen können unverändert weiterverwendet werden. Die dynamischen Seitentitel werden in der regulären SHOW-Ansicht automatisch verwendet; Canonical- und Hreflang-Tags werden bei installiertem und entsprechend konfiguriertem TYPO3 CMS SEO angepasst.
 
-### Installation ohne Composer (Classic Mode) – ZIP-Upload erfolgreich getestet
+### Aktualisierung von älteren Versionen
 
-**Ursprünglicher ZIP-Installationstest:** TYPO3 14.3.7, klassische Installation ohne Composer auf ALL-INKL, Extension `employee_directory` Version 1.0.0 (14.10.2026). **Zusätzlicher Aktualisierungstest:** Am 07.11.2026 wurde eine vorhandene Version 1.0.1 auf as-sura.de über den TYPO3 Extension Manager direkt aus dem TER erfolgreich auf **1.1.0** aktualisiert.
+Bei einem Update von einer älteren Version sind zusätzlich die Hinweise der dazwischenliegenden Versionen zu berücksichtigen.
 
-1. Eine ZIP-Datei erstellen, in der `composer.json`, `Classes/`, `Configuration/` und `Resources/` **direkt auf der obersten Archivebene** liegen – nicht innerhalb eines zusätzlichen Ordners `employee_directory/`.
-2. Im TYPO3-Backend unter **System → Einstellungen → Extension Configuration → extensionmanager** die Option **„Install extensions automatically after download from TER or file upload“** (`automaticInstallation`) bei Bedarf deaktivieren und die Einstellung speichern.
-3. Im Modul **System → Extension** über **„Erweiterung hochladen“** die Datei `employee_directory.zip` auswählen und hochladen.
-4. Die Erfolgsmeldung und den Eintrag **Employee Directory** (`employee_directory`, Version 1.0.0) in der Extension-Liste prüfen.
-5. Die Extension über die Spalte **A/D** manuell aktivieren. Anschließend die Einrichtung und gegebenenfalls den Datenbank-/Schema-Abgleich prüfen.
-
-**Beobachtung in dieser Testumgebung:** Mit `automaticInstallation = 1` scheiterte der ZIP-Upload sowohl bei `employee_directory` als auch bei der offiziellen Extension `container` mit der Meldung `Extension … is not available`; anschließend war `typo3conf/ext/` wieder leer. Nach Deaktivierung der automatischen Installation wurden beide ZIP-Dateien erfolgreich hochgeladen und in der Extension-Liste angezeigt. Die manuell aktivierte `employee_directory` lieferte wieder zwei bestehende Mitarbeiter-Cards im Frontend.
-
-Auch die manuelle Installation per FTP wurde erfolgreich getestet. Der ZIP-Upload wurde ursprünglich mit Version 1.0.0 geprüft. **Neu:** Das Update einer bestehenden Classic-Mode-Installation von Version 1.0.1 auf **1.1.0 direkt über den TYPO3 Extension Manager / TER** verlief ohne Fehlermeldung. Vor dem Update wurden ein SQL-Export und eine lokale Sicherung des Webspaces erstellt. Dies belegt ein erfolgreiches Update, jedoch keine vollständige Neuinstallation der Version 1.1.0 aus dem TER.
-
-## Aktualisierung auf Version 1.5.2
+#### Aktualisierung auf Version 1.5.2
 
 Beim Update von Version 1.5.1 auf 1.5.2 sind keine
 Datenbankschemaänderungen erforderlich.
@@ -166,7 +170,7 @@ Datenbankschemaänderungen erforderlich.
 5. Bestehende Plugin-Konfigurationen, Abteilungsreihenfolgen, alphabetische
    Navigation, Suche, Filter und Detailansichten in den eingerichteten Sprachen prüfen.
 
-### Upgrade Wizard für die Abteilungsreihenfolge
+##### Upgrade Wizard für die Abteilungsreihenfolge
 
 Version 1.5.2 führt einen Upgrade Wizard ein, der gespeicherte UIDs
 übersetzter Abteilungen in bestehenden Plugin-Konfigurationen durch
@@ -178,7 +182,7 @@ FlexForm-Einstellungen bleiben erhalten.
 Den Wizard bei Bedarf ausführen, bevor bestehende
 Plugin-Konfigurationen bearbeitet und gespeichert werden.
 
-#### TYPO3-Backend (Composer und Classic Mode)
+**TYPO3-Backend (Composer und Classic Mode)**
 
 Im Backend zu folgendem Modul wechseln:
 
@@ -190,7 +194,7 @@ Nach folgendem Wizard suchen:
 
 Den Wizard ausführen, sofern er als ausstehend angezeigt wird.
 
-#### Kommandozeile (Composer)
+**Kommandozeile (Composer)**
 
 Im Hauptverzeichnis des TYPO3-Projekts die verfügbaren Upgrade Wizards prüfen:
 
@@ -206,7 +210,7 @@ vendor/bin/typo3 upgrade:run employeeDirectory_departmentOrder
 
 Unter DDEV diesen Befehlen `ddev exec` voranstellen.
 
-#### Verhalten bei der Migration
+**Verhalten bei der Migration**
 
 - UIDs von Originaldatensätzen bleiben erhalten.
 - UIDs übersetzter Abteilungen werden durch die Original-UIDs ersetzt.
@@ -220,13 +224,10 @@ Unter DDEV diesen Befehlen `ddev exec` voranstellen.
 Der Wizard ist nur erforderlich, wenn bestehende Plugin-Konfigurationen
 migriert werden müssen. Manuelle Datenbankänderungen sind nicht notwendig.
 
-Die Migration wurde erfolgreich in Composer- und Classic-Mode-Installationen
-einschließlich übersetzter Plugin-Konfigurationen und TYPO3-Workspaces getestet.
-
 Bei einem Update von einer Version vor 1.5.1 auch die
 Aktualisierungshinweise der dazwischenliegenden Versionen beachten.
 
-## Aktualisierung auf Version 1.5.0
+#### Aktualisierung auf Version 1.5.0
 
 1. Dateien und Datenbank sichern.
 2. Die Extension entsprechend dem Installationsverfahren des Projekts aktualisieren.
@@ -234,17 +235,15 @@ Aktualisierungshinweise der dazwischenliegenden Versionen beachten.
 4. TYPO3-Caches leeren.
 5. Bestehende Mitarbeiterdatensätze, Filter, Detailverknüpfungen und gegebenenfalls Sprachversionen prüfen.
 
-Das Update von 1.4.0 auf die Entwicklungsfassung von 1.5.0 wurde unter TYPO3 14.3.12 mit Composer/DDEV erfolgreich getestet. Vor dem produktiven Einsatz empfiehlt sich ein Update in einer Testumgebung.
-
-## Aktualisierung auf Version 1.4.0
+#### Aktualisierung auf Version 1.4.0
 
 Vor der Aktualisierung Dateien und Datenbank sichern und anschließend den TYPO3-Cache leeren. Für die neue Darstellungsoption sind keine Datenbankschemaänderungen erforderlich. Der Schalter ist standardmäßig deaktiviert; bestehende Abteilungsansichten bleiben dadurch unverändert.
 
-## Aktualisierung auf Version 1.3.0
+#### Aktualisierung auf Version 1.3.0
 
 Vor dem Update Dateien und Datenbank sichern. Nach dem Update das Datenbankschema über die TYPO3-Wartungswerkzeuge oder `vendor/bin/typo3 extension:setup` (Composer) abgleichen und TYPO3- sowie PHP-Caches leeren. Die neuen Felder betreffen Abteilungsinformationen und den Zugriff auf Mitarbeiterdatensätze. Anschließend LIST und SHOW sowie die gewählte CSS-Variante prüfen.
 
-## Aktualisierung auf Version 1.2.0
+#### Aktualisierung auf Version 1.2.0
 
 Nach der Aktualisierung von einer älteren Version auf **1.2.0**
 muss der TYPO3- und PHP-Cache vollständig geleert werden:
@@ -265,10 +264,10 @@ Nach dem Leeren des Caches kann das Plugin wie gewohnt bearbeitet werden.
 4. Zuerst Abteilungen und Funktionen erstellen, anschließend Mitarbeiterdatensätze anlegen und die Zuordnungen vornehmen.
 5. Auf einer Frontend-Seite das kombinierte Plugin **Mitarbeiterverzeichnis** einfügen oder die eigenständigen Plugins **Mitarbeiterliste** und **Mitarbeiterdetail** auf getrennten Seiten verwenden.
 6. In den Plugin-Einstellungen die Datensatzablage auswählen. Auch die zugeordneten Abteilungen und Funktionen müssen für die Repository-Abfragen erreichbar sein.
-7. Bei getrennten LIST-/SHOW-Plugins in den **Site-Set-Einstellungen** unter der Kategorie für Seitenverknüpfungen **detailPageUid** (Seite mit dem eigenständigen Detail-Plugin) und **listPageUid** (Seite mit dem eigenständigen Listen-Plugin) konfigurieren. Beide Werte stehen standardmäßig auf `0` und müssen für die Navigation zwischen getrennten Seiten auf die jeweiligen Seiten-IDs gesetzt werden. Die Einstellungen befinden sich nicht in der FlexForm des Listen-Plugins.
+7. Bei getrennten LIST-/SHOW-Plugins in den **Site-Set-Einstellungen** unter der Kategorie für Seitenverknüpfungen **detailPageUid** (Seite mit dem eigenständigen Detail-Plugin) und **listPageUid** (Seite mit dem eigenständigen Listen-Plugin) konfigurieren. Beide Werte stehen standardmäßig auf `0` und müssen für die Navigation zwischen getrennten Seiten auf die jeweiligen Seiten-IDs gesetzt werden. Diese Einstellungen befinden sich in den Site-Set-Einstellungen, nicht in der FlexForm des Plugins.
 8. Bei Bedarf Caches leeren und die Frontend-Ausgabe kontrollieren.
 
-Das Site Set importiert `Configuration/TypoScript/setup.typoscript`. Im Hauptverzeichnis der Extension liegt keine Demo-`setup.typoscript` mehr.
+Das Site Set importiert `Configuration/TypoScript/setup.typoscript`.
 
 ### Plugin-Varianten
 
@@ -278,34 +277,32 @@ Das Site Set importiert `Configuration/TypoScript/setup.typoscript`. Im Hauptver
 | **Employee list** | Eigenständige Mitarbeiterliste | **Page for employee profiles** (`detailPageUid`) auf die Seite mit **Employee detail** setzen. |
 | **Employee detail** | Eigenständiges Mitarbeiterprofil | **Page for employee list** (`listPageUid`) auf die Seite mit **Employee list** setzen. |
 
-Für die Navigation zwischen getrennten LIST-/SHOW-Seiten müssen **beide** Seiten-IDs unter **Sites → Settings → Employee Directory → Page linking** eingetragen werden. Im Neuinstallationstest führte die nicht konfigurierte Listen-Seiten-ID `0` dazu, dass der Link **„Übersicht“** die Aktion `EmployeeController->show` ohne das erforderliche Argument `employee` aufrief. Nach Eintragen der korrekten Listen-Seiten-ID funktionierte die Rücknavigation. Die korrekte Konfiguration ist damit erforderlich; der Fall einer fehlenden ID wird bislang nicht elegant abgefangen.
+Für die Navigation zwischen getrennten LIST-/SHOW-Seiten müssen **beide** Seiten-IDs unter **Sites → Settings → Employee Directory → Page linking** eingetragen werden.
 
 ### Anzeige- und Filtereinstellungen
 
-Die folgenden Einstellungen wurden in den beschriebenen Testumgebungen überprüft. Die Abteilungsgruppierung wurde auf Mittwald (TYPO3 14.3.6) und as-sura.de (TYPO3 14.3.7) getestet; die neue Sortierfunktion der Version 1.2.0 wurde auf Mittwald geprüft:
-
-* **Sites → Settings → Employee Directory → Filter:** Namenssuche, Funktionsfilter, Abteilungsfilter und alphabetischen Filter einzeln ein-/ausblenden. Sind alle drei Formularfilter ausgeschaltet, verschwinden auch die Schaltflächen zum Anwenden und Zurücksetzen; der alphabetische Filter ist unabhängig davon. Seit Version 1.5.2 passt sich die alphabetische Navigation der aktuellen Frontend-Sprache an und wird bei Bedarf dynamisch erweitert.
-* **Sites → Settings → Employee Directory → Appearance:** Zwischen **Standalone CSS** und **Bootstrap CSS** wechseln. Im Test wurde jeweils nur das ausgewählte Stylesheet geladen.
+* **Sites → Settings → Employee Directory → Filter:** Namenssuche, Funktionsfilter, Abteilungsfilter und alphabetischen Filter einzeln ein-/ausblenden. Sind alle drei Formularfilter ausgeschaltet, verschwinden auch die Schaltflächen zum Anwenden und Zurücksetzen; der alphabetische Filter ist unabhängig davon. Die alphabetische Navigation passt sich der aktuellen Frontend-Sprache an und wird bei Bedarf dynamisch erweitert.
+* **Sites → Settings → Employee Directory → Appearance:** Zwischen **Standalone CSS** und **Bootstrap CSS** wechseln. Je nach Auswahl wird das entsprechende Stylesheet eingebunden. Für die Bootstrap-Variante muss Bootstrap separat vorhanden sein.
 * **Sites → Settings → Employee Directory:** Frontend-Beschriftungen optional überschreiben. Leere Überschreibungen verwenden wieder die übersetzten Standardbeschriftungen.
-* **Inhaltselement → Plugin → Darstellung (ab Version 1.1.0):** Unter **Darstellung der Mitarbeiterliste** zwischen **Standardansicht** und **Nach Abteilungen gruppiert** wählen. Die Standardansicht bleibt unverändert. Im Gruppierungsmodus erscheinen Abteilungsüberschriften über den zugehörigen Cards. Der alphabetische Filter bezieht sich auf den **Nachnamen**, nicht auf die Abteilung. Der eigene Reiter **Darstellung** wurde in TYPO3 14.3.6 und 14.3.7 im Backend geprüft.
-* **Inhaltselement → Plugin → Darstellung (ab Version 1.2.0):** Bei Auswahl von **Nach Abteilungen gruppiert** lassen sich unter **Reihenfolge der Abteilungen** Abteilungen aus der gewählten Datensatzablage auswählen und in eine gewünschte Reihenfolge bringen. Ausgewählte Abteilungen erscheinen zuerst in der festgelegten Reihenfolge, nicht ausgewählte anschließend in sprachgerechter alphabetischer Reihenfolge. Gruppen ohne sichtbare Mitarbeiter werden nicht ausgegeben; Mitarbeiter ohne Abteilung stehen in der letzten Gruppe. Bleibt die individuelle Reihenfolge leer, werden die Abteilungen sprachgerecht alphabetisch sortiert. Seit Version 1.5.2 erscheinen die Abteilungsbezeichnungen in der Sprache des Plugins, während intern die UIDs der Originaldatensätze gespeichert werden. Dies ermöglicht eine konsistente Abteilungsreihenfolge in den Sprachversionen. Die Einstellung betrifft ausschließlich LIST, nicht SHOW.
-* **Inhaltselement → Plugin → Darstellung (neu in 1.4.0):** Bei **Nach Abteilungen gruppiert** erscheint der Schalter **Abteilungsüberschriften ausblenden**. Ist er aktiviert, entfallen die Überschriften, Beschreibungen und Links der Abteilungen. Alle Mitarbeiterkarten bilden ein durchgehendes Raster; die unter **Reihenfolge der Abteilungen** festgelegte Sortierung bleibt bestehen. Standardmäßig ist der Schalter deaktiviert. Die Einstellung betrifft ausschließlich LIST, nicht SHOW.
+* **Inhaltselement → Plugin → Darstellung:** Unter **Darstellung der Mitarbeiterliste** zwischen **Standardansicht** und **Nach Abteilungen gruppiert** wählen. Die Standardansicht bleibt unverändert. Im Gruppierungsmodus erscheinen Abteilungsüberschriften über den zugehörigen Cards. Der alphabetische Filter bezieht sich auf den **Nachnamen**, nicht auf die Abteilung.
+* **Inhaltselement → Plugin → Darstellung:** Bei Auswahl von **Nach Abteilungen gruppiert** lassen sich unter **Reihenfolge der Abteilungen** Abteilungen aus der gewählten Datensatzablage auswählen und in eine gewünschte Reihenfolge bringen. Ausgewählte Abteilungen erscheinen zuerst in der festgelegten Reihenfolge, nicht ausgewählte anschließend in sprachgerechter alphabetischer Reihenfolge. Gruppen ohne sichtbare Mitarbeiter werden nicht ausgegeben; Mitarbeiter ohne Abteilung stehen in der letzten Gruppe. Bleibt die individuelle Reihenfolge leer, werden die Abteilungen sprachgerecht alphabetisch sortiert. Die Abteilungsbezeichnungen erscheinen in der Sprache des Plugins, während intern die UIDs der Originaldatensätze gespeichert werden. Dies ermöglicht eine konsistente Abteilungsreihenfolge in den Sprachversionen. Die Einstellung betrifft ausschließlich LIST, nicht SHOW.
+* **Inhaltselement → Plugin → Darstellung:** Bei **Nach Abteilungen gruppiert** erscheint der Schalter **Abteilungsüberschriften ausblenden**. Ist er aktiviert, entfallen die Überschriften, Beschreibungen und Links der Abteilungen. Alle Mitarbeiterkarten bilden ein durchgehendes Raster; die unter **Reihenfolge der Abteilungen** festgelegte Sortierung bleibt bestehen. Standardmäßig ist der Schalter deaktiviert. Die Einstellung betrifft ausschließlich LIST, nicht SHOW.
 * **Inhaltselement → Plugin → Card-Inhalte:** Funktion, Abteilung, Telefon, E-Mail, Standort, Raum und Sprechzeiten einzeln ein-/ausblenden.
 * **Inhaltselement → Plugin → Bilder:** Mitarbeiterfotos und Platzhalter bei fehlendem Foto ein-/ausblenden. Bei deaktivierter Fotoanzeige wird auch kein Platzhalter angezeigt.
 
-Die getesteten Schalter für Karteninhalte und Bilder betreffen **nur die LIST-Darstellung**, nicht die Felder in der **SHOW-Detailansicht**. Der Ausgangspunkt für die Datensatzablage muss wie oben beschrieben im Listen-Plugin eingerichtet sein.
+Die Schalter für Karteninhalte und Bilder betreffen **nur die LIST-Darstellung**, nicht die Felder in der **SHOW-Detailansicht**. Der Ausgangspunkt für die Datensatzablage muss wie oben beschrieben im Listen-Plugin eingerichtet sein.
 
-### Abteilungsinformationen (ab Version 1.3.0)
+### Abteilungsinformationen
 
 Im Abteilungsdatensatz kann optional eine Beschreibung hinterlegt und als Unterzeile oder Absatz dargestellt werden. Ein optionaler Link führt zu weiterführenden Informationen. Beschreibung und Link erscheinen in der nach Abteilungen gruppierten LIST-Ansicht oberhalb der zugehörigen Cards; die ungegliederte Liste bleibt davon unberührt. Der Link verwendet ein Pfeilsymbol mit sichtbarem Tastaturfokus.
 
 ## Sprechende URLs (Route Enhancer)
 
-TYPO3 erzeugt ohne passende Routing-Konfiguration für Detailansichten gegebenenfalls URLs mit Extbase-Query-Parametern. Für lesbare Mitarbeiter-URLs kann in der **Site-Konfiguration der jeweiligen Website** (`config/sites/<site-identifier>/config.yaml`, je nach Projektstruktur) ein Route Enhancer eingerichtet werden. **Die Extension installiert diese Konfiguration nicht automatisch.**
+TYPO3 erzeugt ohne passende Routing-Konfiguration für Detailansichten gegebenenfalls URLs mit Extbase-Query-Parametern. Für lesbare Mitarbeiter-URLs kann in der **Site-Konfiguration der jeweiligen Website** (`config/sites/<site-identifier>/config.yaml`, je nach Projektstruktur) ein Route Enhancer eingerichtet werden. **Die Extension unterstützt Detailaufrufe mit und ohne Route Enhancer und installiert diese Konfiguration nicht automatisch.**
 
 Das folgende vollständige Beispiel enthält zwei Varianten: einen Route Enhancer für das kombinierte Plugin auf Seite **3** und einen zweiten für das eigenständige Detail-Plugin auf Seite **5**. **Diese Seiten-IDs sind Beispiele und müssen an die eigene Installation angepasst werden.** Wer nur das kombinierte Plugin verwendet, benötigt nur den ersten Enhancer.
 
-```
+```yaml
 routeEnhancers:
   EmployeeDirectory:
     type: Extbase
@@ -347,57 +344,152 @@ routeEnhancers:
 
 **Wichtige Hinweise:**
 
-* `limitToPages` begrenzt jeden Enhancer auf die tatsächlich zugehörige Plugin-Seite. Ohne diese Begrenzung können sich die beiden Enhancer gegenseitig beeinflussen; im Praxistest führte das bei der getrennten Detailseite zu einer fehlenden `employee`-Action-Argument-Zuordnung.
+* `limitToPages` begrenzt jeden Enhancer auf die tatsächlich zugehörige Plugin-Seite. Ohne diese Begrenzung können sich die beiden Enhancer gegenseitig beeinflussen und die Zuordnung des `employee`-Arguments beeinträchtigen.
 * `routeFieldName: slug` verweist auf das Slug-Feld des Mitarbeiterdatensatzes. Das Feld muss für den jeweiligen Datensatz korrekt befüllt sein.
 * Für getrennte LIST-/SHOW-Plugins müssen zusätzlich `detailPageUid` und `listPageUid` in den **Site-Set-Einstellungen** auf die jeweiligen Seiten zeigen.
-* **Mehrere TYPO3-Sites:** In unserem Test konnten Mitarbeiter aus einer Datensatzablage unterhalb einer anderen Site über den konfigurierten Extbase-Ausgangspunkt gelistet werden, während die Slug-Auflösung des `PersistedAliasMapper` zu 404 führte. Ein Mitarbeiter in einer Datensatzablage innerhalb des Demo-Site-Baums ließ sich dagegen per Slug aufrufen. Dies ist eine Beobachtung aus unserer Installation, kein allgemeiner Nachweis über sämtliche TYPO3-Konfigurationen. Prüfe bei 404 daher auch die Site-Zugehörigkeit und den Speicherort der Datensätze.
+* **Mehrere TYPO3-Sites:** In einem früheren Test konnten Mitarbeiter aus einer Datensatzablage unterhalb einer anderen Site über den konfigurierten Extbase-Ausgangspunkt gelistet werden, während die Slug-Auflösung des `PersistedAliasMapper` zu 404 führte. Ein Mitarbeiter in einer Datensatzablage innerhalb des Demo-Site-Baums ließ sich dagegen per Slug aufrufen. Dies ist eine Beobachtung aus unserer Installation, kein allgemeiner Nachweis über sämtliche TYPO3-Konfigurationen. Prüfe bei 404 daher auch die Site-Zugehörigkeit und den Speicherort der Datensätze.
 * Jede TYPO3-Site benötigt ihre eigene passende Site-Konfiguration und die richtigen `limitToPages`-Werte. Nach Änderungen gegebenenfalls TYPO3-Caches leeren.
 
 ## Bedienung
 
-Besucher können Mitarbeiter nach Nachnamen suchen sowie nach Funktion, Abteilung und Anfangsbuchstaben des Nachnamens filtern. Sofern verfügbar, führt der Button „Mehr erfahren“ zur Detailansicht oder zu einer individuell verknüpften TYPO3-Seite. In der regulären SHOW-Detailansicht führt der Button **„Übersicht“** zurück zur ungefilterten Mitarbeiterliste. Die Rückkehr unter Beibehaltung der Filter ist für eine spätere Version vorgesehen.
+Besucher können Mitarbeiter nach Nachnamen suchen sowie nach Funktion, Abteilung und Anfangsbuchstaben des Nachnamens filtern. Sofern verfügbar, führt der Button **„Mehr erfahren“** zur Detailansicht oder zu einer individuell verknüpften TYPO3-Seite. In der regulären SHOW-Ansicht führt **„Übersicht“** zurück zur ungefilterten Mitarbeiterliste.
 
-Mit dem Schalter **„Datensatz verbergen“** lässt sich die Anzeige eines Mitarbeiters im Frontend unterbinden. In einem früheren Test wurden die getrennten LIST- und SHOW-Plugins mit neu angelegten Datensätzen in einer frischen TYPO3-14.3.10-Composer-Installation erfolgreich geprüft. Die Testergebnisse der einzelnen Versionen sind weiter unten zusammengefasst.
+### Sichtbarkeit und Zugriff auf Mitarbeiterdatensätze
 
-Der **„Mehr erfahren“**-Button führt vorrangig zur individuellen TYPO3-Detailseite, sofern im Mitarbeiterdatensatz eine solche Seite verknüpft ist. Dafür ist keine Beschreibung im Mitarbeiterdatensatz erforderlich. Ist die verknüpfte Seite nicht verfügbar, ist der Button nicht nutzbar; es erfolgt kein automatischer Rückfall auf die SHOW-Detailansicht. Eine ausgeblendete Zielseite wurde in Version 1.5.0 getestet; gelöschte Zielseiten sind noch gesondert zu prüfen. Ist keine individuelle Detailseite hinterlegt, erscheint der Button bei vorhandener Beschreibung und führt zur regulären SHOW-Detailansicht. Bei getrennten LIST-/SHOW-Plugins verwendet diese die konfigurierte Detailseite; über den Button **„Übersicht“** gelangt man zurück zur konfigurierten Listenseite.
+Im Reiter **Zugriff** des Mitarbeiterdatensatzes können Redakteure neben **„Datensatz verbergen“** den Veröffentlichungsbeginn, das Veröffentlichungsende und Frontend-Benutzergruppen einstellen.
 
-### Sichtbarkeit und Zugriff auf Mitarbeiterdatensätze (ab Version 1.3.0)
+Diese Einschränkungen gelten für LIST und SHOW. Nicht zugängliche Mitarbeiter werden nicht gelistet; ein direkter Aufruf eines nicht verfügbaren Mitarbeiterprofils liefert einen 404-Fehler. Für die Auswahl von Frontend-Benutzergruppen muss mindestens eine entsprechende Gruppe angelegt sein.
 
-Im Reiter **Zugriff** können zusätzlich zum Verbergen eines Datensatzes der Veröffentlichungsbeginn, das Veröffentlichungsende und Frontend-Benutzergruppen eingestellt werden. Die Einschränkungen gelten für LIST und SHOW. Im Test wurden nicht zugängliche Mitarbeiter nicht gelistet; direkte Detailaufrufe lieferten einen 404-Fehler.
+### Gestaltung der Mitarbeiterdetailansicht
 
-Die Auswahl der Frontend-Benutzergruppen war in der Testinstallation erst sichtbar, nachdem mindestens eine Frontend-Benutzergruppe angelegt worden war. Dieses Verhalten wurde auch bei einem TYPO3-Core-Inhaltselement beobachtet.
+Für jedes Mitarbeiterprofil stehen drei Möglichkeiten zur Verfügung:
 
-### Individuelle Detailseiten (ab Version 1.5.0)
+| Variante | Darstellung |
+| --- | --- |
+| Reguläre Detailansicht mit Beschreibung | Die gewohnten Mitarbeiterinformationen und die Rich-Text-Beschreibung werden in SHOW ausgegeben. |
+| Reguläre Detailansicht mit Seiteninhalten | Die gewohnten Mitarbeiterinformationen bleiben erhalten; anstelle der Beschreibung werden TYPO3-Inhaltselemente einer ausgewählten Seite eingebunden. |
+| Individuelle TYPO3-Detailseite | Eine verknüpfte TYPO3-Seite ersetzt die reguläre SHOW-Ansicht vollständig. |
 
-Im Reiter **Detailansicht** des Mitarbeiterdatensatzes kann optional eine individuelle TYPO3-Seite ausgewählt werden. Redakteure können so ein eigenes Mitarbeiterprofil mit regulären TYPO3-Inhaltselementen gestalten, anstatt die standardmäßige SHOW-Ansicht zu verwenden.
+Die Einstellungen werden im Reiter **Detailansicht** des Mitarbeiterdatensatzes vorgenommen und können für einzelne Mitarbeiterübersetzungen unterschiedlich konfiguriert werden.
 
-* Bei einer gültigen individuellen Seitenverknüpfung führt **„Mehr erfahren“** zu dieser Seite, auch ohne Beschreibung im Mitarbeiterdatensatz.
-* Ohne individuelle Seitenverknüpfung wird bei vorhandener Beschreibung die reguläre SHOW-Ansicht verwendet.
-* Eine ausgeblendete individuelle Detailseite führt nicht automatisch zur regulären SHOW-Ansicht.
+#### Beschreibung im Mitarbeiterdatensatz
 
-Inhalte und Rücknavigation zum Mitarbeiterverzeichnis werden auf der individuellen Seite selbst eingerichtet.
+Ohne weitere Konfiguration wird die Rich-Text-Beschreibung wie gewohnt in der regulären Detailansicht ausgegeben. Sie eignet sich beispielsweise für eine Vorstellung, biografische Angaben oder ein persönliches Leitmotiv.
+
+#### TYPO3-Inhaltselemente in der regulären SHOW-Ansicht
+
+Ab Version 1.6.0 können Redakteure die Beschreibung durch reguläre TYPO3-Inhaltselemente aus einer ausgewählten Seite ersetzen. Dadurch lassen sich Profile flexibler gestalten, ohne eine vollständig eigenständige Mitarbeiterdetailseite erstellen zu müssen.
+
+Im Reiter **Detailansicht** stehen folgende Einstellungen zur Verfügung:
+
+| Einstellung | Bedeutung |
+| --- | --- |
+| **Seiteninhalte verwenden** | Aktiviert die Einbindung von TYPO3-Inhaltselementen anstelle der Beschreibung. |
+| **Seite mit Inhaltselementen** | Legt die Quellseite fest, deren Inhaltselemente in SHOW verwendet werden. |
+| **Beschreibung als Fallback verwenden** | Gibt die Beschreibung aus, wenn keine Seiteninhalte verfügbar sind. |
+
+**Einrichtung:**
+
+1. Eine geeignete Inhaltsseite innerhalb derselben TYPO3-Site anlegen oder auswählen.
+2. Die anzuzeigenden Inhaltselemente in der Spalte **Normal** (`colPos = 0`) erstellen.
+3. Den Mitarbeiterdatensatz öffnen, in den Reiter **Detailansicht** wechseln und **Seiteninhalte verwenden** aktivieren.
+4. Die Seite mit den Inhaltselementen auswählen.
+5. Bei Bedarf **Beschreibung als Fallback verwenden** einschalten.
+6. Speichern und die Ausgabe in der regulären SHOW-Ansicht kontrollieren.
+
+Es werden ausschließlich Inhaltselemente aus der Spalte **Normal** verwendet. Die Ausgabe erfolgt über die TYPO3-Inhaltsrendering-Konfiguration des Projekts. Die Extension berücksichtigt die Sprachkonfiguration, Sichtbarkeit und Zugriffsberechtigungen der Quellseite (einschließlich übergeordneter Seiten) und ihrer Inhalte. Mitarbeiterprofile werden bei Änderungen der eingebundenen Inhalte über die TYPO3-Cache-Mechanismen aktualisiert. Eigene Employee-Directory-Plugins werden nicht erneut als Seiteninhalte eingebunden.
+
+#### Verhalten des Beschreibungs-Fallbacks
+
+| Seiteninhalte verwenden | Seiteninhalte verfügbar | Beschreibungs-Fallback | Ausgabe |
+| --- | --- | --- | --- |
+| Nein | – | – | Mitarbeiterbeschreibung, sofern vorhanden |
+| Ja | Ja | Beliebig | Seiteninhalte |
+| Ja | Nein | Ja | Mitarbeiterbeschreibung, sofern vorhanden |
+| Ja | Nein | Nein | Keine Beschreibung und keine Seiteninhalte |
+
+Seiteninhalte und Mitarbeiterbeschreibung werden nicht gleichzeitig ausgegeben. Die Verfügbarkeit der Seiteninhalte wird bei der Darstellung des Profils ermittelt.
+
+#### Individuelle Detailseiten
+
+Im Reiter **Detailansicht** kann optional eine individuelle TYPO3-Seite verknüpft werden. Sie hat Vorrang vor den beiden regulären SHOW-Varianten und ersetzt das Mitarbeiterprofil unabhängig davon, ob eine Beschreibung oder eingebundene Seiteninhalte hinterlegt sind.
+
+Ist eine individuell zugewiesene Detailseite nicht erreichbar, erfolgt bewusst kein automatischer Rückfall auf die reguläre Mitarbeiterdetailansicht. Die explizite Seitenzuweisung hat Vorrang.
+
+Inhalte, Seitentitel, Suchmaschineninformationen und Rücknavigation zum Mitarbeiterverzeichnis werden auf der individuellen Seite selbst eingerichtet.
+
+#### Wann erscheint „Mehr erfahren“?
+
+| Konfiguration des Mitarbeiterdatensatzes | Button |
+| --- | --- |
+| Individuelle Detailseite mit gültiger Seitenverknüpfung | Ja, Link zur individuellen Seite |
+| Reguläre Detailansicht mit Beschreibung | Ja |
+| Reguläre Detailansicht ohne Beschreibung | Nein |
+| Seiteninhalte aktiviert und Quellseite zugewiesen | Ja, Link zur regulären SHOW-Ansicht |
+| Seiteninhalte aktiviert, keine Quellseite zugewiesen, Fallback aktiviert und Beschreibung vorhanden | Ja |
+| Seiteninhalte aktiviert, keine Quellseite zugewiesen und kein nutzbarer Beschreibungs-Fallback | Nein |
+
+Für das eigenständige LIST-Plugin muss zusätzlich eine gültige Detail-Seiten-ID (`detailPageUid`) eingerichtet sein, wenn auf die reguläre SHOW-Ansicht verlinkt werden soll.
+
+Der Button kann bei zugewiesener Inhaltsseite auch dann erscheinen, wenn dort zum Zeitpunkt des Detailaufrufs keine verfügbaren Inhaltselemente vorhanden sind. Eine Prüfung sämtlicher Seiteninhalte erfolgt erst in SHOW.
+
+## Suchmaschinenoptimierung (SEO)
+
+### Dynamische Seitentitel
+
+Die reguläre SHOW-Ansicht stellt TYPO3 automatisch den Vor- und Nachnamen des jeweiligen Mitarbeiters als Seitentitel zur Verfügung. Bei übersetzten Mitarbeiterdatensätzen wird der lokalisierte Name verwendet. Die Zusammensetzung des vollständigen Seitentitels, beispielsweise zusammen mit dem Website-Titel, erfolgt weiterhin über TYPO3.
+
+Diese Funktion benötigt TYPO3 CMS SEO nicht. Die LIST-Ansicht und individuell verknüpfte TYPO3-Detailseiten behalten ihre eigenen Seitentitel.
+
+### Canonical-Tags
+
+Bei installiertem und entsprechend konfiguriertem TYPO3 CMS SEO verweist der Canonical-Tag der regulären SHOW-Ansicht auf die URL des aktuell angezeigten Mitarbeiterprofils in der jeweiligen Sprache, anstatt lediglich auf die übergeordnete Detailseite.
+
+Dabei wird die Routing-Konfiguration der Website berücksichtigt. Dies funktioniert sowohl mit sprechenden URLs als auch mit den notwendigen Extbase-Query-Parametern; nicht zum Profil gehörende Plugin-Parameter werden von der Extension nicht gezielt übernommen. Globale URL-Einstellungen des Projekts bleiben zu berücksichtigen.
+
+Explizit redaktionell konfigurierte Canonical-URLs, die TYPO3-Einstellungen zur Deaktivierung von Canonical-Tags beziehungsweise zur Nichtindexierung und die native Behandlung von Seiten mit übernommenen Inhalten (`content_from_pid`) haben Vorrang.
+
+### Hreflang-Tags
+
+Hreflang-Tags verbinden die tatsächlich verfügbaren Sprachversionen eines Mitarbeiterprofils. Employee Directory berücksichtigt die von TYPO3 bereitgestellten Sprachalternativen und die Verfügbarkeit des jeweiligen Mitarbeiterdatensatzes in der Zielsprache.
+
+* Es werden nur zugängliche Mitarbeiterprofile in der Standardsprache oder mit einer tatsächlich vorhandenen Übersetzung als Sprachalternativen berücksichtigt.
+* Ein auf die Standardsprache zurückgefallener Mitarbeiterdatensatz gilt nicht als eigenständige Übersetzung.
+* Gibt es nur eine verfügbare Sprachversion oder zeigt die aktuelle Ansicht lediglich einen Sprach-Fallback, werden keine mitarbeiterbezogenen Hreflang-Tags ausgegeben.
+* Der von TYPO3 bereitgestellte `x-default`-Verweis wird, sofern die Standardsprachversion des Profils verfügbar ist, auf dieses Profil ausgerichtet.
+* Sprachvarianten mit einer individuell zugewiesenen Detailseite werden nicht als alternative reguläre SHOW-Ansichten ausgegeben. Deren SEO-Verknüpfungen werden auf den individuellen TYPO3-Seiten gepflegt.
+
+### Optionales TYPO3 CMS SEO
+
+| Funktion | Ohne TYPO3 CMS SEO | Mit TYPO3 CMS SEO |
+| --- | --- | --- |
+| Dynamischer Seitentitel | Ja | Ja |
+| Mitarbeiterbezogene Canonical-Tags | – | Ja |
+| Mitarbeiterbezogene Hreflang-Tags | – | Ja, bei verfügbaren Übersetzungen |
+
+Individuelle SEO-Titel, Meta-Beschreibungen und Open-Graph-Angaben pro Mitarbeiter gehören noch nicht zum Funktionsumfang der Extension.
 
 ## Sprachen und mehrsprachige Datensätze
 
-Employee Directory unterstützt seit Version 1.5.2 zwölf Sprachen.
+Employee Directory unterstützt zwölf Sprachen.
 
-| Sprache | Locale |
-| --- | --- |
-| Englisch | `en` |
-| Deutsch | `de` |
-| Plattdeutsch | `nds_DE` |
-| Russisch | `ru` |
-| Französisch | `fr` |
-| Niederländisch | `nl` |
-| Italienisch | `it` |
-| Spanisch | `es` |
-| Dänisch | `da` |
-| Polnisch | `pl` |
-| Schwedisch | `sv` |
-| Tschechisch | `cs` |
+| Sprache | Locale | Frontend | Backend |
+| --- | --- | --- | --- |
+| Englisch | `en` | Ja | Ja |
+| Deutsch | `de` | Ja | Ja |
+| Plattdeutsch | `nds_DE` | Ja | – |
+| Russisch | `ru` | Ja | Ja |
+| Französisch | `fr` | Ja | Ja |
+| Niederländisch | `nl` | Ja | Ja |
+| Italienisch | `it` | Ja | Ja |
+| Spanisch | `es` | Ja | Ja |
+| Dänisch | `da` | Ja | Ja |
+| Polnisch | `pl` | Ja | Ja |
+| Schwedisch | `sv` | Ja | Ja |
+| Tschechisch | `cs` | Ja | Ja |
 
 Plattdeutsch steht für Frontend-Beschriftungen zur Verfügung.
-Die übrigen elf Sprachen umfassen Frontend- und Backend-Oberflächenübersetzungen.
+Die übrigen elf Sprachen umfassen Frontend- und Backend-Oberflächenübersetzungen. Die drei neuen Backend-Felder für Seiteninhalte und die zugehörigen Erläuterungen sind in allen elf Backend-Sprachen verfügbar.
 
 Oberflächenbeschriftungen und Datensatzübersetzungen werden getrennt gepflegt.
 Eine Übersetzung der Oberfläche übersetzt nicht automatisch Mitarbeiter-,
@@ -414,11 +506,12 @@ Sprach-Fallback-Verhalten werden in TYPO3 konfiguriert.
 3. Den Ordner für die Datensatzablage bei Bedarf für den TYPO3-Backend-Workflow übersetzen.
 4. Mitarbeiter-, Abteilungs- und Funktionsdatensätze mit den TYPO3-Übersetzungswerkzeugen übersetzen und die Übersetzungen aktivieren.
 5. Die Zuordnungen der Mitarbeiter zu den ursprünglichen Abteilungs- und Funktionsdatensätzen beibehalten. TYPO3 löst deren Übersetzungen im Frontend auf.
-6. Liste, Filteroptionen, Detailansichten und Navigation in jeder Sprache überprüfen.
+6. Bei Verwendung von individuellen Detailseiten oder eingebundenen Seiteninhalten die erforderlichen Seiten- und Inhaltselementübersetzungen einrichten und die sprachabhängigen Mitarbeiterzuweisungen prüfen.
+7. Liste, Filteroptionen, Detailansichten, dynamische Seitentitel und Navigation in jeder Sprache überprüfen. Bei installiertem TYPO3 CMS SEO auch Canonical- und Hreflang-Tags kontrollieren.
 
-Bei einem entsprechend konfigurierten Fallback auf die Standardsprache können nicht übersetzte Datensätze weiterhin in ihrer ursprünglichen Sprache erscheinen, während die Oberflächenbeschriftungen der aktuellen Frontend-Sprache folgen. Die deutsch-englische Übersetzung und der Rückfall auf deutsche Datensätze wurden in der Testinstallation von Version 1.5.0 geprüft.
+Bei einem entsprechend konfigurierten Fallback auf die Standardsprache können nicht übersetzte Datensätze weiterhin in ihrer ursprünglichen Sprache erscheinen, während die Oberflächenbeschriftungen der aktuellen Frontend-Sprache folgen.
 
-### Übersetzbare Mitarbeiternamen (ab Version 1.5.2)
+### Übersetzbare Mitarbeiternamen
 
 Vor- und Nachnamen von Mitarbeitern können unabhängig voneinander
 über den TYPO3-Übersetzungsworkflow lokalisiert werden.
@@ -429,6 +522,7 @@ beibehalten oder eine sprachspezifische Schreibweise des Namens hinterlegen.
 Der lokalisierte Nachname wird verwendet für:
 
 - Die Anzeige in LIST und SHOW.
+- Die Erzeugung des dynamischen Seitentitels der SHOW-Ansicht zusammen mit dem lokalisierten Vornamen.
 - Die alphabetische Filterung.
 - Die Nachnamenssuche.
 - Die sprachgerechte Mitarbeitersortierung.
@@ -436,7 +530,7 @@ Der lokalisierte Nachname wird verwendet für:
 Dadurch lassen sich Mitarbeiternamen in der jeweiligen sprachgerechten
 Schreibweise oder im entsprechenden Schriftsystem anzeigen und suchen.
 
-### Sprachabhängige Alphabete (ab Version 1.5.2)
+### Sprachabhängige Alphabete
 
 Die alphabetische Navigation richtet sich nach dem Locale
 der aktuellen Frontend-Sprache.
@@ -465,7 +559,7 @@ vom Standardalphabet ab.
 Aktive alphabetische Filter bleiben auch dann zugänglich, wenn
 kombinierte Such- und Filterkriterien keine passenden Mitarbeiter ergeben.
 
-### Sprachgerechte Sortierung (ab Version 1.5.2)
+### Sprachgerechte Sortierung
 
 Die Mitarbeitersortierung verwendet den PHP-Intl-Collator und richtet
 sich nach dem Locale der aktuellen Frontend-Sprache.
@@ -479,7 +573,7 @@ numerische Sortierung unterstützt.
 Individuell konfigurierte Abteilungsprioritäten haben Vorrang vor
 der alphabetischen Abteilungssortierung.
 
-### Tolerante Nachnamenssuche (ab Version 1.5.2)
+### Tolerante Nachnamenssuche
 
 Die Nachnamenssuche unterscheidet weder Groß- und Kleinschreibung
 noch diakritische Zeichen. Gängige alternative Schreibweisen werden
@@ -502,251 +596,129 @@ Die alphabetische Filterung bleibt sprachabhängig, während die
 Nachnamenssuche bewusst Unterschiede bei diakritischen Zeichen
 und gängigen alternativen Schreibweisen toleriert.
 
-### Sprachabhängige Detailseiten
+### Sprachabhängige Detailansichten
 
-Die individuelle Detailseite lässt sich in jeder Übersetzung eines Mitarbeiterdatensatzes separat konfigurieren. Es ist nicht erforderlich, für jede Sprache eine eigene individuelle Seite anzulegen.
+Die Wahl der Detailansicht kann für jede Übersetzung eines Mitarbeiterdatensatzes separat getroffen werden. Beispielsweise sind folgende Kombinationen möglich:
 
-| Sprache des Mitarbeiters | Individuelle Detailseite | Ergebnis |
+| Sprache | Konfiguration | Ergebnis |
 | --- | --- | --- |
-| Deutsch | Verknüpft | Individuelle TYPO3-Seite |
-| Englisch | Nicht hinterlegt | Reguläre SHOW-Ansicht (bei vorhandener Beschreibung) |
+| Deutsch | Individuelle Detailseite zugewiesen | Eigenständige TYPO3-Seite |
+| Englisch | Keine individuelle Seite, Seiteninhalte deaktiviert, Beschreibung vorhanden | Reguläre SHOW-Ansicht mit Beschreibung |
+| Französisch | Keine individuelle Seite, Seiteninhalte aktiviert, Quellseite zugewiesen | Reguläre SHOW-Ansicht mit eingebundenen Inhaltselementen |
 
-Auch die umgekehrte Konfiguration ist möglich und wurde erfolgreich getestet: reguläre deutsche SHOW-Ansicht und individuelle englische Detailseite. Bei individuellen Seiten die entsprechenden Seitenübersetzungen einrichten und aktivieren sowie die Verknüpfungen im Frontend überprüfen.
+Bei individuellen Detailseiten und eingebundenen Seiteninhalten die erforderlichen Seiten- und Inhaltselementübersetzungen einrichten und aktivieren. Sprachabhängige Zuweisungen können im jeweiligen Mitarbeiterdatensatz vorgenommen werden.
 
-## Bekannte Einschränkungen
+Das in TYPO3 konfigurierte Sprach-Fallback-Verhalten bestimmt, welche Datensätze und Seiteninhalte in einer Sprache verfügbar sind. Der optionale Beschreibungs-Fallback entscheidet unabhängig davon, ob die Mitarbeiterbeschreibung ausgegeben wird, wenn keine Seiteninhalte zur Verfügung stehen.
 
-* Eine Seitennavigation (Pagination) für umfangreiche Verzeichnisse ist noch nicht vorhanden.
+## Integration mit TYPO3 News
+
+Die Einbindung regulärer TYPO3-Inhaltselemente erlaubt auch die Verwendung weiterer TYPO3-Plugins in einer Mitarbeiterdetailansicht, beispielsweise eines News-Plugins. Eine projektspezifische Integration kann es ermöglichen, zugehörige Meldungen anzuzeigen und bei Navigation zwischen News-Liste, News-Detail und Mitarbeiterprofil den Mitarbeiterkontext zu erhalten.
+
+Ein vollständiges Konfigurationsbeispiel mit TypoScript und Fluid-Anpassungen befindet sich in der separaten Dokumentation [News-Integration](Documentation/NewsIntegration.de.md).
+
+TYPO3 News ist keine Pflichtabhängigkeit von Employee Directory. Die Anpassungen werden nur bei Bedarf im eigenen Projekt eingerichtet. Eingebundene Drittanbieter-Plugins können eigene Metadaten oder Navigationslogik erzeugen; deren Zusammenspiel mit den Profilen ist projektspezifisch zu prüfen.
+
+## Bekannte Einschränkungen und bewusstes Systemverhalten
+
+* Eine Seitennavigation (Pagination) für umfangreiche Mitarbeiterverzeichnisse ist noch nicht vorhanden.
 * Mehrere unabhängig filterbare Plugin-Instanzen auf derselben Seite sind noch nicht getestet.
-* Ein Route Enhancer für sprechende URLs wird nicht automatisch mitgeliefert; ein vollständiges Konfigurationsbeispiel steht oben.
-* Die Rücknavigation zur Liste erhält gesetzte Filter noch nicht.
-* Weitere Grenzfälle bei Direktlinks, gelöschten Datensätzen, fehlenden Zielseiten, mehreren Plugin-Instanzen und Caching sind noch zu prüfen. Zeitgesteuerte Sichtbarkeit und ausgewählte Zugriffsbeschränkungen wurden wie unten beschrieben getestet.
-* Eine fehlende Listen-Seiten-ID kann beim Rücklink der eigenständigen Detailansicht eine Frontend-Exception auslösen. Deshalb beide Seiten-IDs konfigurieren.
-* Der ZIP-Upload und die manuelle Aktivierung im Classic Mode wurden unter TYPO3 14.3.7 erfolgreich getestet (Version 1.0.0). Ein späteres **TER-Update von 1.0.1 auf 1.1.0** gelang in derselben TYPO3-Version ohne Fehler; eine vollständige Erstinstallation der 1.1.0 mit allen Funktionstests steht noch aus.
+* Route Enhancer für sprechende URLs müssen projektspezifisch eingerichtet werden.
+* Bei der Rücknavigation zur Liste werden gesetzte Such- und Filterkriterien noch nicht beibehalten.
+* Eingebundene Seiteninhalte stammen ausschließlich aus der Spalte Normal (`colPos = 0`).
+* Bei aktivierter Einbindung und zugewiesener Inhaltsseite kann „Mehr erfahren“ auch dann angezeigt werden, wenn aktuell keine Inhaltselemente verfügbar sind. Die Verfügbarkeit wird in SHOW geprüft.
+* Ist eine individuell zugewiesene Detailseite nicht erreichbar, erfolgt bewusst kein automatischer Rückfall auf die reguläre Mitarbeiterdetailansicht. Die explizite Seitenzuweisung hat Vorrang.
+* Die Integration weiterer Extensions, individuelle TypoScript- und Template-Anpassungen sowie deren Auswirkungen auf Navigation und Metadaten müssen im jeweiligen Projekt geprüft werden.
 
 ## Fehlerbehebung
 
 | Problem | Prüfen |
 | --- | --- |
-| Nach Update auf 1.2.0: `DepartmentItemsProvider::__construct()` / `Too few arguments` beim Bearbeiten des Plugins | Unter **Admin Tools → Maintenance → Flush TYPO3 and PHP Cache** den TYPO3- und PHP-Cache vollständig leeren, damit der Dependency-Injection-Container neu aufgebaut wird. So wurde der Fehler auf as-sura.de (TYPO3 14.3.7) behoben. |
-| ZIP-Upload meldet `Extension employee_directory is not available` | In der getesteten TYPO3-14.3.7-Classic-Installation half es, unter Extension Configuration → extensionmanager `automaticInstallation` zu deaktivieren, die ZIP-Datei erneut hochzuladen und die Extension anschließend manuell zu aktivieren. Kein allgemeiner Nachweis für andere Installationen. |
-| Slug-URL führt zu 404 | `limitToPages`, Slug-Feld, Site-Konfiguration und Site-Zugehörigkeit der Datensätze kontrollieren. |
-| Keine Mitarbeiter sichtbar | Datensatzablage im Plugin, Sichtbarkeit der Datensätze und Speicherort. |
-| Abteilung oder Funktion fehlt im Filter | Existenz, Erreichbarkeit und Zuordnung zu sichtbaren Mitarbeitern. |
-| Darstellung ohne CSS | Site-Set-Abhängigkeiten und gewählte CSS-Variante prüfen. Bei Bootstrap muss das Framework separat eingebunden sein. In einer Test-Site verhinderten die Optionen „Löschen“ für Constants und Setup im zusätzlichen TypoScript-Datensatz die Einbindung des Extension-CSS; nach Deaktivierung beider Optionen war das Stylesheet wieder vorhanden. |
-| Frontend-Benutzergruppen fehlen im Reiter Zugriff | Prüfen, ob mindestens eine Frontend-Benutzergruppe existiert. |
-| Oberflächenbeschriftungen sind übersetzt, Mitarbeiterdaten erscheinen jedoch in der Standardsprache | Prüfen, ob die übersetzten LIST- und SHOW-Seiten sowie deren Plugin-Inhaltselemente aktiviert sind, ob die Datensatzübersetzungen vorhanden und aktiviert sind und ob die Fallback-Einstellungen der Site stimmen. |
+| Keine Mitarbeiter sichtbar | Datensatzablage, Speicherort, Sprachkonfiguration, Aktivierung, Veröffentlichungszeiten und Zugriffsrechte der Datensätze. |
+| Abteilung oder Funktion fehlt im Filter | Existenz, Erreichbarkeit und Zuordnung zu verfügbaren Mitarbeitern. |
+| Darstellung ohne CSS | Site-Set-Abhängigkeiten und gewählte CSS-Variante prüfen. Bootstrap muss separat eingebunden sein. Zusätzliche TypoScript-Datensätze dürfen die Set-Konfiguration nicht unbeabsichtigt löschen. |
 | Bilder fehlen | Dateireferenzen, Zugriffsrechte und TYPO3-Bildverarbeitung. |
-| Richtext wird unerwartet dargestellt | Rich-Text-Editor und wirksame TypoScript-Konfiguration. |
-| Filter gehen beim Wechsel zurück zur Übersicht verloren | Bekannte Einschränkung; Verbesserung für eine spätere Version geplant. |
-| Rücklink der eigenständigen Detailansicht erzeugt `RequiredArgumentMissingException` | **Sites → Settings → Employee Directory → Page linking → Page for employee list** prüfen und die tatsächliche Seiten-ID der eigenständigen Liste eintragen. Der Standardwert `0` ist für diese Konstellation ungeeignet. |
-| Individuelle Abteilungsreihenfolge ist nach dem Update auf 1.5.2 fehlerhaft | Prüfen, ob der Upgrade Wizard **Employee Directory: Migrate department order** verfügbar ist, und ihn bei Bedarf ausführen. Anschließend die konfigurierte Reihenfolge überprüfen. |
-| Upgrade Wizard für die Abteilungsreihenfolge wird nicht angezeigt | Der Wizard wird nur als ausstehend angezeigt, wenn bestehende Plugin-Konfigurationen migriert werden müssen. Prüfen, ob die Extension aktiv ist und die TYPO3- und PHP-Caches geleert wurden. |
-| Zusätzliche Buchstaben, Ziffern oder Sonderzeichen erscheinen hinter dem Standardalphabet | Dies ist beabsichtigt. Anfangszeichen außerhalb des Standardalphabets der aktuellen Sprache werden nach der Normalisierung dynamisch ergänzt und optisch abgetrennt. |
-| Ein aktiver alphabetischer Filter bleibt sichtbar, obwohl keine Mitarbeiter gefunden werden | Dies ist beabsichtigt. Seit Version 1.5.2 bleiben aktive alphabetische Filter auch bei ergebnislosen Filterkombinationen zugänglich. Filter anpassen oder zurücksetzen. |
+| Oberflächenbeschriftungen sind übersetzt, Mitarbeiterdaten erscheinen in der Standardsprache | Aktivierung der Seiten, Plugin- und Datensatzübersetzungen sowie die Sprach-Fallback-Einstellungen der Site prüfen. |
+| Individuelle Abteilungsreihenfolge ist nach dem Update auf 1.5.2 fehlerhaft | Upgrade Wizard **Employee Directory: Migrate department order** bei Bedarf ausführen und die Reihenfolge kontrollieren. |
+| Upgrade Wizard für die Abteilungsreihenfolge wird nicht angezeigt | Der Wizard ist nur ausstehend, wenn migrationsbedürftige Plugin-Konfigurationen vorliegen. Extension-Aktivierung und TYPO3-/PHP-Caches prüfen. |
+| Zusätzliche Buchstaben, Ziffern oder Sonderzeichen erscheinen hinter dem Standardalphabet | Beabsichtigt: Anfangszeichen außerhalb des Standardalphabets der aktuellen Sprache werden dynamisch ergänzt und optisch abgetrennt. |
+| Ein aktiver alphabetischer Filter bleibt sichtbar, obwohl keine Mitarbeiter gefunden werden | Beabsichtigt, damit der Filter weiterhin erreichbar ist. Filter anpassen oder zurücksetzen. |
+| Detailaufruf oder Slug-URL führt zu 404 | Sichtbarkeit, Zugriffsrechte, Sprache, Mitarbeiterdatensatz, Slug, Site-Zugehörigkeit und Routing einschließlich `limitToPages` prüfen. |
+| Rücklink der eigenständigen SHOW-Ansicht fehlt oder erzeugt in älteren Versionen eine `RequiredArgumentMissingException` | `listPageUid` in **Sites → Settings → Employee Directory → Page linking** auf die tatsächliche Seite der eigenständigen Liste setzen; auch `detailPageUid` kontrollieren. |
+| Eingebundene Seiteninhalte fehlen | **Seiteninhalte verwenden**, die zugewiesene Quellseite, Spalte Normal (`colPos = 0`), Sprachkonfiguration, Zugriff, Sichtbarkeit und TypoScript-Ausgabe prüfen. |
+| Beschreibungs-Fallback wird nicht angezeigt | Schalter **Beschreibung als Fallback verwenden** und befüllte Beschreibung prüfen. Bei verfügbaren Seiteninhalten wird die Beschreibung bewusst nicht angezeigt. |
+| Mitarbeiterbeschreibung fehlt oder Rich Text wird anders dargestellt | Beschreibung, Auswahl der Detailvariante, Rich-Text-Editor und wirksame TypoScript-Konfiguration prüfen. |
+| Button „Mehr erfahren“ fehlt | Gültige individuelle Seitenverknüpfung, Beschreibung oder aktivierte Seiteninhalte prüfen. Für getrennte LIST-/SHOW-Plugins auch die Seitenverknüpfung `detailPageUid` prüfen. |
+| Dynamischer Seitentitel fehlt | Reguläre SHOW-Ansicht, Site-Set-Einbindung, TypoScript-Konfiguration der PageTitleProvider und mögliche Überschreibungen im Projekt prüfen. |
+| Canonical- oder Hreflang-Tags fehlen | Prüfen, ob TYPO3 CMS SEO installiert und eingerichtet ist; die native Canonical-Konfiguration und verfügbaren Seiten- und Mitarbeiterübersetzungen kontrollieren. Sprach-Fallbacks sind keine eigenständigen Mitarbeiterübersetzungen. |
+| Änderungen werden im Frontend nicht sichtbar | Datensatz- und Sprachzuordnung, Veröffentlichungszeiten, Zugriffsrechte sowie Frontend-, TYPO3- und PHP-Caches prüfen. Bei externen Cache-Ebenen auch deren Invalidierung berücksichtigen. |
+| Links eingebundener Drittanbieter-Plugins verlieren den Mitarbeiterkontext | Projektspezifische Routing- und Template-Konfiguration prüfen. Für TYPO3 News siehe [News-Integration](Documentation/NewsIntegration.de.md). |
+| Rücknavigation verliert gesetzte Filter | Bekannte Einschränkung: Die reguläre Rücknavigation führt zur ungefilterten Übersicht. |
+| Frontend-Benutzergruppen fehlen im Reiter Zugriff | Mindestens eine Frontend-Benutzergruppe anlegen. |
+| Nach Update auf 1.2.0: `DepartmentItemsProvider::__construct()` / `Too few arguments` beim Bearbeiten des Plugins | Unter **Admin Tools → Maintenance → Flush TYPO3 and PHP Cache** den TYPO3- und PHP-Cache vollständig leeren, damit der Dependency-Injection-Container neu aufgebaut wird. |
+| Nach Update auf 1.6.0: `EmployeePageTitleProvider` wird als nicht verfügbarer Service gemeldet | Datenbankschema abgleichen und unter **Admin Tools → Maintenance → Flush TYPO3 and PHP Cache** den TYPO3- und PHP-Cache vollständig leeren, damit der Dependency-Injection-Container neu aufgebaut wird. |
+| ZIP-Upload meldet `Extension employee_directory is not available` | In einer Classic-Installation half es, unter **System → Einstellungen → Extension Configuration → extensionmanager** die Option `automaticInstallation` („Install extensions automatically after download from TER or file upload“) zu deaktivieren, das ZIP erneut hochzuladen und die Extension manuell zu aktivieren. Dies ist ein Hinweis für den beschriebenen Fehlerfall, keine allgemeine Installationsvoraussetzung. |
 
-## Teststand und Versionshistorie
+## Teststand
 
-### Version 1.5.2 – Release-Prüfung (Dezember 2026)
+Die Extension wird in Composer- und Classic-Mode-Installationen getestet.
 
-Die Entwicklungsfassung wurde in drei TYPO3-Installationen
-mit Composer und Classic Mode, mehrsprachigen Konfigurationen
-und TYPO3-Workspaces getestet.
+| Umgebung | Installationsart | Stand |
+| --- | --- | --- |
+| Lokales DDEV | Composer | Entwicklungs- und Regressionstests für 1.6.0 unter TYPO3 14.3.12 sowie Neuinstallation des lokalen 1.6.0-Paketstands unter TYPO3 14.3.14 |
+| Mittwald | Composer | Prüfungen früherer Versionen |
+| ALL-INKL | Classic Mode | Aktualisierung von Version 1.5.2 auf 1.6.0 in einer produktiven, mehrsprachigen TYPO3-14.3.14-Installation mit T3SBootstrap |
 
-| Testumgebung | TYPO3 | Installationsart | Prüfschwerpunkte |
-| --- | --- | --- | --- |
-| Mittwald | 14.3.6 | Composer | Mehrsprachige Datensätze, Upgrade Wizard, Standalone- und Bootstrap-Darstellung |
-| ALL-INKL (as-sura.de) | 14.3.7 | Classic Mode | Sprachabhängige Alphabete, Sortierung, Filterung, Backend-Konfiguration und Upgrade Wizard |
-| Lokales DDEV | 14.3.12 | Composer | Workspace-Migration, Veröffentlichung, Datenintegrität und abschließender Regressionstest |
+Die Prüfungen für Version 1.6.0 umfassten insbesondere:
 
-#### Funktionstests
+* Kombiniertes LIST-/SHOW-Plugin und getrennte LIST-/SHOW-Plugins, Navigation und bestehende Filterfunktionen.
+* Reguläre Mitarbeiterbeschreibungen, eingebundene TYPO3-Inhaltselemente, Beschreibungs-Fallback und individuelle Detailseiten einschließlich ihrer Priorität.
+* Mehrsprachige Mitarbeiterprofile und Seiteninhalte, Sprach-Fallbacks, Sichtbarkeit, zeitgesteuerte Veröffentlichung und Zugriffsbeschränkungen.
+* Automatische Cache-Invalidierung bei Änderungen von Mitarbeiterdatensätzen, Übersetzungen und eingebundenen Seiteninhalten sowie zeitabhängige Cache-Laufzeiten.
+* Dynamische Seitentitel sowie mitarbeiterbezogene Canonical- und Hreflang-Tags.
+* Berücksichtigung redaktionell festgelegter Canonical-URLs und TYPO3-Einstellungen zur Nichtindexierung.
+* Detailaufrufe mit Extbase-Query-Parametern sowie Route Enhancern mit `StaticRangeMapper` und `PersistedAliasMapper`.
+* Projektspezifische Integration mit TYPO3 News.
+* Composer-Neuinstallation und Betrieb ohne TYPO3 CMS SEO und TYPO3 News.
+* Aktualisierung einer bestehenden Classic-Mode-Installation einschließlich Datenbankschema und Referenzindex.
+* PHP-Syntax, XLIFF-Dateien, deutsche und englische Backend-Beschriftungen sowie Übereinstimmung der installierten Dateien mit dem Entwicklungsstand.
 
-| Prüfbereich | Ergebnis |
-| --- | --- |
-| Übersetzung von Vor- und Nachnamen | Bestanden |
-| Sprachabhängige alphabetische Filterung | Bestanden |
-| Sprachgerechte Mitarbeitersortierung | Bestanden |
-| Nachnamenssuche unabhängig von Groß-/Kleinschreibung und diakritischen Zeichen | Bestanden |
-| Alternative Schreibweisen von Buchstaben mit diakritischen Zeichen | Bestanden |
-| Kombinierte Namens-, Alphabet-, Abteilungs- und Funktionsfilter | Bestanden |
-| Dynamische Alphabeterweiterung um fremdsprachige Buchstaben, Ziffern und Sonderzeichen | Bestanden |
-| Erhalt aktiver alphabetischer Filter ohne passende Mitarbeiter | Bestanden |
-| Sprachgerechte Sortierung von Abteilungen und Funktionen | Bestanden |
-| Natürliche numerische Sortierung von Abteilungsbezeichnungen | Bestanden |
-| Übersetzte Abteilungsbezeichnungen in der Plugin-Konfiguration | Bestanden |
-| Individuelle Abteilungsreihenfolge in den Sprachversionen | Bestanden |
-| Durchgehendes Kartenraster mit erhaltener Abteilungsreihenfolge | Bestanden |
-| Mitarbeiter ohne Abteilung werden zuletzt angezeigt | Bestanden |
-| Standalone- und Bootstrap-Darstellung | Bestanden |
-| Responsive Navigation einschließlich Hell- und Dunkelmodus | Bestanden |
-
-#### Prüfung des tschechischen Alphabets
-
-Alle zehn Testgruppen zum tschechischen Alphabet wurden in der
-mehrsprachigen Classic-Mode-Installation erfolgreich abgeschlossen.
-
-| Testgruppe | Ergebnis |
-| --- | --- |
-| Vollständiges tschechisches Alphabet mit 42 Buchstaben | Bestanden |
-| Korrekte Position der acht zusätzlichen Buchstaben | Bestanden |
-| Filterung nach den acht zusätzlichen Buchstaben | 8/8 |
-| Filterung nach den bereits unterstützten Sonderbuchstaben | 7/7 |
-| Eigenständiger CH-Filter zwischen H und I | 6/6 |
-| Tolerante Nachnamenssuche | 9/9 |
-| Sprachgerechte Mitarbeitersortierung | Bestanden |
-| Regressionstest des deutschen Alphabets | 5/5 |
-| Dynamische Alphabeterweiterung | 6/6 |
-| Responsive Darstellung bis hinunter zu 320 px | 7/7 |
-
-Alle zehn Testgruppen wurden ohne weitere Code-Korrekturen bestanden.
-
-#### Prüfung des Upgrade Wizards
-
-Der Upgrade Wizard für die Abteilungsreihenfolge wurde sowohl
-in Composer- als auch in Classic-Mode-Installationen überprüft.
-
-Die Prüfungen umfassten:
-
-- Erkennung migrationsbedürftiger Plugin-Konfigurationen.
-- Umwandlung übersetzter Abteilungs-UIDs in Original-UIDs.
-- Erhalt der konfigurierten Abteilungsreihenfolge.
-- Verarbeitung gemischter Original- und Übersetzungs-UIDs.
-- Entfernung doppelter Abteilungszuordnungen.
-- Erhalt unbekannter UIDs.
-- Verarbeitung leerer und ungültiger Werte der Abteilungsreihenfolge.
-- Erhalt der übrigen FlexForm-Einstellungen.
-- Wiederholte Ausführung ohne unnötige Änderungen.
-- Migration übersetzter Plugin-Konfigurationen.
-- Migration von Workspace-Versionen ohne Änderung der LIVE-Datensätze.
-- Veröffentlichung migrierter Workspace-Datensätze.
-- Korrekte Backend-Konfiguration und Frontend-Ausgabe nach der Migration.
-
-Der Wizard wurde sowohl über die TYPO3-Kommandozeile als auch
-über das Upgrade-Wizard-Modul im Backend erfolgreich ausgeführt.
-
-#### Abschließender DDEV-Regressionstest (09.12.2026)
-
-Testumgebung: DDEV 1.25.4, TYPO3 14.3.12, PHP 8.4.24 (CLI),
-MariaDB 11.8, Composer, Deutsch und Englisch.
-
-| Prüfbereich | Ergebnis |
-| --- | --- |
-| Deutsche LIST- und SHOW-Ansicht | Bestanden |
-| Tolerante Nachnamenssuche einschließlich negativem Suchfall | 6/6 |
-| Individuelle Abteilungsreihenfolge in beiden LIST-Plugin-Varianten, mit und ohne Überschriften | Bestanden |
-| Englische LIST- und SHOW-Ansicht | Bestanden |
-| Verlinkung zur individuellen TYPO3-Detailseite | Bestanden |
-| PHP-Syntaxprüfung der beiden aktualisierten PHP-Dateien | 2/2 |
-| Composer-Validierung (`--strict`) | Bestanden |
-| Registrierung des Upgrade Wizards | Bestanden (`DONE`) |
-| Datei-Abgleich des Programmcodes mit dem Entwicklungsstand | Bestanden |
-
-Der aktualisierte AlphabetService und der ergänzend kommentierte Upgrade
-Wizard wurden anhand ihrer SHA256-Prüfsummen abgeglichen. Die tschechischen
-Frontend-Tests wurden in DDEV nicht wiederholt, da dort nur Deutsch und
-Englisch eingerichtet sind. Die Workspace-Migration wurde bereits zuvor
-in derselben Umgebung erfolgreich geprüft.
-
-#### Prüfumfang
-
-Innerhalb der geprüften Szenarien wurden keine Regressionen festgestellt.
-
-Die Ergebnisse beziehen sich auf die Entwicklungsfassung von Version 1.5.2.
-Eine Neuinstallation des final veröffentlichten Pakets und die
-Wiederherstellung der Sicherungen wurden nicht getestet.
-
-Die abschließende Synchronisierung des Programmcodes und der
-Regressionstest in DDEV wurden am 09.12.2026 erfolgreich abgeschlossen.
-
-### Version 1.5.1 – Release-Prüfung (04.12.2026)
-
-Die Cache-Korrekturen wurden in drei bestehenden produktiven
-TYPO3-Installationen bei zwei unterschiedlichen Hosting-Anbietern
-mit unterschiedlichen TYPO3-Versionsständen geprüft.
-
-| Hosting | TYPO3 | PHP | Installationsart | Sprachkonfiguration | Bestanden |
-| --- | --- | --- | --- | --- | ---: |
-| Mittwald | 14.3.6 | 8.5 | Composer | Mehrsprachig | 18/18 |
-| ALL-INKL | 14.3.12 | 8.5 | Classic Mode | Einsprachig | 14/14 |
-| ALL-INKL | 14.3.7 | 8.5 | Classic Mode | Mehrsprachig | 16/16 |
-| **Gesamt** | | | | | **48/48** |
-
-Die Prüfungen umfassten:
-
-- Änderungen bestehender Funktionen und Abteilungen
-- Änderungen bestehender Mitarbeiterdatensätze
-- Änderungen bestehender Übersetzungen
-- Erstmaliges Anlegen von Übersetzungen
-- Anlegen neuer Mitarbeiter
-- Deaktivieren und erneutes Aktivieren von Mitarbeitern
-- Automatische Cache-Invalidierung in LIST, Filter und SHOW
-
-Die Frontend-Prüfungen wurden mit Firefox im privaten Modus und Microsoft Edge durchgeführt.
-
-Innerhalb der geprüften Szenarien wurden keine Regressionen festgestellt.
-
-**Prüfumfang:** Die Ergebnisse beziehen sich auf den Entwicklungsstand von Version 1.5.1. Die zeitgesteuerte Sichtbarkeit mittels starttime und endtime wurde in dieser Testreihe nicht erneut geprüft. Die entsprechende
-Implementierung blieb unverändert. Eine Neuinstallation des final veröffentlichten Pakets wurde noch nicht geprüft.
-
-### Version 1.5.0 – Release-Prüfung (01.–02.12.2026)
-
-**Testumgebung:** TYPO3 14.3.12, PHP 8.4.24, Composer/DDEV. Eine bestehende Installation der Version 1.4.0 wurde auf die Entwicklungsfassung von 1.5.0 aktualisiert. Die erforderlichen Datenbankschemaänderungen wurden durchgeführt. Der abschließend geprüfte Code-Stand war `c9fb52c`.
-
-| Prüfung | Ergebnis |
-| --- | --- |
-| Composer-Update von 1.4.0 und Datenbankschema-Abgleich | Bestanden |
-| Bestehende Mitarbeiterliste, Suche und kombinierte Filter | Bestanden |
-| Individuelle Detailseite zuweisen und Zuordnung entfernen | Bestanden |
-| Ausgeblendete individuelle Detailseite | Bestanden: Button nicht nutzbar, kein automatischer SHOW-Fallback |
-| Zukünftiger Veröffentlichungsbeginn und abgelaufenes Veröffentlichungsende | Bestanden |
-| Automatische Änderung der Sichtbarkeit zum Veröffentlichungsbeginn und -ende ohne manuelles Cache-Leeren | Bestanden |
-| Direkter regulärer Detailaufruf eines abgelaufenen Mitarbeiterdatensatzes | Bestanden: HTTP 404 |
-| Deutsch-englische Datensatzübersetzung und übersetzte Filteroptionen | Bestanden |
-| Englische Filterkombinationen aus Abteilung, Funktion, Name und A–Z | Bestanden |
-| Englische SHOW-Ansicht, übersetzte Beschreibung und Rücknavigation | Bestanden |
-| Rückfall auf die Standardsprache in LIST und SHOW | Bestanden |
-| Individuelle englische Detailseite und sprachabhängige Wahl der Detailansicht | Bestanden |
-| XLIFF-Syntaxprüfung und korrigierte Backend-Reiterbeschriftungen nach Composer-Update | Bestanden |
-
-Composer meldete bei den geprüften Aktualisierungen keine Sicherheitshinweise zu bekannten Schwachstellen. Die abschließende XLIFF-Korrektur wurde über Composer installiert; die betroffenen Backend-Beschriftungen wurden erneut kontrolliert.
-
-**Prüfumfang:** Die Ergebnisse beziehen sich auf die Entwicklungsfassung, nicht auf eine Neuinstallation des veröffentlichten Pakets 1.5.0. Das Classic-Mode-Update auf 1.5.0, sämtliche Sprach- und Zugriffskombinationen, weitere Routing- und Cache-Grenzfälle sowie eine Neuinstallation des final getaggten Pakets sind noch nicht geprüft. Die Wiederherstellung der Sicherungen wurde nicht getestet.
-
-### Frühere Versionen
-
-| Version | Geprüfte Funktionen und Installationshistorie |
-| --- | --- |
-| 1.0.x | Neuinstallation mit Composer/DDEV unter TYPO3 14.3.10; LIST/SHOW, Filter, Bilder, Platzhalter, Site Set und CSS-Einstellungen. ZIP-Upload und manuelle Aktivierung von 1.0.0 im Classic Mode unter TYPO3 14.3.7. |
-| 1.1.0 | Abteilungsgruppierung, ausgewählte kombinierte Filter, Bootstrap-Layout, leere Suchergebnisse und Mitarbeiter ohne Abteilung. Composer-Staging unter TYPO3 14.3.6 und TER-Update von 1.0.1 unter TYPO3 14.3.7. |
-| 1.2.0 | Individuelle Abteilungsreihenfolge, deutsche und englische Backend-Beschriftungen, Button-Ausrichtung im Standalone-Modus; Veröffentlichung im TER. Beim Classic-Mode-Update wurde ein Dependency-Injection-Fehler durch vollständiges Leeren der TYPO3- und PHP-Caches behoben. |
-| 1.3.0 | Abteilungsbeschreibungen und Links, Desktop- und schmale Darstellung in beiden CSS-Modi, zeitgesteuerte Sichtbarkeit und ausgewählte Zugriffsfälle mit Frontend-Benutzergruppen unter TYPO3 14.3.6 (Composer-Staging). |
-| 1.4.0 | Durchgehendes Kartenraster ohne Abteilungsüberschriften, Erhalt der Abteilungsreihenfolge, Wiederherstellung der Gruppierung und Darstellungsprüfungen in Standalone und Bootstrap unter TYPO3 14.3.6 (Composer-Staging). |
-
-Die früheren Tests wurden mit den jeweils angegebenen Versionen und Umgebungen durchgeführt. Sie stellen keinen vollständigen Regressionstest nachfolgender Versionen dar.
+Die Angaben beziehen sich auf die jeweils geprüften Entwicklungs- und Installationsstände. Projektspezifische Konfigurationen und die Integration weiterer Extensions sind individuell zu prüfen.
 
 ## Ausblick und Roadmap
 
-Die Employee Directory wird schrittweise weiterentwickelt. Im Mittelpunkt stehen eine einfache Bedienung, eine übersichtliche Konfiguration und ein bewusst begrenzter Funktionsumfang. **Die folgenden Punkte sind Ideen beziehungsweise Entwicklungsabsichten, keine zugesagten Funktionen oder Veröffentlichungstermine.** Sie gehören **nicht zum aktuellen Funktionsumfang**.
+Employee Directory wird schrittweise weiterentwickelt. Im Mittelpunkt stehen eine einfache Bedienung, eine übersichtliche Konfiguration und ein bewusst begrenzter Funktionsumfang. Die folgenden Punkte sind Ideen beziehungsweise Entwicklungsabsichten, keine zugesagten Funktionen oder Veröffentlichungstermine. Sie gehören nicht zum aktuellen Funktionsumfang.
 
-* **Erweiterte facettierte Filterung:** Die verfügbaren Filteroptionen sollen sich weiter an bereits gewählte Suchkriterien anpassen. Seit Version 1.5.2 bleiben aktive alphabetische Auswahlen auch bei ergebnislosen Filterkombinationen zugänglich.
+* **Pluginbezogene Konfiguration:** Weitere bisher über die Site-Set-Einstellungen vorgenommene Einstellungen, beispielsweise die Seitenverknüpfungen, sollen bei Bedarf individuell im Plugin konfigurierbar werden.
+* **Individuelle Zusatzfelder:** Erweiterung der Mitarbeiterdatensätze um zusätzliche, vom Administrator definierbare Felder und deren Beschriftungen. Dadurch können projektspezifische Informationen erfasst und ausgegeben werden, ohne den Standardumfang der Extension um zahlreiche fest vorgegebene Felder erweitern zu müssen.
+* **Individuelle SEO-Angaben:** Optionaler SEO-Titel und Meta-Beschreibung für einzelne Mitarbeiterprofile.
+* **Open Graph:** Individuelle Angaben zu Titel, Beschreibung und Bild für die Darstellung geteilter Mitarbeiterprofile.
+* **Pagination:** Seitennavigation für größere Mitarbeiterverzeichnisse.
+* **Verbesserte Rücknavigation:** Such- und Filtereinstellungen beim Wechsel von der Detailansicht zurück zur Liste beibehalten.
+* **Erweiterte facettierte Filterung:** Die verfügbaren Filteroptionen sollen sich weiter an bereits gewählte Suchkriterien anpassen.
 * **Alternative Card-Layouts:** Zusätzlich zur bisherigen Card-Darstellung ist ein kompakteres Layout mit reduzierten Profilinformationen denkbar.
 * **Unabhängig wählbare Gruppierung:** Gruppierung (beispielsweise keine, nach Abteilung oder alphabetisch nach Nachnamen) und Card-Layout sollen perspektivisch getrennt konfigurierbar sein.
-* **Verbesserte Rücknavigation:** Such- und Filtereinstellungen beim Wechsel von der Detailansicht zurück zur Liste beibehalten.
-* **Zusätzliche Inhalte in der SHOW-Ansicht:** Redakteure sollen die reguläre Mitarbeiterdetailansicht um individuell zugewiesene TYPO3-Inhaltselemente erweitern können.
-* **Pagination:** Seitennavigation für größere Mitarbeiterverzeichnisse.
 * **Optionale Adress- und Kartenanzeige:** Ein Adressfeld mit möglicher Kartenintegration auf der Mitarbeiterdetailseite; technische und datenschutzrechtliche Fragen sind noch zu klären.
-* **CSV-Import:** Import von Mitarbeiterdaten, beispielsweise aus Excel, als **separate, optional installierbare Extension**, damit die Haupt-Extension übersichtlich bleibt.
+* **CSV-Import:** Import von Mitarbeiterdaten, beispielsweise aus Excel, als separate, optional installierbare Extension, damit die Haupt-Extension übersichtlich bleibt.
 
-Reihenfolge, Umfang und Umsetzung können sich im Laufe der Entwicklung ändern. Eine Zuordnung dieser Ideen zu bestimmten Versionsnummern ist derzeit nicht vorgesehen.
+Reihenfolge, Umfang und technische Umsetzung können sich im Laufe der Entwicklung ändern. Eine Zuordnung dieser Ideen zu bestimmten Versionsnummern ist derzeit nicht vorgesehen.
 
 ## Screenshots
 
 ### Mitarbeiterverzeichnis (LIST)
 
-[![Mitarbeiterverzeichnis mit Suchfiltern und Mitarbeiterkarten](Documentation/Images/employee-list.png)](Documentation/Images/employee-list.png)
+![Mitarbeiterverzeichnis mit Such- und Filterfunktionen](Documentation/Images/employee-list.webp)
 
-### Mitarbeiterprofil (SHOW)
+### Klassische Mitarbeiterdetailansicht (SHOW)
 
-[![Mitarbeiterprofil mit Kontaktdaten und Beschreibung](Documentation/Images/employee-detail.png)](Documentation/Images/employee-detail.png)
+![Mitarbeiterdetailansicht mit Mitarbeiterbeschreibung](Documentation/Images/employee-detail.webp)
+
+### Mitarbeiterdetailansicht mit eingebundenen Seiteninhalten
+
+![Mitarbeiterdetailansicht mit TYPO3-Inhaltselementen, Carousel und mehrspaltigem Layout](Documentation/Images/employee-detail-content.webp)
+
+### Backend-Konfiguration der Detailansicht
+
+![Konfiguration der Seiteninhalte und des Beschreibungs-Fallbacks im Mitarbeiterdatensatz](Documentation/Images/employee-backend-detail.webp)
 
 ## Lizenz
 

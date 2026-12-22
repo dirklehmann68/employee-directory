@@ -9,3 +9,5 @@ services:
 
   DirkLehmann\EmployeeDirectory\Backend\Form\DepartmentItemsProvider:
     public: true
+  DirkLehmann\EmployeeDirectory\PageTitle\EmployeePageTitleProvider:
+    public: true

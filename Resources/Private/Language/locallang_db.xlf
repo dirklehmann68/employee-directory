@@ -58,6 +58,30 @@
                 <source>Office hours</source>
             </trans-unit>
 
+            <trans-unit id="employee.use_page_content">
+                <source>Use page content</source>
+            </trans-unit>
+
+            <trans-unit id="employee.use_page_content.description">
+                <source>Display content elements from a TYPO3 page instead of the employee description.</source>
+            </trans-unit>
+
+            <trans-unit id="employee.content_page">
+                <source>Content source page</source>
+            </trans-unit>
+
+            <trans-unit id="employee.content_page.description">
+                <source>Select the page containing the content elements to display. Only content elements from the Normal column (colPos = 0) are used.</source>
+            </trans-unit>
+
+            <trans-unit id="employee.content_fallback">
+                <source>Use description as fallback</source>
+            </trans-unit>
+
+            <trans-unit id="employee.content_fallback.description">
+                <source>Display the employee description if no content elements are available from the selected page.</source>
+            </trans-unit>
+
             <trans-unit id="employee.description">
                 <source>Description</source>
             </trans-unit>

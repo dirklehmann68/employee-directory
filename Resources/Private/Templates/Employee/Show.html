@@ -129,10 +129,21 @@
         </div>
     </div>
 
-    <f:if condition="{employee.description}">
-        <div class="employee-description mt-4 mt-lg-5">
-            <f:format.html>{employee.description}</f:format.html>
-        </div>
+    <f:if condition="{showDescription}">
+        <f:then>
+            <f:if condition="{employee.description}">
+                <div class="employee-description mt-4 mt-lg-5">
+                    <f:format.html>{employee.description}</f:format.html>
+                </div>
+            </f:if>
+        </f:then>
+        <f:else>
+            <f:if condition="{renderedPageContent}">
+                <div class="employee-page-content mt-4 mt-lg-5">
+                    <f:format.raw>{renderedPageContent}</f:format.raw>
+                </div>
+            </f:if>
+        </f:else>
     </f:if>
 
     <div class="employee-show-actions">

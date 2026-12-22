@@ -40,6 +40,15 @@ class Employee extends AbstractEntity
     // Optionale TYPO3-Seite, die die normale SHOW-Ansicht ersetzt.
     protected string $detailPage = '';
 
+    // Inhaltselemente einer TYPO3-Seite in der SHOW-Ansicht verwenden.
+    protected bool $usePageContent = false;
+
+    // UID der Seite mit den einzubindenden Inhaltselementen.
+    protected int $contentPage = 0;
+
+    // Beschreibung verwenden, wenn keine Seiteninhalte verfügbar sind.
+    protected bool $contentFallback = false;
+
     // Abteilung, der der Mitarbeiter zugeordnet ist.
     protected ?Department $department = null;
 
@@ -48,7 +57,6 @@ class Employee extends AbstractEntity
 
     // Bild des Mitarbeiters als Referenz auf eine Datei in TYPO3.
     protected ?FileReference $image = null;
-
 
 
     // Gibt den Vornamen zurück.
@@ -169,6 +177,55 @@ class Employee extends AbstractEntity
     public function setDetailPage(string $detailPage): void
     {
         $this->detailPage = $detailPage;
+    }
+
+    // Gibt zurück, ob Seiteninhalte verwendet werden.
+    public function getUsePageContent(): bool
+    {
+        return $this->usePageContent;
+    }
+
+    // Aktiviert oder deaktiviert die Verwendung von Seiteninhalten.
+    public function setUsePageContent(bool $usePageContent): void
+    {
+        $this->usePageContent = $usePageContent;
+    }
+
+    // Gibt die UID der Seite mit den Inhaltselementen zurück.
+    public function getContentPage(): int
+    {
+        return $this->contentPage;
+    }
+
+    // Setzt die Seite mit den Inhaltselementen.
+    public function setContentPage(int $contentPage): void
+    {
+        $this->contentPage = $contentPage;
+    }
+
+    // Gibt zurück, ob die Beschreibung als Fallback verwendet wird.
+    public function getContentFallback(): bool
+    {
+        return $this->contentFallback;
+    }
+
+    // Aktiviert oder deaktiviert den Fallback auf die Beschreibung.
+    public function setContentFallback(bool $contentFallback): void
+    {
+        $this->contentFallback = $contentFallback;
+    }
+
+    // Prüft, ob Inhalte für die Detailansicht vorgesehen sind.
+    public function hasDetailContent(): bool
+    {
+        if (!$this->getUsePageContent()) {
+            return trim($this->getDescription()) !== '';
+        }
+
+        return $this->getContentPage() > 0 || (
+            $this->getContentFallback()
+            && trim($this->getDescription()) !== ''
+        );
     }
 
     // Gibt die zugeordnete Abteilung zurück.

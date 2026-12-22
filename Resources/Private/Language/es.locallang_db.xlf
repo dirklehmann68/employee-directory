@@ -72,6 +72,36 @@
                 <target>Horario de atención</target>
             </trans-unit>
 
+            <trans-unit id="employee.use_page_content">
+                <source>Use page content</source>
+                <target>Usar contenido de página</target>
+            </trans-unit>
+
+            <trans-unit id="employee.use_page_content.description">
+                <source>Display content elements from a TYPO3 page instead of the employee description.</source>
+                <target>Mostrar elementos de contenido de una página de TYPO3 en lugar de la descripción del empleado.</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_page">
+                <source>Content source page</source>
+                <target>Página de origen del contenido</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_page.description">
+                <source>Select the page containing the content elements to display. Only content elements from the Normal column (colPos = 0) are used.</source>
+                <target>Seleccione la página que contiene los elementos de contenido que desea mostrar. Solo se utilizan los elementos de contenido de la columna Normal (colPos = 0).</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_fallback">
+                <source>Use description as fallback</source>
+                <target>Usar la descripción como contenido alternativo</target>
+            </trans-unit>
+
+            <trans-unit id="employee.content_fallback.description">
+                <source>Display the employee description if no content elements are available from the selected page.</source>
+                <target>Mostrar la descripción del empleado si no hay elementos de contenido disponibles en la página seleccionada.</target>
+            </trans-unit>
+
             <trans-unit id="employee.description">
                 <source>Description</source>
                 <target>Descripción</target>

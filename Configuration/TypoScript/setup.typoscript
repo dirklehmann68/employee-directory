@@ -54,3 +54,10 @@ page.includeCSS {
 ["{$plugin.tx_employeedirectory.cssVariant}" == "standalone"]
     page.includeCSS.employeeDirectory = EXT:employee_directory/Resources/Public/Css/employee-directory.css
 [END]
+# Employee detail page title
+config.pageTitleProviders {
+    employeeDirectory {
+        provider = DirkLehmann\EmployeeDirectory\PageTitle\EmployeePageTitleProvider
+        before = seo, record
+    }
+}

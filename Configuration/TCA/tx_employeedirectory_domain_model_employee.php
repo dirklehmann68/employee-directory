@@ -27,6 +27,7 @@ return [
                 phone, email, room, location, office_hours,
                 department, job_function,
                 --div--;LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:tabs.detail,
+                use_page_content, content_page, content_fallback,
                 description, detail_page,
                 --div--;core.form.tabs:language,
                 sys_language_uid, l10n_parent,
@@ -199,6 +200,12 @@ return [
         ],
         'description' => [
             'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.description',
+            'displayCond' => [
+                'OR' => [
+                    'FIELD:use_page_content:=:0',
+                    'FIELD:content_fallback:=:1',
+                ],
+            ],
             'config' => [
                 'type' => 'text',
                 'enableRichtext' => true,
@@ -212,6 +219,49 @@ return [
                 'allowedTypes' => ['page'],
                 'appearance' => [
                     'enableBrowser' => true,
+                ],
+            ],
+        ],
+        'use_page_content' => [
+            'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.use_page_content',
+            'description' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.use_page_content.description',
+            'onChange' => 'reload',
+            'config' => [
+                'type' => 'check',
+                'renderType' => 'checkboxToggle',
+                'default' => 0,
+                'behaviour' => [
+                    'allowLanguageSynchronization' => true,
+                ],
+            ],
+        ],
+        'content_page' => [
+            'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.content_page',
+            'description' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.content_page.description',
+            'displayCond' => 'FIELD:use_page_content:=:1',
+            'config' => [
+                'type' => 'group',
+                'allowed' => 'pages',
+                'size' => 1,
+                'relationship' => 'manyToOne',
+                'minitems' => 0,
+                'maxitems' => 1,
+                'behaviour' => [
+                    'allowLanguageSynchronization' => true,
+                ],
+            ],
+        ],
+        'content_fallback' => [
+            'label' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.content_fallback',
+            'description' => 'LLL:EXT:employee_directory/Resources/Private/Language/locallang_db.xlf:employee.content_fallback.description',
+            'displayCond' => 'FIELD:use_page_content:=:1',
+            'onChange' => 'reload',
+            'config' => [
+                'type' => 'check',
+                'renderType' => 'checkboxToggle',
+                'default' => 0,
+                'behaviour' => [
+                    'allowLanguageSynchronization' => true,
                 ],
             ],
         ],

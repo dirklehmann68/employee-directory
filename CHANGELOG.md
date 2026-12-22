@@ -4,6 +4,94 @@ All notable changes to Employee Directory for TYPO3 are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.0] - 2026-12-22
+
+### Added
+
+- Added optional rendering of regular TYPO3 content elements from an
+  individually assigned content source page in the regular SHOW view,
+  while retaining the employee information and overview link.
+- Added an optional fallback to the employee description when no page
+  content is available.
+- Added three employee record fields: `use_page_content`, `content_page`,
+  and `content_fallback`, with backend labels and explanatory texts in
+  all eleven supported backend languages.
+- Added support for language-aware rendering of embedded page content,
+  respecting the visibility and access restrictions of the source page,
+  its parent pages, and its content elements.
+- Added automatic cache invalidation for changes to embedded page
+  content and cache lifetime handling for time-dependent availability.
+- Added dynamic page titles using the employee's localized first and
+  last names in the regular SHOW view, without requiring TYPO3 CMS SEO.
+- Added employee-specific canonical and hreflang tags for the regular
+  SHOW view when the optional TYPO3 CMS SEO extension is installed
+  and appropriately configured. Hreflang alternatives are limited to
+  actual, accessible language versions of the employee profile.
+
+### Changed
+
+- Updated the `View profile` button logic to account for the configured
+  detail-view variant, assigned page content, and description fallback.
+- Individual TYPO3 detail pages retain precedence over both regular
+  SHOW variants. Existing profile configurations remain usable without
+  enabling the new page content option.
+- Employee-specific SEO handling respects editorial canonical URLs,
+  TYPO3's canonical and indexing settings, and native handling of
+  pages that reuse content (`content_from_pid`). Language fallbacks
+  are not treated as separate employee translations.
+- Updated the English and German README files, including installation,
+  upgrade, detail-view, SEO, multilingual, and troubleshooting guidance.
+- Added separate English and German documentation for an optional,
+  project-specific integration with TYPO3 News.
+- Updated the documentation screenshots to illustrate both regular
+  SHOW variants and the new backend configuration.
+
+### Testing
+
+- Tested development and regression scenarios in Composer installations
+  with TYPO3 14.3.12 and a fresh installation of the local 1.6.0 package
+  with TYPO3 14.3.14.
+- Verified the update from 1.5.2 to 1.6.0 in a production Classic Mode
+  installation with TYPO3 14.3.14, T3SBootstrap, and twelve site languages.
+- Verified existing LIST and SHOW behavior, search and filters,
+  all three detail-view variants, description fallback, multilingual
+  rendering, and automatic cache invalidation.
+- Verified dynamic page titles, canonical and hreflang tags, language
+  fallbacks, editorial canonical overrides, and noindex behavior.
+- Tested detail requests with Extbase query parameters and Route
+  Enhancers using `StaticRangeMapper` and `PersistedAliasMapper`.
+- Verified operation without TYPO3 CMS SEO and TYPO3 News, and tested
+  a project-specific integration with TYPO3 News.
+- Checked the database schema and reference index after updating the
+  Classic Mode installation.
+- No regressions detected within the tested scenarios.
+
+### Upgrade notes
+
+- Back up the TYPO3 installation files and database before updating.
+- Synchronize the database schema to add `use_page_content`,
+  `content_page`, and `content_fallback` to the employee table
+  (`tx_employeedirectory_domain_model_employee`).
+- Composer installations can apply the required schema changes using:
+
+  `vendor/bin/typo3 extension:setup --extension=employee_directory`
+
+- In Classic Mode installations, use **Admin Tools → Maintenance →
+  Analyze Database Structure** to review and apply the required changes.
+- Fully clear the TYPO3 and PHP caches after updating, using
+  **Admin Tools → Maintenance → Flush TYPO3 and PHP Cache**.
+  If a non-existent `EmployeePageTitleProvider` service is reported,
+  ensure that the required schema changes have been applied and that
+  the dependency injection container has been rebuilt.
+- The new page content settings are disabled or empty by default.
+  Existing descriptions, individual detail pages, and plugin
+  configurations do not require migration for this feature.
+- Verify existing LIST and SHOW views, page linking, language versions,
+  and SEO output after updating.
+- When upgrading from versions earlier than 1.5.2, also review the
+  update notes for the intervening versions, including the
+  department-order upgrade wizard where applicable.
+
 ## [1.5.2] - 2026-12-10
 
 ### Added
@@ -226,6 +314,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 <!-- Historical entries are reconstructed from project documentation and development records. -->
 
+[1.6.0]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.6.0
 [1.5.2]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.5.2
 [1.5.1]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.5.1
 [1.5.0]: https://github.com/dirklehmann68/employee-directory/releases/tag/v1.5.0
